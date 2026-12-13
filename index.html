@@ -59,15 +59,27 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 
 <style>
 #main{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px;padding:0 max(16px,env(safe-area-inset-right)) 24px max(16px,env(safe-area-inset-left));max-width:1400px;margin:0 auto}
-@media(max-width:860px){#main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){#main{grid-template-columns:minmax(0,1fr)}}
 #map{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:0 8px 0 #0003;aspect-ratio:1000/600;background:#3aa7f0}
 #map svg.world{position:absolute;inset:0;width:100%;height:100%}
 .st{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;min-height:0;padding:0}
 .st i{font-style:normal;display:grid;place-items:center;width:clamp(46px,7vw,74px);aspect-ratio:1;border-radius:50%;background:#fff;font-size:clamp(22px,3.4vw,36px);box-shadow:0 5px 0 #0004;border:4px solid #fff}
 .st b{font-size:clamp(12px,1.5vw,15px);background:#16212ecc;color:#fff;padding:1px 9px;border-radius:999px;white-space:nowrap}
-.st.done i{background:var(--sand);border-color:#fff}
-.st.now i{border-color:var(--coral);animation:pulse 1.4s infinite}
-.st.lock i{filter:grayscale(1);opacity:.6}
+.st i{position:relative}
+.st s{position:absolute;right:-6px;top:-6px;text-decoration:none;width:clamp(22px,3vw,30px);height:clamp(22px,3vw,30px);border-radius:50%;display:grid;place-items:center;font-size:clamp(13px,1.8vw,18px);font-weight:800;border:3px solid #fff}
+.st.done i{background:#c9f2dc;border-color:var(--ok)}.st.done s{background:var(--ok);color:#fff}
+.st.done b{background:var(--ok)}.st b em{font-style:normal;color:#ffd36b;letter-spacing:1px}
+.st.now i{border:6px solid var(--coral);background:#fff;animation:pulse 1.4s infinite}
+.st.now b{background:var(--coral);font-weight:800}
+.st u{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-6px);text-decoration:none;background:var(--coral);color:#fff;font-weight:800;font-size:clamp(11px,1.4vw,14px);padding:2px 10px;border-radius:999px;white-space:nowrap;animation:bob 1s infinite alternate}
+.st u::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--coral)}
+@keyframes bob{to{transform:translate(-50%,-14px)}}
+.st.lock i{filter:grayscale(1);opacity:.55}.st.lock s{background:#5b6876;color:#fff}.st.lock b{opacity:.7}
+#cup{position:absolute;font-size:clamp(34px,6vw,64px);transform:translate(-50%,-100%);pointer-events:none}
+#path{display:flex;gap:6px;margin:14px 0 4px}#path span{flex:1;text-align:center;font-size:13px;font-weight:800;border-radius:12px;padding:6px 2px;background:var(--soft);color:var(--mute)}
+#path span.d{background:var(--ok);color:#fff}#path span.n{background:var(--coral);color:#fff}
+#mHead{font-weight:800;color:var(--mute);font-size:15px;margin:0 0 8px}
+#mOpt{margin:8px 0 0;font-size:15px;color:var(--mute);text-align:center}
 @keyframes pulse{50%{transform:scale(1.1)}}
 #roboMap{position:absolute;width:clamp(56px,9vw,100px);transform:translate(-50%,-92%);transition:left .6s,top .6s;pointer-events:none}
 #flag{position:absolute;left:3%;top:4%;background:#fffe;color:#16212e;border-radius:16px;padding:8px 14px;max-width:60%;box-shadow:0 4px 0 #0003}
@@ -91,13 +103,13 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
       <path d="M760 250 L850 120 L940 250 Z" fill="#8a6a55"/><path d="M850 120 L940 250 L880 250 Z" fill="#6c503f"/><path d="M828 152 L850 120 L872 152 Q850 162 828 152Z" fill="#ff7a45"/>
       <g id="palms"><g transform="translate(120,390)"><path d="M0 0 q6 -50 -4 -90" stroke="#8b5a2b" stroke-width="9" fill="none"/><path d="M-4 -90 q-40 -10 -60 14 M-4 -90 q40 -14 62 10 M-4 -90 q-14 -34 -44 -40 M-4 -90 q20 -32 50 -34" stroke="#2f9e44" stroke-width="10" fill="none" stroke-linecap="round"/></g>
       <g transform="translate(610,470) scale(.8)"><path d="M0 0 q6 -50 -4 -90" stroke="#8b5a2b" stroke-width="9" fill="none"/><path d="M-4 -90 q-40 -10 -60 14 M-4 -90 q40 -14 62 10 M-4 -90 q-14 -34 -44 -40 M-4 -90 q20 -32 50 -34" stroke="#2f9e44" stroke-width="10" fill="none" stroke-linecap="round"/></g></g>
-      <polyline points="170,410 350,320 540,400 690,290 850,190" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" opacity=".9"/>
+      <g id="trail"></g>
       <g fill="#fff" opacity=".9"><ellipse cx="560" cy="60" rx="60" ry="20"/><ellipse cx="600" cy="48" rx="40" ry="22"/><ellipse cx="300" cy="90" rx="50" ry="16"/></g>
       <circle cx="80" cy="60" r="34" fill="#ffe066"/>
     </svg>
     <div id="flag"><h2 id="wTitle">Ada yükleniyor…</h2><span id="wSub"></span></div>
     <div id="stations"></div>
-    <div id="roboMap"></div>
+    <div id="roboMap"></div><div id="cup" class="hide">🏆</div>
   </section>
 
 <style>
@@ -118,11 +130,13 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 </style>
   <aside id="side">
     <div class="card">
+      <p id="mHead">Sıradaki görev</p>
       <div id="mission">
         <div id="roboSide"></div>
         <div class="bubble"><p class="en" id="mEn">Hi!</p><p id="mTr">Merhaba!</p></div>
       </div>
-      <button class="btn go" id="mGo">Başla</button>
+      <div id="path"></div>
+      <button class="btn go" id="mGo">Başla</button><p id="mOpt" class="hide"></p>
       <div class="goal"><span>Bugünün hedefi</span><span class="dots" id="gDots"></span><button class="tb" id="mSay" aria-label="Görevi sesli oku" style="margin-left:auto;background:var(--soft);color:var(--ink);box-shadow:none">🔊</button></div>
     </div>
     <div class="card">
@@ -340,13 +354,23 @@ function renderHome(){const p=S.profile,w=W[S.active];
   const[c1,c2,c3]=counts();$('#cNew').textContent=c1;$('#cLearn').textContent=c2;$('#cDone').textContent=c3;
   $('#roboSide').innerHTML=robo();$('#roboMap').innerHTML=robo();
   const dd=p.done.d===today()?p.done.n:0;$('#gDots').innerHTML=Array.from({length:p.goal},(_,i)=>`<span class="${i<dd?'on':''}"></span>`).join('');
-  NT=nextTask();$('#mEn').textContent=NT.en;$('#mTr').textContent=(dd>=p.goal&&NT.kind?'Bugünün hedefini tamamladın! İstersen devam edebilirsin. ':'')+NT.tr;
-  $('#mGo').textContent=NT.kind?(ST[NT.kind].n+' · Başla'):'Örnek adayı dene';
-  if(!w){$('#wTitle').textContent='Yeni ada bekleniyor';$('#wSub').textContent='Ebeveyn panelinden haftalık ödev yüklenince ada açılır.';$('#stations').innerHTML='';$('#roboMap').style.cssText='left:17%;top:68%';return}
-  $('#wTitle').textContent=(w.pack.emoji||'🏝️')+' '+w.pack.title;$('#wSub').textContent=(w.pack.titleTr||'')+(w.sample?' · örnek ada':'')+(w.status==='done'?' · tamamlandı ✓':'');
-  let cur=ORDER.find(k=>!w.stations[k].done)||'boss';
-  $('#stations').innerHTML=ORDER.map((k,i)=>{const s=w.stations[k];const lock=i>0&&!w.stations[ORDER[i-1]].done&&!s.done;return `<button class="st ${s.done?'done':''} ${k===cur&&!s.done?'now':''} ${lock?'lock':''}" data-st="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" aria-label="${ST[k].n}${lock?' (kilitli)':''}"><i>${ST[k].ic}</i><b>${ST[k].n}${s.done&&k!=='meet'?' '+s.best+'%':''}</b></button>`}).join('');
-  const P=POS[cur];$('#roboMap').style.left=(P[0]-8.5)+'%';$('#roboMap').style.top=(P[1]+7)+'%'}
+  NT=nextTask();const fin=w&&w.status==='done';const extra=NT.kind==='review'||NT.kind==='train';
+  $('#mEn').textContent=NT.en;$('#mTr').textContent=NT.tr;
+  $('#mHead').textContent=fin?'🏆 Bu ada tamamlandı':extra?'Önce kısa bir ek görev':`Sıradaki görev · Adım ${ORDER.indexOf(NT.kind)+1}/5`;
+  $('#mGo').textContent=NT.kind?(ST[NT.kind].ic+' '+ST[NT.kind].n+' · Başla'):'Örnek adayı dene';
+  $('#mGo').className='btn '+(fin&&extra?'alt':'go');
+  const opt=$('#mOpt');opt.classList.toggle('hide',!(fin||dd>=p.goal));opt.textContent=fin?'İsteğe bağlı: kelimeleri parlatıp yıldız toplayabilirsin. Yeni ada, ebeveynin bir sonraki ödevi yüklemesiyle açılır.':'Bugünün hedefi tamam ✓ İstersen devam edebilirsin.';
+  $('#path').innerHTML=w?ORDER.map(k=>`<span class="${w.stations[k].done?'d':(k===NT.kind?'n':'')}">${w.stations[k].done?'✓ ':''}${ST[k].n}</span>`).join(''):'';
+  $('#cup').classList.add('hide');
+  if(!w){$('#wTitle').textContent='Yeni ada bekleniyor';$('#wSub').textContent='Ebeveyn panelinden haftalık ödev yüklenince ada açılır.';$('#stations').innerHTML='';$('#trail').innerHTML='';$('#roboMap').style.cssText='left:17%;top:68%';return}
+  $('#wTitle').textContent=(w.pack.emoji||'🏝️')+' '+w.pack.title;$('#wSub').textContent=(w.pack.titleTr||'')+(w.sample?' · örnek ada':'')+(w.status==='done'?' · tamamlandı 🏆':'');
+  let cur=ORDER.find(k=>!w.stations[k].done);
+  const stars=b=>b>=90?'★★★':b>=70?'★★☆':'★☆☆';
+  $('#trail').innerHTML=ORDER.slice(1).map((k,i)=>{const a=POS[ORDER[i]],b=POS[k],d=w.stations[k].done;return `<line x1="${a[0]*10}" y1="${a[1]*6}" x2="${b[0]*10}" y2="${b[1]*6}" stroke="${d?'#21b573':'#fff'}" stroke-width="${d?12:7}" stroke-linecap="round" ${d?'':'stroke-dasharray="4 16" opacity=".9"'}/>`}).join('');
+  $('#stations').innerHTML=ORDER.map((k,i)=>{const s=w.stations[k];const lock=i>0&&!w.stations[ORDER[i-1]].done&&!s.done;const now=k===cur;const ic=k==='boss'&&s.done?'🏆':ST[k].ic;
+    return `<button class="st ${s.done?'done':''} ${now?'now':''} ${lock?'lock':''}" data-st="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" aria-label="${ST[k].n}${s.done?' (tamamlandı)':lock?' (kilitli)':now?' (sıradaki)':''}">${now?'<u>Sıradaki</u>':''}<i>${ic}${s.done?'<s>✓</s>':lock?'<s>🔒</s>':''}</i><b>${ST[k].n}${s.done&&k!=='meet'?` <em>${stars(s.best)}</em>`:''}</b></button>`}).join('');
+  const P=POS[cur||'boss'];$('#roboMap').style.left=(P[0]-8.5)+'%';$('#roboMap').style.top=(P[1]+7)+'%';
+  if(!cur){const c=$('#cup');c.classList.remove('hide');c.style.left=(POS.boss[0]+7)+'%';c.style.top=(POS.boss[1]-2)+'%';$('#roboMap').style.left='84%';$('#roboMap').style.top='74%'}}
 $('#stations').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(b.classList.contains('lock')){say('Önce önceki durağı bitirelim.','tr');toast('🔒 Önce önceki durağı bitir.');return}startRun(b.dataset.st)});
 $('#mGo').addEventListener('click',()=>{if(!NT.kind){newWeek(DEMO,true);save('demo');renderHome();return}startRun(NT.kind)});
 $('#mSay').addEventListener('click',()=>{say(NT.en,'en');setTimeout(()=>say(NT.tr,'tr'),1400)});
