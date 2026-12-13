@@ -452,7 +452,7 @@ function finish(){const p=S.profile,w=W[R.wid];const pct=R.n?Math.round(R.c/R.n*
     if(R.kind==='boss'){const sk=R.sk||{};const low=Object.keys(sk).filter(k=>sk[k][1]>=2&&sk[k][0]/sk[k][1]<.5);const pass=pct>=passMark()&&!low.length;
       const weakSk=Object.keys(sk).filter(k=>sk[k][0]/sk[k][1]<passMark()/100);w.exams=[...(w.exams||[]),{t:Date.now(),pct,sk,pass}].slice(-10);
       if(pass){if(first){bonus=20;p.parts++;msg='Roket parçası kazandın! 🚀'}w.status='done';title='Ada Sınavını geçtin!';s.done=true;w.needTrain=false;w.weakSk=[];const nx=openNext();if(nx)msg+=` Yeni ada açıldı: ${nx.pack.title} 🏝️`}
-      else{title='Sınav bu sefer olmadı';mood='sad';w.needTrain=true;w.weakSk=weakSk.length?weakSk:low;msg=pct>=passMark()?`Toplam puan yeterli ama ${low.map(k=>SK[k]).join(', ')} bölümünde %50'nin altında kaldın.`:`Geçmek için en az %${passMark()} gerekiyor.`;msg+=' Önce antrenman yapacağız, sonra sınava tekrar gireceksin. Yeni ada bu sınav geçilince açılacak.'}
+      else if(s.done){title='Tekrar denemesi';msg='Bu adayı zaten geçmiştin; bu deneme ilerlemeni değiştirmez. Zayıf kelimeler tekrar görevlerine eklendi.'}else{title='Sınav bu sefer olmadı';mood='sad';w.needTrain=true;w.weakSk=weakSk.length?weakSk:low;msg=pct>=passMark()?`Toplam puan yeterli ama ${low.map(k=>SK[k]).join(', ')} bölümünde %50'nin altında kaldın.`:`Geçmek için en az %${passMark()} gerekiyor.`;msg+=' Önce antrenman yapacağız, sonra sınava tekrar gireceksin. Yeni ada bu sınav geçilince açılacak.'}
       R.bossRep=sk}
     else{s.done=true;if(first)bonus=pct>=90?10:5}
     s.best=Math.max(s.best,pct);if(R.kind==='play'&&first)w.trained=false}
