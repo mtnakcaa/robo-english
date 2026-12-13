@@ -144,7 +144,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
       <g fill="#fff" opacity=".9"><ellipse cx="560" cy="60" rx="60" ry="20"/><ellipse cx="600" cy="48" rx="40" ry="22"/><ellipse cx="300" cy="90" rx="50" ry="16"/></g>
       <circle cx="80" cy="60" r="34" fill="#ffe066"/>
     </svg>
-    <div id="flag"><h2 id="wTitle">Ada yükleniyor…</h2><span id="wSub"></span></div>
+    <div id="flag"><h2 id="wTitle">Ada yükleniyor…</h2><span id="wSub"></span></div><button class="tb" id="bArch" style="position:absolute;right:3%;top:4%">🗺️ Takımadalarım</button>
     <div id="stations"></div>
     <div id="roboMap"></div><div id="cup" class="hide">🏆</div>
   </section>
@@ -270,6 +270,13 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .tabs button{background:#0003;color:#fff;font-weight:800;padding:6px 16px}.tabs button.on{background:#fff;color:#16212e}
 .stars{color:#f5a524;letter-spacing:1px}
 </style>
+<style>
+#archBox{position:relative;max-width:1000px;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 8px 0 #0003}
+#archBox svg{display:block;width:100%;height:auto}
+#archBox .isl{cursor:pointer}#archBox .isl:focus-visible{outline:none}#archBox .isl:focus-visible .blob{stroke:#ffd36b;stroke-width:8}
+.archStat{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+</style>
+<section class="ov hide" id="arch"><div class="wrap"><div class="ovh"><h2>Takımadalarım</h2><button class="x" data-close aria-label="Kapat">✕</button></div><div class="archStat" id="archStat"></div><div id="archBox"></div><p style="color:#fff">Bitirdiğin adalara dokunup tekrar oynayabilirsin. Puanların güncellenir, ilerlemen değişmez.</p></div></section>
 <section class="ov hide" id="album"><div class="wrap"><div class="ovh"><h2>Albüm · My cards</h2><button class="x" data-close aria-label="Kapat">✕</button></div><p style="color:#fff;margin-top:0">Adaları geçtikçe, kelime öğrendikçe, yazıp çark çevirdikçe yeni kartlar kazanırsın.</p><div class="cards" id="aGrid"></div></div></section>
 <section class="ov hide" id="words"><div class="wrap"><div class="ovh"><h2>Kelimelerim · My words</h2><button class="x" data-close aria-label="Kapat">✕</button></div><div class="tabs" id="wTabs"></div><div class="grid" id="wGrid"></div></div></section>
 
@@ -426,7 +433,7 @@ const queue=()=>Object.values(W).filter(w=>w.status==='queued').sort((a,b)=>a.cr
 function openNext(){const q=queue()[0];if(!q)return null;q.status='active';q.createdAt=q.createdAt;regWords(q);S.active=q.id;return q}
 function counts(){let n=0,l=0,d=0;for(const k in S.words){const s=status(S.words[k]);s==='new'?n++:s==='done'?d++:l++}return[n,l,d]}
 let NT=null;
-function renderHome(){const p=S.profile,w=W[S.active];applyA11y();renderModes();
+function renderHome(){if(VIS&&(!W[VIS]||VIS===S.active))VIS=null;const p=S.profile,w=W[VIS||S.active];applyA11y();renderModes();
   $('#hStars').textContent=p.stars;$('#hStreak').textContent=p.streak;$('#hParts').textContent=(p.parts%10)+'/10';
   $('#rank').textContent='· '+RANKS[Math.min(RANKS.length-1,Math.floor(p.parts/10))];
   $('#rocket').innerHTML=Array.from({length:10},(_,i)=>`<span class="${i<p.parts%10?'on':''}"></span>`).join('');
@@ -439,10 +446,11 @@ function renderHome(){const p=S.profile,w=W[S.active];applyA11y();renderModes();
   $('#mGo').textContent=NT.kind?(ST[NT.kind].ic+' '+ST[NT.kind].n+' · Başla'):'Örnek adayı dene';
   $('#mGo').className='btn '+(fin&&extra?'alt':'go');
   const qn=queue().length;const opt=$('#mOpt');opt.classList.toggle('hide',!(fin||dd>=p.goal||qn));opt.textContent=qn&&!fin?`🔒 Yeni ada hazır! Bu adanın sınavını geçince açılacak.`:fin?'İsteğe bağlı: kelimeleri parlatıp yıldız toplayabilirsin. Yeni ada, ebeveynin bir sonraki ödevi yüklemesiyle açılır.':'Bugünün hedefi tamam ✓ İstersen devam edebilirsin.';
+  if(VIS){$('#mHead').textContent='🗺️ Eski ada ziyareti';$('#mEn').textContent='Welcome back!';$('#mTr').textContent='Bu adayı tekrar oynuyorsun. Duraklara dokunarak istediğini oyna; puanların güncellenir, ilerlemen değişmez.';$('#mGo').textContent='🏝️ Ana adana dön';$('#mGo').className='btn alt';opt.classList.add('hide')}
   $('#path').innerHTML=w?ORDER.map(k=>`<span class="${w.stations[k].done?'d':(k===NT.kind?'n':'')}">${w.stations[k].done?'✓ ':''}${ST[k].n}</span>`).join(''):'';
   $('#cup').classList.add('hide');
   if(!w){$('#wTitle').textContent='Yeni ada bekleniyor';$('#wSub').textContent='Ebeveyn panelinden haftalık ödev yüklenince ada açılır.';$('#stations').innerHTML='';$('#trail').innerHTML='';$('#roboMap').style.cssText='left:17%;top:68%';return}
-  $('#wTitle').textContent=(w.pack.emoji||'🏝️')+' '+w.pack.title;$('#wSub').textContent=(w.pack.titleTr||'')+(w.sample?' · örnek ada':'')+(w.status==='done'?' · tamamlandı 🏆':'');
+  $('#wTitle').textContent=(w.pack.emoji||'🏝️')+' '+w.pack.title;$('#wSub').textContent=(VIS?'Ziyaret · ':'')+(w.pack.titleTr||'')+(w.sample?' · örnek ada':'')+(w.status==='done'?' · tamamlandı 🏆':'');
   let cur=ORDER.find(k=>!w.stations[k].done);
   const stars=b=>b>=90?'★★★':b>=70?'★★☆':'★☆☆';
   $('#trail').innerHTML=ORDER.slice(1).map((k,i)=>{const a=POS[ORDER[i]],b=POS[k],d=w.stations[k].done;return `<line x1="${a[0]*10}" y1="${a[1]*6}" x2="${b[0]*10}" y2="${b[1]*6}" stroke="${d?'#21b573':'#fff'}" stroke-width="${d?12:7}" stroke-linecap="round" ${d?'':'stroke-dasharray="4 16" opacity=".9"'}/>`}).join('');
@@ -450,8 +458,8 @@ function renderHome(){const p=S.profile,w=W[S.active];applyA11y();renderModes();
     return `<button class="st ${s.done?'done':''} ${now?'now':''} ${lock?'lock':''}" data-st="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" aria-label="${ST[k].n}${s.done?' (tamamlandı)':lock?' (kilitli)':now?' (sıradaki)':''}">${now?'<u>Sıradaki</u>':''}<i>${ic}${s.done?'<s>✓</s>':lock?'<s>🔒</s>':''}</i><b>${ST[k].n}${s.done&&k!=='meet'?` <em>${stars(s.best)}</em>`:''}</b></button>`}).join('');
   const P=POS[cur||'boss'];$('#roboMap').style.left=(P[0]-8.5)+'%';$('#roboMap').style.top=(P[1]+7)+'%';
   if(!cur){const c=$('#cup');c.classList.remove('hide');c.style.left=(POS.boss[0]+7)+'%';c.style.top=(POS.boss[1]-2)+'%';$('#roboMap').style.left='84%';$('#roboMap').style.top='74%'}}
-$('#stations').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(b.classList.contains('lock')){say('Önce önceki durağı bitirelim.','tr');toast('🔒 Önce önceki durağı bitir.');return}const w=W[S.active];if(b.dataset.st==='boss'&&w&&w.needTrain){toast('💪 Önce antrenman yapmalısın, sonra sınava tekrar girebilirsin.');startRun('train');return}startRun(b.dataset.st)});
-$('#mGo').addEventListener('click',()=>{if(!NT.kind){newWeek(DEMO,true);save('demo');renderHome();return}startRun(NT.kind)});
+$('#stations').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;if(b.classList.contains('lock')){say('Önce önceki durağı bitirelim.','tr');toast('🔒 Önce önceki durağı bitir.');return}const w=W[VIS||S.active];if(b.dataset.st==='boss'&&w&&w.needTrain){toast('💪 Önce antrenman yapmalısın, sonra sınava tekrar girebilirsin.');startRun('train');return}startRun(b.dataset.st)});
+$('#mGo').addEventListener('click',()=>{if(VIS){VIS=null;renderHome();return}if(!NT.kind){newWeek(DEMO,true);save('demo');renderHome();return}startRun(NT.kind)});
 $('#mSay').addEventListener('click',()=>{say(NT.en,'en');setTimeout(()=>say(NT.tr,'tr'),1400)});
 
 /* ---------- runner ---------- */
@@ -461,7 +469,7 @@ function timeLeft(){const p=S.profile;if(!p.limit)return Infinity;return p.limit
 function timeUp(){dlg(`${robo(S.profile.wear,'sad')}<h3 style="font-size:28px;text-align:center">Bugünlük oyun süren doldu</h3><p style="text-align:center">Gözlerini dinlendir, biraz hareket et. Yarın Robo seni bekliyor! 👋</p><div class="f"><label for="tuPin">Ebeveyn: 10 dakika ek süre için PIN</label><input id="tuPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off"></div><div class="row"><button class="btn alt" data-x>Tamam</button><button class="btn go" id="tuOk">+10 dk</button></div>`);
   $('#tuOk').onclick=()=>{if($('#tuPin').value===S.profile.pin&&S.profile.pin){const p=S.profile;p.extra={d:today(),n:(p.extra.d===today()?p.extra.n:0)+10};save();closeDlg();renderHome();toast('+10 dakika eklendi')}else toast('PIN yanlış')}}
 const T0=Date.now();let breakShown=false;
-function startRun(kind){const wid=S.active;if(timeLeft()<=0){timeUp();return}if(['meet','play','story','write','boss','train'].includes(kind)&&!W[wid]){toast('Önce bir ada gerekli.');return}
+function startRun(kind){const wid=VIS||S.active;if(timeLeft()<=0){timeUp();return}if(['meet','play','story','write','boss','train'].includes(kind)&&!W[wid]){toast('Önce bir ada gerekli.');return}
   if((kind==='cark'||kind==='yazi')&&bagKeys().length<4){toast('Torbada yeterli kelime yok. Önce bir adayı başlat.');return}
   const items=build(kind,wid);if(!items.length){toast('Bu görev için yeterli kelime yok.');return}
   R={kind,wid,items,i:0,c:0,n:0,stars:0,hearts:0,t0:Date.now(),wrong:[],tries:0,lock:false};
@@ -574,7 +582,7 @@ function finish(){const p=S.profile,w=W[R.wid];const pct=R.n?Math.round(R.c/R.n*
   if(w&&ST[R.kind]&&w.stations[R.kind]){const s=w.stations[R.kind];s.tries++;const first=!s.done;
     if(R.kind==='boss'){const sk=R.sk||{};const low=Object.keys(sk).filter(k=>sk[k][1]>=2&&sk[k][0]/sk[k][1]<.5);const pass=pct>=passMark()&&!low.length;
       const weakSk=Object.keys(sk).filter(k=>sk[k][0]/sk[k][1]<passMark()/100);w.exams=[...(w.exams||[]),{t:Date.now(),pct,sk,pass}].slice(-10);
-      if(pass){if(first){bonus=20;p.parts++;msg='Roket parçası kazandın! 🚀'}w.status='done';title='Ada Sınavını geçtin!';s.done=true;w.needTrain=false;w.weakSk=[];const nx=openNext();if(nx)msg+=` Yeni ada açıldı: ${nx.pack.title} 🏝️`}
+      if(pass){if(first){bonus=20;p.parts++;msg='Roket parçası kazandın! 🚀'}w.status='done';title='Ada Sınavını geçtin!';s.done=true;w.needTrain=false;w.weakSk=[];const nx=R.wid===S.active?openNext():null;if(nx)msg+=` Yeni ada açıldı: ${nx.pack.title} 🏝️`}
       else if(s.done){title='Tekrar denemesi';msg='Bu adayı zaten geçmiştin; bu deneme ilerlemeni değiştirmez. Zayıf kelimeler tekrar görevlerine eklendi.'}else{title='Sınav bu sefer olmadı';mood='sad';w.needTrain=true;w.weakSk=weakSk.length?weakSk:low;msg=pct>=passMark()?`Toplam puan yeterli ama ${low.map(k=>SK[k]).join(', ')} bölümünde %50'nin altında kaldın.`:`Geçmek için en az %${passMark()} gerekiyor.`;msg+=' Önce antrenman yapacağız, sonra sınava tekrar gireceksin. Yeni ada bu sınav geçilince açılacak.'}
       R.bossRep=sk}
     else{s.done=true;if(first)bonus=pct>=90?10:5}
@@ -609,6 +617,31 @@ function checkAwards(){const p=S.profile;p.cards=p.cards||[];const have=new Set(
 function renderAlbum(){const have=S.profile.cards||[];const ids=new Set(have.map(c=>c.id));
   $('#aGrid').innerHTML=have.map(c=>`<div class="cardx ${c.isl?'isl':''}"><span class="e">${esc(c.e)}</span><b>${esc(c.t)}</b><span>${esc(c.s)}</span><span class="mute" style="color:#16212e99">${esc(c.d)}</span></div>`).join('')+MILES.filter(m=>!ids.has(m.id)).map(m=>`<div class="cardx lock"><span class="e">❔</span><b>${esc(m.t)}</b><span>${esc(m.s)}</span></div>`).join('')}
 $('#bAlbum').onclick=()=>{checkAwards();renderAlbum();$('#album').classList.remove('hide')};
+/* ---------- archipelago ---------- */
+let VIS=null;
+function renderArch(){const list=Object.values(W).sort((a,b)=>a.createdAt-b.createdAt);const items=[...list,{ghost:1}];const cols=3,rowH=250,X=[180,500,820];
+  const pos=items.map((_,i)=>{const r=Math.floor(i/cols),c=i%cols;return[r%2?X[cols-1-c]:X[c],140+r*rowH]});const H=140+Math.ceil(items.length/cols)*rowH;
+  const done=list.filter(w=>w.status==='done').length;
+  $('#archStat').innerHTML=[['🏝️',list.filter(w=>w.status!=='queued').length+' ada'],['🏆',done+' tamamlandı'],['📚',bagKeys().length+' kelime'],['🚀',S.profile.parts+' roket parçası']].map(([e,t])=>`<span class="chip">${e} ${esc(t)}</span>`).join('');
+  const blob=(w,h)=>`M${-w} 10 C${-w} ${-h} ${-w*.3} ${-h-14} 0 ${-h} C${w*.4} ${-h-12} ${w} ${-h*.7} ${w} 8 C${w} ${h*.6} ${w*.3} ${h} 0 ${h*.9} C${-w*.5} ${h} ${-w} ${h*.6} ${-w} 10Z`;
+  $('#archBox').innerHTML=`<svg viewBox="0 0 1000 ${H}" role="group" aria-label="Takımada haritası"><defs><linearGradient id="aSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc3ff"/><stop offset="1" stop-color="#0f6cbc"/></linearGradient></defs><rect width="1000" height="${H}" fill="url(#aSea)"/>
+  ${Array.from({length:Math.ceil(H/120)},(_,i)=>`<path d="M${(i*173)%900+30} ${60+i*120} q30 -14 60 0 t60 0" stroke="#fff" stroke-width="4" fill="none" opacity=".3"/>`).join('')}
+  <polyline points="${pos.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="4 16" stroke-linecap="round" opacity=".85"/>
+  ${items.map((w,i)=>{const[x,y]=pos[i];if(w.ghost)return `<g class="isl" data-g="1" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="Gelecek ada"><path class="blob" d="${blob(110,70)}" fill="#ffffff" opacity=".35" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/><text y="12" font-size="56" text-anchor="middle" fill="#fff">?</text><text y="104" font-size="24" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito">Gelecek hafta</text></g>`;
+    const act=w.id===S.active,dn=w.status==='done',q=w.status==='queued';const best=w.stations?.boss?.best||0;
+    const lab=q?'🔒 Sırada':act&&!dn?'📍 Şu an buradasın':dn?(w.override?'✓ Geçildi':'🏆 '+(best?best+'%':'Tamam')):'Ziyaret et';
+    return `<g class="isl" data-id="${esc(w.id)}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="${esc(w.pack.title)}: ${esc(lab)}"${q?' opacity=".55"':''}>
+      <ellipse cx="0" cy="${76}" rx="120" ry="14" fill="#0b4f8a" opacity=".35"/><path class="blob" d="${blob(118,72)}" fill="${q?'#c9d3dc':'#f4c25a'}" stroke="${act?'#ff5a4e':'#e9b04a'}" stroke-width="${act?8:4}"/><path d="${blob(78,44)}" transform="translate(0 -6)" fill="${q?'#aab6c2':'#4fbf5c'}"/>
+      <text y="6" font-size="58" text-anchor="middle" dominant-baseline="central">${esc(w.pack.emoji||'🏝️')}</text>
+      ${dn?`<g transform="translate(70 -70)"><line x1="0" y1="0" x2="0" y2="-54" stroke="#3a4250" stroke-width="5"/><path d="M0 -54 L40 -44 L0 -32Z" fill="#21b573"/></g>`:''}
+      ${act&&!dn?`<circle cx="-84" cy="-58" r="22" fill="#ff5a4e"/><text x="-84" y="-50" font-size="24" text-anchor="middle" fill="#fff">📍</text>`:''}
+      <rect x="-118" y="88" width="236" height="62" rx="16" fill="#16212ecc"/><text y="114" font-size="22" font-weight="800" text-anchor="middle" fill="#fff" font-family="Nunito">${esc(String(w.pack.title).slice(0,20))}</text><text y="140" font-size="18" text-anchor="middle" fill="#ffd36b" font-family="Nunito" font-weight="700">${esc(lab)}</text></g>`}).join('')}</svg>`}
+function archPick(g){if(!g)return;if(g.dataset.g){toast('Yeni ada, ebeveynin bir sonraki ödevi yüklemesiyle gelecek 🌊');return}const w=W[g.dataset.id];if(!w)return;
+  if(w.status==='queued'){toast('🔒 Bu ada, şu anki adanın sınavı geçilince açılacak.');return}
+  VIS=w.id===S.active?null:w.id;$('#arch').classList.add('hide');MODE='ada';renderHome();if(VIS)toast(`${w.pack.emoji||'🏝️'} ${w.pack.title} adasına hoş geldin!`)}
+$('#archBox').addEventListener('click',e=>archPick(e.target.closest('.isl')));
+$('#archBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();archPick(e.target.closest('.isl'))}});
+$('#bArch').onclick=()=>{renderArch();$('#arch').classList.remove('hide')};
 /* ---------- modes ---------- */
 let MODE='ada';try{MODE=localStorage.getItem('egp_mode')||'ada'}catch(e){}
 function renderModes(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('#main').classList.toggle('hide',MODE!=='ada');$('#yaziP').classList.toggle('hide',MODE!=='yazi');$('#carkP').classList.toggle('hide',MODE!=='cark');
