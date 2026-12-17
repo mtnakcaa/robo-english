@@ -236,6 +236,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .trw{width:100%;margin-top:10px}.trw canvas{display:block;margin:0 auto;background:var(--soft);border-radius:16px;touch-action:none}
 .rec{background:var(--coral);color:#fff;font-weight:800;padding:8px 22px;border-radius:999px;min-height:64px;font-size:20px}
 .rec.on{animation:pulse 1s infinite}
+.tries{margin:8px 0 0;color:var(--coral);letter-spacing:6px;font-size:18px}
 .story.lf p span{filter:blur(8px)}
 .wheel{position:relative;width:min(78vw,380px);margin:10px auto 0}.wheel svg{width:100%;display:block;transition:transform 2.6s cubic-bezier(.15,.7,.2,1)}
 .wheel .ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);font-size:34px;color:var(--coral);z-index:2;text-shadow:0 2px 0 #0004}
@@ -481,36 +482,53 @@ function trLine(t){if(!t)return'';const g=G();return g.trAlways?`<p class="tr">$
 stage().addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t){t.parentElement.textContent=t.dataset.tr}const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,'en')});
 function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const it=R.items[R.i];const g=G();
   const w=it.k?wd(it.k):null;let h=bossHead();
-  if(it.t==='speak'){const txt=w.en;const mic=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
-    h+=`<div class="q"><div class="big">${esc(pic(w))}</div><h3>${esc(txt)}</h3><p class="tr">Dinle ve sesli söyle${mic?'. Kaydet, sonra kendini dinle.':'.'}</p><div class="row"><button class="say" data-say="${esc(txt)}" aria-label="Robo'yu dinle">🔊</button>${mic?`<button class="rec" id="spRec">🎙️ Kaydet</button><button class="say hide" id="spMe" aria-label="Kendini dinle">▶️</button>`:''}</div><p class="mute" id="spMsg" style="min-height:1.5em;margin:8px 0 0"></p></div><div class="row"><button class="btn alt" id="spAgain">🔊 Bir daha dinle</button><button class="btn go" id="spOk">Söyledim ✓</button></div>`;
-    stage().innerHTML=h;say(txt);let rec=null,stream=null,url=null,tm=null;
-    R.cleanup=()=>{clearTimeout(tm);try{if(rec&&rec.state==='recording')rec.stop()}catch(e){}if(stream)stream.getTracks().forEach(t=>t.stop());if(url)URL.revokeObjectURL(url)};
-    $('#spAgain').onclick=()=>say(txt);
-    $('#spOk').onclick=()=>{R.spoke=(R.spoke||0)+1;addStars(1);beep(true);feedback(true,'Harika telaffuz! 🎤')};
-    const b=$('#spRec');if(b)b.onclick=async()=>{if(rec&&rec.state==='recording'){rec.stop();return}
-      try{stream=stream||await navigator.mediaDevices.getUserMedia({audio:true});const ch=[];rec=new MediaRecorder(stream);rec.ondataavailable=e=>ch.push(e.data);
-        rec.onstop=()=>{clearTimeout(tm);b.classList.remove('on');b.textContent='🎙️ Tekrar kaydet';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob(ch,{type:rec.mimeType}));const me=$('#spMe');me.classList.remove('hide');const au=new Audio(url);me.onclick=()=>au.play().catch(()=>{});au.play().catch(()=>{});$('#spMsg').textContent='Kendi sesini Robo\'nunkiyle karşılaştır: 🔊 ve ▶️';};
-        rec.start();b.classList.add('on');b.textContent='⏹️ Durdur';$('#spMsg').textContent='Şimdi söyle!';tm=setTimeout(()=>{if(rec.state==='recording')rec.stop()},4000)}
-      catch(e){b.remove();$('#spMsg').textContent='Mikrofon kullanılamıyor. Sesli söyle, sonra "Söyledim"e dokun.'}};return}
-  if(it.t==='trace'){const word=w.en;
-    h+=`<div class="q"><h3>Trace the word</h3><p class="tr">Parmağınla harflerin üzerinden geç · ${esc(w.tr)}</p><div class="row"><button class="say" data-say="${esc(word)}" aria-label="Dinle">🔊</button></div><div class="trw"><canvas id="tc"></canvas></div></div><div class="row"><button class="btn alt" id="tcClr">🧽 Sil</button><button class="btn go" id="tcOk">Bitti ✓</button></div>`;
-    stage().innerHTML=h;say(word);
+  if(it.t==='speak'){const txt=w.en;const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;const canSR=!!SRc&&S.profile.pron!==0&&navigator.onLine!==false;
+    h+=`<div class="q"><div class="big">${esc(pic(w))}</div><h3>${esc(txt)}</h3><p class="tr">${canSR?'Önce dinle. Sonra mikrofona dokun ve kelimeyi yüksek sesle söyle.':'Dinle ve yüksek sesle söyle.'}</p><div class="row"><button class="say" data-say="${esc(txt)}" aria-label="Robo'yu dinle">🔊</button>${canSR?'<button class="rec" id="spMic">🎤 Söyle</button>':''}</div><p class="tries" id="spTry" aria-hidden="true"></p><p id="spMsg" style="min-height:1.6em;margin:8px 0 0;font-weight:700"></p></div><div class="row" id="spRow">${canSR?'':'<button class="btn go" id="spSelf">Söyledim ✓</button>'}</div>`;
+    stage().innerHTML=h;say(txt);let att=0,busy=null;const MAX=3,msg=t=>{$('#spMsg').textContent=t};const dots=()=>{$('#spTry').textContent=canSR?'●'.repeat(att)+'○'.repeat(MAX-att):''};dots();
+    R.cleanup=()=>{try{busy&&busy.abort()}catch(e){}};
+    const done=(ok,score,heard)=>{R.n++;S.pron=S.pron||{};const pr=S.pron[it.k]=S.pron[it.k]||{ok:0,bad:0};if(ok){R.c++;pr.ok++;R.spoke=(R.spoke||0)+1;addStars(score>=.93?2:1);beep(true);feedback(true,score>=.93?'Mükemmel telaffuz! 🎤':'Güzel söyledin! 🎤')}else{pr.bad++;pr.last=heard||'';R.wrong.push(it);beep(false);feedback(false,`Bunu biraz daha çalışalım. Doğrusu: ${txt}`);say(txt)}};
+    if(!canSR){$('#spSelf').onclick=()=>{R.spoke=(R.spoke||0)+1;feedback(true,'Tamam! (Telaffuz kontrol edilmedi)')};return}
+    $('#spMic').onclick=()=>{if(busy||R.lock)return;try{speechSynthesis.cancel()}catch(e){}const r=new SRc();busy=r;r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;let got=false;
+      const b=$('#spMic');b.classList.add('on');b.textContent='👂 Dinliyorum…';msg('');
+      const end=()=>{busy=null;b.classList.remove('on');b.textContent='🎤 Tekrar söyle'};
+      r.onresult=e=>{got=true;const alts=[...e.results[0]].map(a=>a.transcript);const {score,heard}=pronScore(txt,alts);end();att++;dots();
+        if(score>=.85)return done(true,score,heard);
+        if(att>=MAX)return done(false,score,heard);
+        msg(score>=.6?`Neredeyse! Robo "${heard}" duydu. 🔊 ile bir daha dinle, sonra söyle.`:`Robo "${heard}" duydu. Dinle ve tekrar dene.`)};
+      r.onerror=e=>{got=true;end();const er=e.error;if(er==='no-speech')msg('Seni duyamadım. Tableti yaklaştırıp daha yüksek sesle söyle.');else if(er==='not-allowed'||er==='service-not-allowed')msg('Mikrofon izni yok. Ebeveyn ayarlardan telaffuz kontrolünü kapatabilir.');else if(er==='network')msg('İnternet yok, telaffuz kontrol edilemiyor. Söyleyip devam et.'),$('#spRow').innerHTML='<button class="btn go" id="spSelf">Söyledim ✓</button>',$('#spSelf').onclick=()=>feedback(true,'Tamam! (Telaffuz kontrol edilmedi)');else msg('Bir sorun oldu, tekrar dene.')};
+      r.onend=()=>{if(!got){end();msg('Seni duyamadım. Daha yüksek sesle söyle.')}};
+      try{r.start()}catch(e){end();msg('Mikrofon başlatılamadı, tekrar dene.')}};return}
+  if(it.t==='trace'){const word=w.en;R.tt=R.tt||0;
+    h+=`<div class="q"><h3>Trace the word</h3><p class="tr">Parmağınla her harfin üzerinden dikkatlice geç · ${esc(w.tr)}</p><div class="row"><button class="say" data-say="${esc(word)}" aria-label="Dinle">🔊</button></div><div class="trw"><canvas id="tc"></canvas></div><p id="tcMsg" style="min-height:1.6em;margin:8px 0 0;font-weight:700"></p></div><div class="row"><button class="btn alt" id="tcClr">🧽 Sil</button><button class="btn go" id="tcOk">Bitti ✓</button></div>`;
+    stage().innerHTML=h;say(word);let tries=0;
     (async()=>{try{await document.fonts.load('800 60px Nunito')}catch(e){}
-      const cv=$('#tc');if(!cv)return;const W0=Math.min(cv.parentElement.clientWidth||700,860),H0=Math.round(Math.max(160,Math.min(280,W0*.38))),dpr=window.devicePixelRatio||1;
+      const cv=$('#tc');if(!cv)return;const W0=Math.min(cv.parentElement.clientWidth||700,860),H0=Math.round(Math.max(170,Math.min(300,W0*.4))),dpr=window.devicePixelRatio||1;
       cv.width=W0*dpr;cv.height=H0*dpr;cv.style.width=W0+'px';cv.style.height=H0+'px';const c=cv.getContext('2d');c.scale(dpr,dpr);
-      let fs=H0*.6;const F=()=>`800 ${fs}px Nunito, sans-serif`;c.font=F();while(c.measureText(word).width>W0*.9&&fs>24){fs-=4;c.font=F()}
-      const tx=W0/2,ty=H0*.7;const mk=document.createElement('canvas');mk.width=W0;mk.height=H0;const m=mk.getContext('2d');m.font=F();m.textAlign='center';m.fillText(word,tx,ty);const zn=document.createElement('canvas');zn.width=W0;zn.height=H0;const z=zn.getContext('2d');z.font=F();z.textAlign='center';z.lineJoin='round';z.lineWidth=fs*.3;z.fillText(word,tx,ty);z.strokeText(word,tx,ty);
-      const us=document.createElement('canvas');us.width=W0;us.height=H0;const u=us.getContext('2d');u.lineCap=u.lineJoin='round';u.lineWidth=fs*.2;
-      const base=()=>{c.clearRect(0,0,W0,H0);c.strokeStyle='rgba(120,150,180,.5)';c.lineWidth=2;[[ty,0],[ty-fs*.5,1],[ty-fs*.74,1]].forEach(([y,d])=>{c.setLineDash(d?[8,8]:[]);c.beginPath();c.moveTo(10,y);c.lineTo(W0-10,y);c.stroke()});c.setLineDash([]);
-        c.font=F();c.textAlign='center';c.fillStyle='rgba(130,150,175,.3)';c.fillText(word,tx,ty);c.setLineDash([5,7]);c.lineWidth=2;c.strokeStyle='rgba(110,130,160,.9)';c.strokeText(word,tx,ty);c.setLineDash([])};base();
+      let fs=H0*.62;const F=()=>`800 ${fs}px Nunito, sans-serif`;c.font=F();while(c.measureText(word).width>W0*.88&&fs>24){fs-=4;c.font=F()}
+      const tw=c.measureText(word).width,x0=(W0-tw)/2,ty=H0*.7;
+      const L=[...word].map((ch,i)=>{const a=c.measureText(word.slice(0,i)).width,b=c.measureText(word.slice(0,i+1)).width;return{ch,a:x0+a,b:x0+b}}).filter(l=>l.ch.trim());
+      const mk=(fn)=>{const k=document.createElement('canvas');k.width=W0;k.height=H0;const g=k.getContext('2d');g.font=F();g.textAlign='left';g.lineJoin='round';fn(g);return g};
+      const core=mk(g=>g.fillText(word,x0,ty));const zone=mk(g=>{g.lineWidth=fs*.16;g.fillText(word,x0,ty);g.strokeText(word,x0,ty)});
+      const us=document.createElement('canvas');us.width=W0;us.height=H0;const u=us.getContext('2d');u.lineCap=u.lineJoin='round';u.lineWidth=fs*.12;
+      const base=(bad=[])=>{c.clearRect(0,0,W0,H0);c.strokeStyle='rgba(120,150,180,.5)';c.lineWidth=2;[[ty,0],[ty-fs*.5,1],[ty-fs*.74,1]].forEach(([y,d])=>{c.setLineDash(d?[8,8]:[]);c.beginPath();c.moveTo(10,y);c.lineTo(W0-10,y);c.stroke()});c.setLineDash([]);
+        c.font=F();c.textAlign='left';c.fillStyle='rgba(130,150,175,.3)';c.fillText(word,x0,ty);c.setLineDash([5,7]);c.lineWidth=2;c.strokeStyle='rgba(110,130,160,.9)';c.strokeText(word,x0,ty);c.setLineDash([]);
+        bad.forEach(l=>{c.fillStyle='rgba(255,90,78,.22)';c.fillRect(l.a-4,ty-fs*.95,l.b-l.a+8,fs*1.2)})};base();
+      const redraw=()=>{const im=u.getImageData(0,0,W0,H0);const t=document.createElement('canvas');t.width=W0;t.height=H0;t.getContext('2d').putImageData(im,0,0);c.save();c.globalAlpha=.9;c.drawImage(t,0,0,W0,H0);c.restore()};
       let last=null;const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W0/r.width,(e.clientY-r.top)*H0/r.height]};
-      const seg=(a,b)=>{c.strokeStyle='#ff5a4e';c.lineCap=c.lineJoin='round';c.lineWidth=Math.max(6,fs*.1);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();u.beginPath();u.moveTo(a[0],a[1]);u.lineTo(b[0],b[1]);u.stroke()};
+      const seg=(a,b)=>{c.strokeStyle='#ff5a4e';c.lineCap=c.lineJoin='round';c.lineWidth=Math.max(6,fs*.1);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();u.strokeStyle='#ff5a4e';u.beginPath();u.moveTo(a[0],a[1]);u.lineTo(b[0],b[1]);u.stroke()};
       cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}last=pt(e);seg(last,[last[0]+.1,last[1]+.1])};
       cv.onpointermove=e=>{if(!last)return;const q=pt(e);seg(last,q);last=q};cv.onpointerup=cv.onpointercancel=()=>{last=null};
-      $('#tcClr').onclick=()=>{base();u.clearRect(0,0,W0,H0)};
-      $('#tcOk').onclick=()=>{if(R.lock)return;const md=m.getImageData(0,0,W0,H0).data,ud=u.getImageData(0,0,W0,H0).data,zd=z.getImageData(0,0,W0,H0).data;let t=0,hit=0,ink=0,out=0;for(let i=3;i<md.length;i+=20){if(md[i]>100){t++;if(ud[i]>0)hit++}if(ud[i]>0){ink++;if(zd[i]<50)out++}}const cov=t?hit/t:0,spill=ink?out/ink:1;
-        if(cov>=.5&&spill>.45){toast('Harflerin dışına çok taştın. Harflerin üzerinden git 🙂');return}
-        if(cov>=.5){R.traced=(R.traced||0)+1;addStars(1);beep(true);feedback(true,'Çok güzel yazdın! ✏️')}else toast(`Biraz daha: harflerin %${Math.round(cov*100)}'ini kapladın, %50 gerekli.`)}})();return}
+      $('#tcClr').onclick=()=>{base();u.clearRect(0,0,W0,H0);$('#tcMsg').textContent=''};
+      $('#tcOk').onclick=()=>{if(R.lock)return;const md=core.getImageData(0,0,W0,H0).data,zd=zone.getImageData(0,0,W0,H0).data,ud=u.getImageData(0,0,W0,H0).data;
+        const per=L.map(()=>[0,0]);let ink=0,out=0,tot=0,hit=0;
+        for(let y=0;y<H0;y+=2)for(let x=0;x<W0;x+=2){const i=(y*W0+x)*4+3;if(md[i]>110){tot++;const li=L.findIndex(l=>x>=l.a&&x<l.b);const on=ud[i]>0;if(on)hit++;if(li>=0){per[li][1]++;if(on)per[li][0]++}}if(ud[i]>0){ink++;if(zd[i]<40)out++}}
+        const cov=tot?hit/tot:0,spill=ink?out/ink:1,pl=per.map(p=>p[1]?p[0]/p[1]:1),bad=L.filter((l,i)=>pl[i]<.6),minL=Math.min(...pl);
+        if(!ink){$('#tcMsg').textContent='Önce parmağınla harflerin üzerinden geç.';return}
+        const ok=cov>=.75&&minL>=.6&&spill<=.22;tries++;
+        if(ok){R.n++;R.c++;R.traced=(R.traced||0)+1;const great=cov>=.88&&spill<=.12&&minL>=.75;addStars(great?2:1);beep(true);feedback(true,great?'Mükemmel yazdın! ✏️⭐':'Güzel yazdın! ✏️')}
+        else{beep(false);base(bad);redraw();const why=spill>.22?'Çizgilerin harflerin dışına taşıyor. Yavaşça, harflerin tam üzerinden git.':bad.length?`Şu harfleri tam çizmedin: ${bad.map(l=>l.ch).join(', ')} (kırmızıyla işaretli).`:'Harflerin daha fazlasının üzerinden geç.';
+          if(tries>=3){R.n++;R.wrong.push(it);feedback(false,'Bu kelimeyi bir sonraki turda tekrar yazacağız.');R.items.splice(Math.min(R.items.length,R.i+4),0,{t:'trace',k:it.k});return}
+          $('#tcMsg').textContent=why+` (${tries}/3)`}}})();return}
   if(it.t==='type'){const word=w.en.toLowerCase(),dict=it.mode==='dict';let val='';
     h+=`<div class="q"><div class="big" style="font-size:clamp(52px,9vw,90px)">${esc(pic(w))}</div>${dict?`<h3>Listen and write</h3><p class="tr">Dinle ve ezberden yaz · ${esc(w.tr)}</p>`:`<h3 class="copyw">${esc(w.en)}</h3><p class="tr">Bakarak klavyeyle yaz</p>`}<div class="row"><button class="say" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button></div><div class="slots" id="tySl" style="margin-top:10px"></div></div>${kbHtml(false)}`;
     stage().innerHTML=h;say(w.en);const draw=()=>{$('#tySl').innerHTML=[...word].map((ch,i)=>ch===' '?'<span class="slot sp"></span>':`<span class="slot">${esc(val[i]||'')}</span>`).join('')};draw();
@@ -567,6 +585,12 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
     $('#ansB').onclick=e=>{const b=e.target.closest('[data-j]');if(!b||R.lock)return;ans.splice(+b.dataset.j,1);draw()};
     $('#bChk').onclick=()=>{if(R.lock)return;const got=ans.map(a=>tiles[a].x).join(' ');const ok=norm(got)===norm(words.join(' '));if(!ok&&R.tries===0){R.tries=1;beep(false);toast('Sıralama tam değil, bir daha dene!');return}choose(null,ok,it,target,()=>{ans=words.map((_,i)=>tiles.findIndex(t=>t.i===i));draw()})};return}
 }
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const q=[i];for(let j=1;j<=n;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=q}return p[n]}
+const FILL=new Set(['a','an','the','my','his','her','your','its','our','their','i','to']);
+function pronScore(target,alts){const t=norm(target),tw=t.split(' ').length,tset=new Set(t.split(' '));let best=0,heard=(alts[0]||'').trim();
+  for(const a of alts){const h=norm(a).split(' ').filter(x=>tset.has(x)||!FILL.has(x)).join(' ');if(!h)continue;const hw=h.split(' ');const cs=[h];for(let i=0;i+tw<=hw.length;i++)cs.push(hw.slice(i,i+tw).join(' '));
+    for(const c of cs){let sc=1-lev(t,c)/Math.max(t.length,c.length,1);const ct=t.replace(/ /g,''),cc=c.replace(/ /g,'');sc=Math.max(sc,1-lev(ct,cc)/Math.max(ct.length,cc.length,1));if(sc>best){best=sc;heard=a.trim()}}}
+  return{score:best,heard}}
 function kbHtml(free){const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];return `<div class="kb">${rows.map((r,i)=>`<div>${[...r].map(ch=>`<button data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button data-k="⌫" class="w2" aria-label="Sil">⌫</button>':''}</div>`).join('')}<div><button data-k="'">'</button>${free?'<button data-k=",">,</button>':''}<button data-k=" " class="w6">boşluk</button>${free?'<button data-k=".">.</button><button data-k="?">?</button><button data-k="!">!</button>':''}</div></div>`}
 const WC=['#ff5a4e','#ffc233','#21b573','#2f9bf0','#ff7eb6','#8a6cf0','#2ec4a0','#ff9a3d'];
 function wheelSvg(ks){const n=ks.length,sg=360/n,r=100,P=a=>[r*Math.cos((a-90)*Math.PI/180),r*Math.sin((a-90)*Math.PI/180)];
@@ -770,6 +794,8 @@ function pReport(){const w=W[S.active];const h=S.history;const mins=f=>Math.roun
     <h3 style="font-size:20px;margin-top:16px">Kelimeler</h3><div class="scroll"><table class="tbl"><tbody>${ks.map(k=>{const x=wd(k);return `<tr><td>${esc(pic(x))} ${esc(x.en)}</td><td>${esc(x.tr)}</td><td style="width:40%"><div class="mbar"><i style="width:${Math.min(4,x.box)/4*100}%"></i></div></td><td>${x.ok}✓ ${x.bad}✗</td></tr>`}).join('')}</tbody></table></div>
     ${wkst.length?`<p class="note" style="margin-top:12px"><b>Desteğe ihtiyaç duyan kelimeler:</b> ${wkst.map(k=>esc(wd(k).en)).join(', ')}. Robo bunları antrenman ve tekrar görevlerinde öne alıyor.</p>`:''}</div>`}
   const p=S.profile,wr=(S.writings||[]).slice(-8).reverse();
+  const pw=Object.entries(S.pron||{}).filter(([k,v])=>v.bad>0&&S.words[k]).sort((a,b)=>b[1].bad-a[1].bad).slice(0,12);
+  if(pw.length)body+=`<div class="card"><h3>Telaffuzda zorlandığı kelimeler</h3><div class="scroll"><table class="tbl"><thead><tr><th>Kelime</th><th>Doğru</th><th>Zorlandı</th><th>Son duyulan</th></tr></thead><tbody>${pw.map(([k,v])=>`<tr><td>${esc(pic(S.words[k]))} ${esc(S.words[k].en)}</td><td>${v.ok}</td><td>${v.bad}</td><td>${esc(v.last||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
   body+=`<div class="card"><h3>Yazı Adası ve Kelime Çarkı</h3><div class="cols"><div class="kpi"><b>${p.yazi||0}</b><span>yazı oturumu</span></div><div class="kpi"><b>${p.writeXP||0}</b><span>klavyeyle doğru yazılan</span></div><div class="kpi"><b>${p.cark?.rounds||0}</b><span>çark turu</span></div><div class="kpi"><b>${(p.cark?.best??-1)>=0?p.cark.best+'%':'–'}</b><span>en iyi çark turu</span></div></div>${wr.length?`<h3 style="font-size:20px;margin-top:16px">Son yazdığı cümleler</h3><ul>${wr.map(x=>`<li>${esc(x.s)} <span class="mute">(${esc(x.w)}, ${esc(x.d)})</span></li>`).join('')}</ul>`:''}<p class="mute" style="margin-bottom:0">Bugün ${minsToday()} dk oynadı${p.limit?` · günlük sınır ${p.limit} dk`:''}.</p></div>`;
   $('#pBody').innerHTML=body+`<div class="card"><h3>Son 7 gün (dakika)</h3><div class="days">${dm.map((m,i)=>`<div><b style="color:var(--ink)">${m}</b><i style="height:${m/mx*85}%"></i>${['Pz','Pt','Sa','Ça','Pe','Cu','Ct'][new Date(days[i]+'T12:00').getDay()]}</div>`).join('')}</div><p class="mute" style="margin-bottom:0">Toplam ${Object.keys(S.words).length} kelime · seri ${S.profile.streak} gün · ${S.profile.parts} roket parçası</p></div>`}
 function pSet(){const p=S.profile;
@@ -781,12 +807,13 @@ function pSet(){const p=S.profile;
   <div class="f"><label for="sW">Yazı Adası uzunluğu</label><select id="sW">${[4,5,6,8].map(v=>`<option value="${v}" ${(p.writeLen||5)===v?'selected':''}>${v} kelime (~${Math.round(v*7*.4)} dk)</option>`).join('')}</select></div>
   <div class="f"><label for="sZ">Yazı boyutu</label><select id="sZ">${[[1,'Normal'],[1.15,'Büyük'],[1.3,'Çok büyük']].map(([v,n])=>`<option value="${v}" ${(p.z||1)==v?'selected':''}>${n}</option>`).join('')}</select></div>
   <div class="f"><label for="sR">Konuşma hızı</label><select id="sR">${[[.8,'Yavaş'],[1,'Normal'],[1.15,'Hızlı']].map(([v,n])=>`<option value="${v}" ${(p.rate||1)==v?'selected':''}>${n}</option>`).join('')}</select></div>
+  <div class="f"><label for="sP">Telaffuz kontrolü</label><select id="sP"><option value="1" ${p.pron!==0?'selected':''}>Açık</option><option value="0" ${p.pron===0?'selected':''}>Kapalı</option></select></div>
   <div class="f"><label for="sF">Okunaklı yazı tipi</label><select id="sF"><option value="0" ${!p.font?'selected':''}>Kapalı</option><option value="1" ${p.font?'selected':''}>Açık (Atkinson Hyperlegible)</option></select></div>
-  <p class="mute" style="font-size:15px">Süre sınırı dolunca yeni görev başlamaz; PIN ile 10 dakika ek süre verebilirsiniz. Sınıf düzeyi; seçenek sayısını, harf ipucunu, Türkçe desteği, otomatik seslendirmeyi ve yeni üretilecek hikâyelerin uzunluğunu belirler.</p>
+  <p class="mute" style="font-size:15px">Telaffuz kontrolü açıkken söylenen kelime, değerlendirilmek üzere Chrome'un ses tanıma hizmetine (Google) gönderilir; uygulama ses kaydı saklamaz. İnternet yoksa kontrol yapılmaz. Süre sınırı dolunca yeni görev başlamaz; PIN ile 10 dakika ek süre verebilirsiniz. Sınıf düzeyi; seçenek sayısını, harf ipucunu, Türkçe desteği, otomatik seslendirmeyi ve yeni üretilecek hikâyelerin uzunluğunu belirler.</p>
   <button class="btn go" id="sSave">Kaydet</button></div>
   <div class="card"><h3>PIN</h3><button class="btn alt" id="sPin">PIN'i değiştir</button></div>
   <div class="card"><h3>Yedek</h3><p class="mute">İlerleme yalnızca bu tablette saklanır. Tablet değişirse ya da tarayıcı verileri silinirse kaybolmaması için ara sıra yedek dosyası indirin.</p><div class="row" style="justify-content:flex-start"><button class="btn alt" id="sDl">Yedek dosyası indir</button><label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">Yedekten geri yükle<input type="file" id="sFile" accept=".json,application/json" class="hide"></label><button class="btn" id="sReset">Her şeyi sıfırla</button></div><textarea id="sBox" rows="3" class="hide" style="margin-top:10px" placeholder="Yedek kodunu buraya yapıştırın"></textarea></div>`;
-  $('#sSave').onclick=()=>{p.name=$('#sN').value.trim();p.grade=+$('#sG').value;p.goal=+$('#sGo').value;p.voice=$('#sV').value==='1';p.limit=+$('#sL').value;p.writeLen=+$('#sW').value;p.z=+$('#sZ').value;p.rate=+$('#sR').value;p.font=+$('#sF').value;applyA11y();save();toast('Kaydedildi')};
+  $('#sSave').onclick=()=>{p.name=$('#sN').value.trim();p.grade=+$('#sG').value;p.goal=+$('#sGo').value;p.voice=$('#sV').value==='1';p.limit=+$('#sL').value;p.writeLen=+$('#sW').value;p.z=+$('#sZ').value;p.rate=+$('#sR').value;p.font=+$('#sF').value;p.pron=+$('#sP').value;applyA11y();save();toast('Kaydedildi')};
   $('#sPin').onclick=()=>{pinMode='set';pin='';$('#pTabs').classList.add('hide');renderPin()};
   $('#sDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({egp:'backup',S,W})],{type:'application/json'}));a.download='robo-yedek-'+today()+'.json';S.profile.lastBackup=today();save();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Yedek indirildi')};
   $('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.S)throw 0;S=Object.assign(blank(),j.S);S.profile=Object.assign(blank().profile,j.S.profile);W=j.W||{};save();toast('Geri yüklendi');renderHome();pSet()}catch(err){toast('Yedek dosyası okunamadı')}};
