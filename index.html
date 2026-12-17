@@ -110,7 +110,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.seg button{background:var(--soft);font-weight:800;padding:6px 16px}.seg button.on{background:var(--coral);color:#fff}
 .bigbtn{width:100%;font-size:24px;min-height:64px}
 </style>
-<nav id="modes" aria-label="Oyunlar"><button data-m="ada" class="on">🏝️ Adalar</button><button data-m="yazi">✍️ Yazı Adası</button><button data-m="cark">🎡 Kelime Çarkı</button></nav>
+<nav id="modes" aria-label="Oyunlar"><button data-m="ada" class="on">🏝️ Adalar</button><button data-m="yazi">✍️ Yazı Adası</button><button data-m="cark">🎡 Kelime Çarkı</button><button data-m="kart">📇 Kelime Kartları</button></nav>
 <section id="yaziP" class="mode hide"><div class="card mp">
   <svg class="ill" viewBox="0 0 600 420" aria-hidden="true"><defs><linearGradient id="ys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#1683d8"/></linearGradient></defs><rect width="600" height="420" fill="url(#ys)"/><circle cx="520" cy="70" r="34" fill="#ffe066"/><path d="M40 330 C60 250 200 220 300 230 C420 215 560 250 570 330 C520 380 120 385 40 330Z" fill="#f4c25a"/><path d="M60 322 C80 255 200 236 300 244 C410 232 545 262 552 322 C500 366 130 368 60 322Z" fill="#ffe39a"/>
   <g transform="translate(170 120) rotate(-8)"><rect width="230" height="170" rx="10" fill="#fff"/><rect width="230" height="170" rx="10" fill="none" stroke="#c9d8e6" stroke-width="4"/><g stroke="#9cc3ea" stroke-width="3"><line x1="20" y1="50" x2="210" y2="50"/><line x1="20" y1="90" x2="210" y2="90"/><line x1="20" y1="130" x2="210" y2="130"/></g><line x1="40" y1="10" x2="40" y2="160" stroke="#ff9a92" stroke-width="3"/><text x="58" y="82" font-family="Nunito" font-weight="800" font-size="40" fill="#ff5a4e">cat</text><text x="58" y="122" font-family="Nunito" font-weight="800" font-size="40" fill="#1683d8">cat</text><text x="58" y="162" font-family="Nunito" font-weight="800" font-size="40" fill="#21b573" opacity=".6">ca</text></g>
@@ -119,9 +119,23 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
   <ul class="rounds"><li><b>1. tur</b> · Dinle ve söyle, parmakla yaz</li><li><b>2. tur</b> · Parmakla tekrar yaz, bakarak klavyeyle yaz</li><li><b>3. tur</b> · Bakarak yaz, ezberden yaz (dikte), tekrar söyle</li></ul>
   <div class="k3"><div><b id="yzX">0</b><span>yazılan kelime</span></div><div><b id="yzN">0</b><span>oturum</span></div><div><b id="yzL">1</b><span>kalem seviyesi</span></div></div>
   <p class="mute" id="yzInfo"></p><button class="btn go bigbtn" id="yzGo">✍️ Yazmaya başla</button></div></div></section>
+<style>
+.fcard{background:var(--panel);border-radius:26px;padding:24px;max-width:560px;width:100%;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 10px 0 #0003;border:6px solid #fff;position:relative}
+.fcard .fw{font-family:"Baloo 2",Nunito,sans-serif;font-size:clamp(44px,9vw,80px);line-height:1;color:var(--ink);text-align:center;word-break:break-word}
+.fcard .fe{position:absolute;right:14px;top:10px;font-size:46px}
+.dk{color:#fff;font-weight:800;margin:0;display:flex;gap:10px;align-items:center}.dk i{display:block;width:160px;height:10px;border-radius:5px;background:#0003;overflow:hidden}.dk i b{display:block;height:100%;background:var(--sand)}
+</style>
+<section id="kartP" class="mode hide"><div class="card mp">
+  <svg class="ill" viewBox="0 0 600 420" aria-hidden="true"><rect width="600" height="420" fill="#ffd36b"/><circle cx="90" cy="80" r="40" fill="#fff" opacity=".5"/><circle cx="520" cy="340" r="70" fill="#fff" opacity=".35"/>
+   <g transform="translate(300 220) rotate(-12)"><rect x="-150" y="-95" width="300" height="190" rx="24" fill="#2f9bf0"/></g>
+   <g transform="translate(300 215) rotate(-4)"><rect x="-150" y="-95" width="300" height="190" rx="24" fill="#21b573"/></g>
+   <g transform="translate(300 210) rotate(5)"><rect x="-150" y="-95" width="300" height="190" rx="24" fill="#fff" stroke="#16212e" stroke-width="5"/><text x="0" y="-5" font-family="Nunito" font-weight="800" font-size="64" text-anchor="middle" fill="#16212e">always</text><text x="0" y="55" font-family="Nunito" font-weight="700" font-size="28" text-anchor="middle" fill="#ff5a4e">her zaman?</text></g></svg>
+  <div><h2>Kelime Kartları</h2><p>Bütün kelimelerin (eski ve yeni) karışık bir deste halinde tek tek gelir. Robo kelimeyi sesli okur, sen Türkçe anlamını seçersin. Bilemediğin kart birkaç kart sonra yeniden gelir. Deste bitince yeni bir tur karışık başlar; istediğin an çıkabilirsin, kaldığın yer saklanır.</p>
+  <div class="k3"><div><b id="dkN">0</b><span>destedeki kart</span></div><div><b id="dkP">0</b><span>bu turdaki yer</span></div><div><b id="dkC">1</b><span>tur</span></div></div>
+  <p class="mute" id="dkInfo"></p><button class="btn go bigbtn" id="dkGo">📇 Kartlara başla</button></div></div></section>
 <section id="carkP" class="mode hide"><div class="card mp">
   <div id="carkIll"></div>
-  <div><h2>Kelime Çarkı</h2><p>Tüm adalardaki kelimeler aynı torbada. Çark her çevrildiğinde torbadan bir kelime çıkar ve küçük bir görevle gelir: dinle-bul, söyle, harf diz ya da yaz. Zayıf ve tekrarı gelen kelimeler daha sık çıkar; her kelime torbaya geri döner.</p>
+  <div><h2>Kelime Çarkı</h2><p>Tüm adalardaki kelimeler aynı torbada. Çark her çevrildiğinde torbadan bir kelime çıkar ve küçük bir görevle gelir: dinleyip kelimeyi bul, anlamını seç, söyle, harf diz ya da yaz. Zayıf ve tekrarı gelen kelimeler daha sık çıkar; her kelime torbaya geri döner.</p>
   <div class="k3"><div><b id="ckB">0</b><span>torbadaki kelime</span></div><div><b id="ckR">0</b><span>tamamlanan tur</span></div><div><b id="ckS">–</b><span>en iyi tur</span></div></div>
   <p class="mute">Bir tur 10 çevirmedir.</p><button class="btn go bigbtn" id="ckGo">🎡 Çarkı çevir</button></div></div></section>
 <main id="main">
@@ -329,9 +343,9 @@ const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9' ]/g,' ').replace(/\
 const uid8=()=>Math.random().toString(36).slice(2,10);
 const INT=[0,1,2,4,7,14];
 const ORDER=['meet','play','story','write','boss'];
-const ST={yazi:{n:'Yazı Adası',en:'Writing island',ic:'✍️'},cark:{n:'Kelime Çarkı',en:'Word wheel',ic:'🎡'},meet:{n:'Tanış',en:'Meet the words',ic:'👋'},play:{n:'Oyun',en:'Word games',ic:'🎯'},story:{n:'Hikâye',en:'Story time',ic:'📖'},write:{n:'Yaz & Kur',en:'Spell and build',ic:'✏️'},boss:{n:'Ada Sınavı',en:'Island test',ic:'👾'},review:{n:'Tekrar Mağarası',en:'Review cave',ic:'💎'},train:{n:'Antrenman',en:'Training',ic:'💪'}};
+const ST={yazi:{n:'Yazı Adası',en:'Writing island',ic:'✍️'},cark:{n:'Kelime Çarkı',en:'Word wheel',ic:'🎡'},kart:{n:'Kelime Kartları',en:'Word cards',ic:'📇'},meet:{n:'Tanış',en:'Meet the words',ic:'👋'},play:{n:'Oyun',en:'Word games',ic:'🎯'},story:{n:'Hikâye',en:'Story time',ic:'📖'},write:{n:'Yaz & Kur',en:'Spell and build',ic:'✏️'},boss:{n:'Ada Sınavı',en:'Island test',ic:'👾'},review:{n:'Tekrar Mağarası',en:'Review cave',ic:'💎'},train:{n:'Antrenman',en:'Training',ic:'💪'}};
 const SK={kelime:'Kelime anlamı',yazim:'Yazım',okuma:'Okuduğunu anlama',cumle:'Cümle bilgisi'};
-const skOf=it=>it.t==='pick'||it.t==='match'?'kelime':(it.t==='spell'||it.t==='type')?'yazim':(it.t==='mcq'||it.t==='tf')?'okuma':(it.t==='cloze'||it.t==='build'||it.t==='gram')?'cumle':null;
+const skOf=it=>it.t==='pick'||it.t==='match'||it.t==='flash'?'kelime':(it.t==='spell'||it.t==='type')?'yazim':(it.t==='mcq'||it.t==='tf')?'okuma':(it.t==='cloze'||it.t==='build'||it.t==='gram')?'cumle':null;
 const passMark=()=>G().g<=2?70:75;
 const POS={meet:[17,68],play:[35,53],story:[54,66.5],write:[69,48],boss:[85,31.5]};
 const RANKS=['Explorer','Pilot','Captain','Commander','Star Hero'];
@@ -390,7 +404,10 @@ const typable=k=>/^[a-z' ]{2,18}$/.test(k);
 const bagKeys=()=>Object.keys(S.words);
 function bagDraw(n,avoid=[]){let pool=bagKeys().filter(k=>!avoid.includes(k));if(pool.length<n)pool=bagKeys();const out=[];const wt=k=>{const w=wd(k);return(6-Math.min(5,w.box))*(w.due<=dayNum()?2:1)*(w.seen?1:1.5)};
   while(out.length<n&&pool.length){const tot=pool.reduce((a,k)=>a+wt(k),0);let r=Math.random()*tot;let i=0;for(;i<pool.length;i++){r-=wt(pool[i]);if(r<=0)break}i=Math.min(i,pool.length-1);out.push(pool[i]);pool.splice(i,1)}return out}
-function challenge(k){const g=G().g;const c=['listen','look','speak'];if(spellable(k))c.push('spell');if(g>=3){c.push('meaning');if(typable(k))c.push('dict')}const t=c[Math.random()*c.length|0];
+function deck(){const all=bagKeys();let d=S.deck;if(!d||!Array.isArray(d.order)||!d.order.length){d=S.deck={order:shuffle(all),i:0,cycle:1}}
+  d.order=d.order.filter(k=>S.words[k]);const seen=new Set(d.order);const fresh=all.filter(k=>!seen.has(k));fresh.forEach(k=>{const pos=d.i+Math.floor(Math.random()*(d.order.length-d.i+1));d.order.splice(pos,0,k)});
+  if(d.i>=d.order.length){d.order=shuffle(all);d.i=0;d.cycle++}return d}
+function challenge(k){const g=G().g;const c=['hear','meaning','speak','meaning'];if(spellable(k))c.push('spell');if(g>=3&&typable(k))c.push('dict');const t=c[Math.random()*c.length|0];
   return t==='speak'?{t:'speak',k}:t==='spell'?iSpell(k):t==='dict'?{t:'type',k,mode:'dict'}:iPick(k,t)}
 function build(kind,wid){const w=W[wid],keys=weekKeys(wid),g=G(),p=w?.pack;let it=[];
   if(kind==='meet'){it=keys.map(k=>({t:'card',k}));it.push(...take(keys,3).map(k=>({t:'speak',k})));it.push(...take(keys,Math.min(5,keys.length)).map(k=>iPick(k,'listen')))}
@@ -412,6 +429,7 @@ function build(kind,wid){const w=W[wid],keys=weekKeys(wid),g=G(),p=w?.pack;let i
     it=[...shuffle(ks).flatMap(k=>[{t:'speak',k},{t:'trace',k}]),...shuffle(ks).flatMap(k=>[{t:'trace',k},{t:'type',k,mode:'copy'}]),...shuffle(ks).flatMap(k=>[{t:'type',k,mode:'copy'},{t:'type',k,mode:'dict'},{t:'speak',k}])];
     if(g.g>=3)take(ks,2).forEach(k=>it.push({t:'free',k}))}
   if(kind==='cark'){it=Array.from({length:10},()=>({t:'spin'}))}
+  if(kind==='kart'){const d=deck();it=d.order.slice(d.i).map(k=>({t:'flash',k}))}
   if(kind==='review'){const d=weak(dueOld()).slice(0,8);d.forEach((k,i)=>it.push(i%3===2&&spellable(k)?iSpell(k):iPick(k,i%2?'look':'listen')));if(d.length<4)weak(Object.keys(S.words).filter(k=>S.words[k].seen)).slice(0,6-d.length).forEach(k=>it.push(iPick(k,'look')))}
   return it}
 
@@ -471,7 +489,7 @@ function timeUp(){dlg(`${robo(S.profile.wear,'sad')}<h3 style="font-size:28px;te
   $('#tuOk').onclick=()=>{if($('#tuPin').value===S.profile.pin&&S.profile.pin){const p=S.profile;p.extra={d:today(),n:(p.extra.d===today()?p.extra.n:0)+10};save();closeDlg();renderHome();toast('+10 dakika eklendi')}else toast('PIN yanlış')}}
 const T0=Date.now();let breakShown=false;
 function startRun(kind){const wid=VIS||S.active;if(timeLeft()<=0){timeUp();return}if(['meet','play','story','write','boss','train'].includes(kind)&&!W[wid]){toast('Önce bir ada gerekli.');return}
-  if((kind==='cark'||kind==='yazi')&&bagKeys().length<4){toast('Torbada yeterli kelime yok. Önce bir adayı başlat.');return}
+  if((kind==='cark'||kind==='yazi'||kind==='kart')&&bagKeys().length<4){toast('Torbada yeterli kelime yok. Önce bir adayı başlat.');return}
   const items=build(kind,wid);if(!items.length){toast('Bu görev için yeterli kelime yok.');return}
   R={kind,wid,items,i:0,c:0,n:0,stars:0,hearts:0,t0:Date.now(),wrong:[],tries:0,lock:false};
   $('#play').classList.remove('hide');$('#pStars').textContent=0;renderItem()}
@@ -542,6 +560,14 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
     $('#frOk').onclick=()=>{if(R.lock)return;const t=cap(val.trim());const toks=norm(t).split(' ').filter(Boolean);const has=(' '+norm(t)+' ').includes(' '+norm(word)+' ');
       if(!has){toast(`Cümlende "${word}" kelimesi olmalı.`);return}if(toks.length<3){toast('En az 3 kelime yaz.');return}
       S.writings=[...(S.writings||[]),{d:today(),w:word,s:t}].slice(-100);R.n++;R.c++;R.wrote=(R.wrote||0)+1;upd(it.k,true);addStars(2);beep(true);say(t);feedback(true,/[.!?]$/.test(t)?'Harika cümle! ✍️':'Güzel! Sonuna nokta koymayı unutma.')};return}
+  if(it.t==='flash'){const g=G();const d=deck();const pool=shuffle(bagKeys().filter(x=>x!==it.k&&wd(x).tr&&key(wd(x).tr)!==key(w.tr)));const seenTr=new Set([key(w.tr)]);const oth=[];for(const x of pool){if(oth.length>=g.opts-1)break;if(!seenTr.has(key(wd(x).tr))){seenTr.add(key(wd(x).tr));oth.push(x)}}const opts=shuffle([it.k,...oth]);
+    const pr=Math.round(d.i/Math.max(1,d.order.length)*100);
+    h+=`<p class="dk">Tur ${d.cycle} · Kart ${Math.min(d.i+1,d.order.length)}/${d.order.length} <i><b style="width:${pr}%"></b></i></p><div class="fcard"><span class="fe hide" id="fe">${esc(pic(w))}</span><span class="fw">${esc(w.en)}</span><button class="say" data-say="${esc(w.en)}" aria-label="Tekrar dinle">🔊</button></div><p style="color:#fff;font-weight:800;margin:0;font-size:20px">Anlamı hangisi?</p><div class="opts">${opts.map(o=>`<button class="opt" data-k="${esc(o)}">${esc(wd(o).tr)}</button>`).join('')}</div>`;
+    stage().innerHTML=h;setTimeout(()=>say(w.en),200);
+    stage().querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(R.lock)return;const ok=b.dataset.k===it.k;$('#fe').classList.remove('hide');
+      choose(b,ok,it,`${w.en} = ${w.tr}`,()=>stage().querySelectorAll('.opt').forEach(x=>{if(x.dataset.k===it.k)x.classList.add('ok')}));
+      d.i++;if(!ok){d.order.splice(Math.min(d.order.length,d.i+5),0,it.k);R.items.splice(Math.min(R.items.length,R.i+6),0,{t:'flash',k:it.k})}
+      if(d.i>=d.order.length){d.order=shuffle(bagKeys());d.i=0;d.cycle++;R.cycleDone=true}S.profile.kart=S.profile.kart||{n:0,c:0};S.profile.kart.n++;if(ok)S.profile.kart.c++;save()});return}
   if(it.t==='spin'){R.recent=R.recent||[];const cands=bagDraw(8,R.recent);const pi=Math.random()*cands.length|0;const k=cands[pi];
     h+=`<div class="q"><h3>Spin the wheel!</h3><p class="tr">Torbada ${bagKeys().length} kelime var · Çevirme ${R.i+1}/${R.items.length}</p><div class="wheel"><div class="ptr">▼</div>${wheelSvg(cands)}</div></div><button class="btn go bigbtn" id="spinB" style="max-width:420px">🎡 Çevir</button>`;
     stage().innerHTML=h;$('#spinB').onclick=()=>{const b=$('#spinB');b.disabled=true;const sg=360/cands.length;const rot=360*5+((360-pi*sg)%360);const sv=stage().querySelector('.wheel svg');const red=matchMedia('(prefers-reduced-motion:reduce)').matches;sv.style.transform=`rotate(${rot}deg)`;
@@ -553,9 +579,10 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
   if(it.t==='pick'){const ow=it.o.map(wd);let prompt='';
     if(it.mode==='listen')prompt=`<h3>Listen and find</h3><p class="tr">Dinle ve doğru resmi bul</p><div class="row"><button class="say" data-say="${esc(w.en)}" aria-label="Tekrar dinle">🔊</button></div>`;
     if(it.mode==='look')prompt=`<div class="big">${esc(pic(w))}</div><h3>What is this?</h3><p class="tr">Bu ne?</p>`;
+    if(it.mode==='hear')prompt=`<h3>Listen and choose the word</h3><p class="tr">Dinle ve duyduğun kelimeyi seç</p><div class="row"><button class="say" data-say="${esc(w.en)}" aria-label="Tekrar dinle">🔊</button></div>`;
     if(it.mode==='meaning')prompt=`<h3>${esc(w.en)}</h3><p class="tr">Türkçesi hangisi?</p><div class="row"><button class="say" data-say="${esc(w.en)}">🔊</button></div>`;
     h+=`<div class="q">${prompt}</div><div class="opts">${ow.map((o,i)=>`<button class="opt" data-i="${i}">${it.mode==='listen'?`<span class="e">${esc(pic(o))}</span>${g.hint?`<small>${esc(o.en)}</small>`:''}`:it.mode==='meaning'?esc(o.tr):esc(o.en)}</button>`).join('')}</div>`;
-    stage().innerHTML=h;if(it.mode==='listen')setTimeout(()=>say(w.en),250);
+    stage().innerHTML=h;if(it.mode==='listen'||it.mode==='hear'||it.mode==='meaning')setTimeout(()=>say(w.en),250);
     stage().querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(R.lock)return;const ok=it.o[+b.dataset.i]===it.k;choose(b,ok,it,w.en,()=>stage().querySelectorAll('.opt').forEach(x=>{if(it.o[+x.dataset.i]===it.k)x.classList.add('ok')}))});return}
   if(it.t==='match'){const cards=shuffle(it.ks.flatMap(k=>[{k,s:'w'},{k,s:'e'}]));let open=[],got=0,miss=0;
     h+=`<div class="q"><h3>Match the pairs</h3><p class="tr">Kelimeyi resmiyle eşleştir</p></div><div class="mem" style="grid-template-columns:repeat(${cards.length>8?4:4},minmax(0,1fr))">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Kart ${i+1}">?</button>`).join('')}</div>`;stage().innerHTML=h;
@@ -594,7 +621,7 @@ function pronScore(target,alts){const t=norm(target),tw=t.split(' ').length,tset
 function kbHtml(free){const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];return `<div class="kb">${rows.map((r,i)=>`<div>${[...r].map(ch=>`<button data-k="${ch}">${ch}</button>`).join('')}${i===2?'<button data-k="⌫" class="w2" aria-label="Sil">⌫</button>':''}</div>`).join('')}<div><button data-k="'">'</button>${free?'<button data-k=",">,</button>':''}<button data-k=" " class="w6">boşluk</button>${free?'<button data-k=".">.</button><button data-k="?">?</button><button data-k="!">!</button>':''}</div></div>`}
 const WC=['#ff5a4e','#ffc233','#21b573','#2f9bf0','#ff7eb6','#8a6cf0','#2ec4a0','#ff9a3d'];
 function wheelSvg(ks){const n=ks.length,sg=360/n,r=100,P=a=>[r*Math.cos((a-90)*Math.PI/180),r*Math.sin((a-90)*Math.PI/180)];
-  return `<svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="106" fill="#16212e"/>${ks.map((k,i)=>{const a0=i*sg-sg/2,a1=i*sg+sg/2,p0=P(a0),p1=P(a1),m=P(i*sg).map(v=>v*.66);return `<path d="M0 0L${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}Z" fill="${WC[i%WC.length]}" stroke="#fff" stroke-width="2"/><text x="${m[0].toFixed(1)}" y="${m[1].toFixed(1)}" font-size="26" text-anchor="middle" dominant-baseline="central">${esc(pic(wd(k)))}</text>`}).join('')}<circle r="16" fill="#fff"/><circle r="7" fill="#ff5a4e"/></svg>`}
+  return `<svg viewBox="-110 -110 220 220" aria-hidden="true"><circle r="106" fill="#16212e"/>${ks.map((k,i)=>{const a0=i*sg-sg/2,a1=i*sg+sg/2,p0=P(a0),p1=P(a1),m=P(i*sg).map(v=>v*.66),wt=wd(k).en,fs=Math.max(8,Math.min(15,118/Math.max(wt.length,4)));return `<path d="M0 0L${p0[0].toFixed(2)} ${p0[1].toFixed(2)}A${r} ${r} 0 0 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}Z" fill="${WC[i%WC.length]}" stroke="#fff" stroke-width="2"/><text transform="rotate(${(((i*sg-90+540)%360)-180>90||((i*sg-90+540)%360)-180<-90?i*sg+90:i*sg-90).toFixed(1)})" x="${(((i*sg-90+540)%360)-180>90||((i*sg-90+540)%360)-180<-90)?-60:60}" y="0" font-size="${fs.toFixed(1)}" font-family="Nunito,sans-serif" font-weight="800" fill="#fff" stroke="#16212e" stroke-width="2.4" paint-order="stroke" text-anchor="middle" dominant-baseline="central">${esc(wt)}</text>`}).join('')}<circle r="16" fill="#fff"/><circle r="7" fill="#ff5a4e"/></svg>`}
 function peek(){const p=W[R.wid].pack;dlg(`<h3 style="font-size:26px">${esc(p.story?.title||'Story')}</h3>${(p.story?.sentences||[]).map(s=>`<p style="font-size:20px;margin:6px 0">${esc(s)}</p>`).join('')}<div class="row"><button class="btn alt" id="pkSay">🔊 Dinle</button><button class="btn" data-x>Kapat</button></div>`);$('#pkSay').onclick=()=>say((p.story?.sentences||[]).join(' '))}
 function addStars(n){const p=S.profile;if(p.dayStars.d!==today())p.dayStars={d:today(),n:0};const room=Math.max(0,120-p.dayStars.n);const a=Math.min(room,n);p.dayStars.n+=a;p.stars+=a;R.stars+=a;$('#pStars').textContent=R.stars}
 function choose(btn,ok,it,correct,reveal){R.lock=true;R.n++;if(ok){R.c++;btn&&btn.classList.add('ok');addStars(R.tries?0:1)}else{btn&&btn.classList.add('no');reveal&&reveal();R.wrong.push(it)}const sk=skOf(it);if(sk){R.sk=R.sk||{};R.sk[sk]=R.sk[sk]||[0,0];R.sk[sk][1]++;if(ok)R.sk[sk][0]++}
@@ -613,6 +640,7 @@ function finish(){const p=S.profile,w=W[R.wid];const pct=R.n?Math.round(R.c/R.n*
     s.best=Math.max(s.best,pct);if(R.kind==='play'&&first)w.trained=false}
   if(w&&R.kind==='train'){w.needTrain=false;w.trained=true}
   if(R.kind==='yazi'){p.yazi=(p.yazi||0)+1;p.writeXP=(p.writeXP||0)+(R.wrote||0);title='Yazı Adası tamam!';bonus=5;msg=`Bu oturumda ${R.wrote||0} kez klavyeyle yazdın, ${R.traced||0} kez parmakla yazdın, ${R.spoke||0} kez sesli söyledin.`}
+  if(R.kind==='kart'){title=R.cycleDone?'Destenin hepsini bitirdin! 🎉':'Kartlar bitti!';bonus=R.cycleDone?10:0;msg=R.cycleDone?'Yeni tur karışık bir desteyle başlayacak. Bilemediğin kelimeler ilk turda yeniden geldi.':''}
   if(R.kind==='cark'){p.cark=p.cark||{rounds:0,best:-1};p.cark.rounds++;p.cark.best=Math.max(p.cark.best,pct);bonus=pct===100?15:5;title=pct===100?'Mükemmel tur!':'Çark turu bitti!';msg='Kelimeler torbaya geri döndü. Zayıf olanlar bir sonraki turda daha sık çıkacak.'}
   if(R.kind==='review')S.lastReview=today();
   if(w&&R.wrong.length){const keep=R.wrong.filter(x=>['mcq','tf','cloze','build'].includes(x.t));w.wrong=[...(w.wrong||[]),...keep].slice(-8)}
@@ -623,7 +651,7 @@ function finish(){const p=S.profile,w=W[R.wid];const pct=R.n?Math.round(R.c/R.n*
   const newCards=checkAwards();if(newCards.length)msg+=(msg?' ':'')+'Yeni kart: '+newCards.map(c=>c.e+' '+c.t).join(', ')+' 🃏';
   if(!breakShown&&Date.now()-T0>20*60000){breakShown=true;msg+=(msg?' ':'')+'20 dakikadır oynuyorsun: gözlerini dinlendirmek için kısa bir mola ver 👀'}
   if(timeLeft()<=0)msg+=(msg?' ':'')+'Bugünlük süren doldu, yarın görüşürüz!';
-  save(R.wid);const nt=nextTask();const solo=R.kind==='yazi'||R.kind==='cark';const rk=R.kind;
+  save(R.wid);const nt=nextTask();const solo=R.kind==='yazi'||R.kind==='cark'||R.kind==='kart';const rk=R.kind;
   $('#play').classList.add('hide');try{speechSynthesis.cancel()}catch(e){}
   $('#resBox').innerHTML=`${robo(p.wear,mood)}<h2 style="font-size:40px">${esc(title)}</h2>${R.n?`<div class="score">${pct}%</div><p class="mute" style="margin:0">${R.c}/${R.n} doğru</p>`:''}<p style="font-size:22px;font-weight:800">⭐ +${R.stars} yıldız</p>${R.bossRep?`<div style="text-align:left;margin:12px 0">${Object.keys(SK).filter(k=>R.bossRep[k]).map(k=>{const[c,n]=R.bossRep[k];const v=Math.round(c/n*100);return `<div style="display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:4px 0"><span>${SK[k]}</span><span class="mbar" style="height:14px"><i style="width:${v}%;background:${v>=passMark()?'var(--ok)':v>=50?'var(--sand)':'var(--coral)'}"></i></span><b>${c}/${n}</b></div>`}).join('')}</div>`:''}${msg?`<p>${esc(msg)}</p>`:''}${solo?'':`<p class="bubble" style="margin-top:12px"><b>Robo:</b> ${esc(nt.tr)}</p>`}<div class="row"><button class="btn alt" id="rHome">${solo?'Ana ekrana dön':'Haritaya dön'}</button>${solo?`<button class="btn go" id="rAgain">${ST[rk].ic} Bir tur daha</button>`:nt.kind?`<button class="btn go" id="rNext">${esc(ST[nt.kind].n)} →</button>`:''}</div>`;
   $('#res').classList.remove('hide');say(pct>=70?'Well done!':'Good try!');R=null;
@@ -668,13 +696,14 @@ $('#archBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.
 $('#bArch').onclick=()=>{renderArch();$('#arch').classList.remove('hide')};
 /* ---------- modes ---------- */
 let MODE='ada';try{MODE=localStorage.getItem('egp_mode')||'ada'}catch(e){}
-function renderModes(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('#main').classList.toggle('hide',MODE!=='ada');$('#yaziP').classList.toggle('hide',MODE!=='yazi');$('#carkP').classList.toggle('hide',MODE!=='cark');
+function renderModes(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('#main').classList.toggle('hide',MODE!=='ada');$('#yaziP').classList.toggle('hide',MODE!=='yazi');$('#carkP').classList.toggle('hide',MODE!=='cark');$('#kartP').classList.toggle('hide',MODE!=='kart');
+  if(bagKeys().length>=4){const d=deck();$('#dkN').textContent=d.order.length;$('#dkP').textContent=d.i+'/'+d.order.length;$('#dkC').textContent=d.cycle;const kp=S.profile.kart;$('#dkInfo').textContent=kp&&kp.n?`Şimdiye kadar ${kp.n} kart, %${Math.round(kp.c/kp.n*100)} doğru.`:'';$('#dkGo').textContent=d.i>0?`📇 Kaldığın yerden devam et (${d.i+1}/${d.order.length})`:'📇 Kartlara başla'}else{$('#dkN').textContent=bagKeys().length;$('#dkInfo').textContent='Önce bir adada kelimelerle tanış; kartlar oradan gelir.'}
   const p=S.profile;$('#yzX').textContent=p.writeXP||0;$('#yzN').textContent=p.yazi||0;$('#yzL').textContent=1+Math.floor((p.writeXP||0)/50);
   const n=p.writeLen||5;$('#yzInfo').textContent=bagKeys().filter(typable).length<2?'Önce bir adada kelimelerle tanış; yazılacak kelimeler oradan gelir.':`Bu oturum: ${n} kelime × 7 adım ≈ ${Math.round(n*7*0.4)} dakika. Uzunluğu ebeveyn ayarlarından değiştirebilirsin.`;
   $('#ckB').textContent=bagKeys().length;$('#ckR').textContent=p.cark?.rounds||0;$('#ckS').textContent=(p.cark?.best??-1)>=0?p.cark.best+'%':'–';
   const ck=bagKeys().length>=4?bagDraw(8):[];$('#carkIll').innerHTML=ck.length?`<div class="wheel" style="width:min(80vw,420px)"><div class="ptr">▼</div>${wheelSvg(ck)}</div>`:'<p class="note">Torba henüz boş. Bir adada kelimelerle tanışınca kelimeler torbaya girer.</p>'}
 $('#modes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;MODE=b.dataset.m;try{localStorage.setItem('egp_mode',MODE)}catch(x){}renderModes()};
-$('#yzGo').onclick=()=>startRun('yazi');$('#ckGo').onclick=()=>startRun('cark');
+$('#yzGo').onclick=()=>startRun('yazi');$('#dkGo').onclick=()=>startRun('kart');$('#ckGo').onclick=()=>startRun('cark');
 function applyA11y(){const p=S.profile;document.documentElement.style.setProperty('--z',p.z||1);document.documentElement.classList.toggle('af',!!p.font)}
 /* ---------- dialog ---------- */
 function dlg(h){$('#dlgBox').innerHTML=h;$('#dlg').classList.remove('hide')}
