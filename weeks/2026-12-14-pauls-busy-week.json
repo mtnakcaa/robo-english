@@ -1,0 +1,366 @@
+{
+ "egp": "week",
+ "v": 1,
+ "pid": "g2-2026-12-14",
+ "createdAt": 1797408000000,
+ "pack": {
+  "title": "Paul's Busy Week",
+  "titleTr": "Paul'un Haftası",
+  "emoji": "⏰",
+  "summaryTr": "14–18 Aralık ödevi ve Booklet 6: sıklık zarfları (always, usually, often, sometimes, rarely, never), günlük rutinler, must / mustn't ve Paul's Life okuma metni. Pazartesi always–usually–often–sometimes–never yazım sınavı var.",
+  "grammarTr": "Sıklık zarfları; must / mustn't; he / she ile fiile -s eklenmesi",
+  "words": [
+   {
+    "en": "always",
+    "tr": "her zaman",
+    "emoji": "💯",
+    "ex": "He always draws pictures after school."
+   },
+   {
+    "en": "usually",
+    "tr": "genellikle",
+    "emoji": "👍",
+    "ex": "Mia usually walks to school."
+   },
+   {
+    "en": "often",
+    "tr": "sık sık",
+    "emoji": "🔁",
+    "ex": "He often plays soccer in break times."
+   },
+   {
+    "en": "sometimes",
+    "tr": "bazen",
+    "emoji": "🤷",
+    "ex": "I sometimes watch TV."
+   },
+   {
+    "en": "rarely",
+    "tr": "nadiren",
+    "emoji": "🐢",
+    "ex": "We rarely go to the museum."
+   },
+   {
+    "en": "never",
+    "tr": "asla, hiç",
+    "emoji": "🚫",
+    "ex": "I never eat lollipop for lunch."
+   },
+   {
+    "en": "get up",
+    "tr": "kalkmak",
+    "emoji": "⏰",
+    "ex": "He gets up at 7 o'clock."
+   },
+   {
+    "en": "brush teeth",
+    "tr": "diş fırçalamak",
+    "emoji": "🪥",
+    "ex": "Mia always brushes her teeth."
+   },
+   {
+    "en": "have breakfast",
+    "tr": "kahvaltı yapmak",
+    "emoji": "🥣",
+    "ex": "I have breakfast every day."
+   },
+   {
+    "en": "ride a bike",
+    "tr": "bisiklete binmek",
+    "emoji": "🚲",
+    "ex": "On Saturdays he rides his bike."
+   },
+   {
+    "en": "play soccer",
+    "tr": "futbol oynamak",
+    "emoji": "⚽",
+    "ex": "They play soccer together."
+   },
+   {
+    "en": "helmet",
+    "tr": "kask",
+    "emoji": "⛑️",
+    "ex": "He always wears his helmet."
+   }
+  ],
+  "story": {
+   "title": "Paul's Life",
+   "sentences": [
+    "This is Paul.",
+    "Paul is a student in Italy.",
+    "On weekdays he gets up at 7 o'clock.",
+    "He washes his hands and face.",
+    "He eats breakfast and goes to school.",
+    "He is good at playing soccer.",
+    "He often plays soccer in break times.",
+    "Paul's favourite school subject is Art.",
+    "He likes drawing and painting.",
+    "He always draws pictures after school.",
+    "On Saturdays he rides his bike.",
+    "He always wears his helmet, elbow and knee pads.",
+    "His best friend is Leo.",
+    "They play soccer and ride bikes at the weekend."
+   ]
+  },
+  "storyGenerated": false,
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Is Paul a teacher or a student?",
+    "options": [
+     "a teacher",
+     "a student",
+     "a doctor"
+    ],
+    "answer": 1,
+    "tr": "Paul öğretmen mi, öğrenci mi?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What time does he get up on weekdays?",
+    "options": [
+     "at 7 o'clock",
+     "at 9 o'clock",
+     "at 6 o'clock"
+    ],
+    "answer": 0,
+    "tr": "Hafta içi saat kaçta kalkar?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "How often does he play soccer?",
+    "options": [
+     "often",
+     "never",
+     "rarely"
+    ],
+    "answer": 0,
+    "tr": "Ne sıklıkla futbol oynar?",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Paul's favourite school subject is Art.",
+    "answer": true,
+    "tr": "Paul'un en sevdiği ders Resim.",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Paul rides his bike on Mondays.",
+    "answer": false,
+    "tr": "Paul pazartesileri bisiklete biner.",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "Who is Paul's best friend?",
+    "options": [
+     "Leo",
+     "Tom",
+     "Mia"
+    ],
+    "answer": 0,
+    "tr": "Paul'un en iyi arkadaşı kim?",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Paul never wears a helmet.",
+    "answer": false,
+    "tr": "Paul hiç kask takmaz.",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Paul is a student in Italy.",
+    "answer": true,
+    "tr": "Paul İtalya'da bir öğrenci.",
+    "skill": "detail"
+   }
+  ],
+  "cloze": [
+   {
+    "s": "He ___ plays soccer in break times.",
+    "a": "often",
+    "options": [
+     "often",
+     "never",
+     "rarely"
+    ]
+   },
+   {
+    "s": "He ___ draws pictures after school.",
+    "a": "always",
+    "options": [
+     "always",
+     "never",
+     "rarely"
+    ]
+   },
+   {
+    "s": "He always wears his ___ on his bike.",
+    "a": "helmet",
+    "options": [
+     "helmet",
+     "breakfast",
+     "teeth"
+    ]
+   },
+   {
+    "s": "On weekdays he gets up at 7 ___.",
+    "a": "o'clock",
+    "options": [
+     "o'clock",
+     "bike",
+     "soccer"
+    ]
+   }
+  ],
+  "build": [
+   "He often plays soccer.",
+   "I sometimes dance in my room.",
+   "Julia never eats burgers.",
+   "My dad always writes emails."
+  ],
+  "grammar": [
+   {
+    "s": "🛑 You ___ stop here.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Zorunluluk için must (yapmalısın), yasak için mustn't (yapmamalısın) kullanılır."
+   },
+   {
+    "s": "🚫🏃 You ___ run here.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Üzeri çizili işaret yasak demek: mustn't."
+   },
+   {
+    "s": "💺 You ___ fasten your seatbelt.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Emniyet kemeri takmak zorunludur: must."
+   },
+   {
+    "s": "🚫⬅️ You ___ turn left.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Sola dönmek yasak: mustn't."
+   },
+   {
+    "s": "He ___ his bike on Saturdays.",
+    "a": "rides",
+    "options": [
+     "ride",
+     "rides"
+    ],
+    "ruleTr": "He / she / it ile fiilin sonuna -s gelir: he rides."
+   }
+  ],
+  "exam": {
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "What does Paul always do after school?",
+     "options": [
+      "draws pictures",
+      "plays basketball",
+      "watches TV"
+     ],
+     "answer": 0,
+     "tr": "Paul okuldan sonra her zaman ne yapar?",
+     "skill": "detail"
+    },
+    {
+     "type": "mcq",
+     "q": "What does Paul wash in the morning?",
+     "options": [
+      "his hands and face",
+      "his bike",
+      "his dog"
+     ],
+     "answer": 0,
+     "tr": "Paul sabah neyini yıkar?",
+     "skill": "detail"
+    },
+    {
+     "type": "mcq",
+     "q": "What do Paul and Leo do at the weekend?",
+     "options": [
+      "play soccer and ride bikes",
+      "go to the cinema",
+      "cook dinner"
+     ],
+     "answer": 0,
+     "tr": "Paul ve Leo hafta sonu ne yapar?",
+     "skill": "detail"
+    },
+    {
+     "type": "tf",
+     "q": "Paul likes drawing and painting.",
+     "answer": true,
+     "tr": "Paul resim çizmeyi ve boyamayı sever.",
+     "skill": "detail"
+    },
+    {
+     "type": "tf",
+     "q": "Paul is good at playing basketball.",
+     "answer": false,
+     "tr": "Paul basketbolda iyidir.",
+     "skill": "detail"
+    },
+    {
+     "type": "tf",
+     "q": "Paul eats breakfast before school.",
+     "answer": true,
+     "tr": "Paul okuldan önce kahvaltı yapar.",
+     "skill": "inference"
+    }
+   ],
+   "cloze": [
+    {
+     "s": "Paul gets up early 5 days a week. He ___ gets up early on weekdays.",
+     "a": "always",
+     "options": [
+      "always",
+      "never",
+      "rarely"
+     ]
+    },
+    {
+     "s": "Leo hates fish. He ___ eats fish.",
+     "a": "never",
+     "options": [
+      "never",
+      "always",
+      "usually"
+     ]
+    },
+    {
+     "s": "Mia sings with Leo 2 days a week. She ___ sings on the way.",
+     "a": "sometimes",
+     "options": [
+      "sometimes",
+      "never",
+      "always"
+     ]
+    }
+   ]
+  }
+ }
+}

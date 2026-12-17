@@ -691,7 +691,8 @@ function renderPanel(){$('#pTabs').innerHTML=[['new','Yeni ödev'],['weeks','Ada
     $('#bkNow').onclick=()=>{pTab='set';renderPanel();setTimeout(()=>$('#sDl')?.click(),50)}}}
 
 function pNew(){if(draft)return pPreview();
-  $('#pBody').innerHTML=`<div class="card"><h3>Hafta dosyasını içe aktar</h3><p class="mute">Ebeveyn stüdyosunda hazırladığınız <b>.json</b> uzantılı hafta dosyasını seçin. Dosya tablete WhatsApp, e-posta, Google Drive ya da USB ile gelebilir; İndirilenler klasöründe bulunur.</p>
+  $('#pBody').innerHTML=`<div class="card"><h3>Robo'nun hazır haftaları</h3><p class="mute">Hazırlanan hafta paketleri internetten doğrudan buraya gelir; dosya indirmenize gerek yok.</p><div id="rdy"><button class="btn go" id="rdyGo">⬇️ Hazır haftaları göster</button></div></div>
+  <div class="card"><h3>Hafta dosyasını içe aktar</h3><p class="mute">Ebeveyn stüdyosunda hazırladığınız <b>.json</b> uzantılı hafta dosyasını seçin. Dosya tablete WhatsApp, e-posta, Google Drive ya da USB ile gelebilir; İndirilenler klasöründe bulunur.</p>
   <div class="drop"><input type="file" id="iFile" accept=".json,application/json,text/plain" style="max-width:420px"></div>
   <details style="margin-top:12px"><summary style="font-weight:800;cursor:pointer;min-height:44px">Ya da hafta kodunu yapıştırın</summary><textarea id="iCode" rows="4" placeholder='{"egp":"week", ...}'></textarea><button class="btn go" id="iGo" style="margin-top:10px">Kodu içe aktar</button></details></div>
   <div class="card"><h3>Ya da elle oluşturun</h3><p class="mute">İnternetsiz hızlı yol: kelime listesini ve okuma metnini yazın, oyunlar kurallarla hazırlanır. Metin soruları ebeveyn stüdyosundaki kadar zengin olmaz.</p>
@@ -699,6 +700,10 @@ function pNew(){if(draft)return pPreview();
   <div class="f"><label for="fText">Okuma metni (isteğe bağlı)</label><textarea id="fText" rows="3"></textarea></div>
   <div class="f"><label for="fNote">Ada adı (isteğe bağlı)</label><input id="fNote" placeholder="Örn. Animals"></div>
   <button class="btn go" id="fGo">Adayı oluştur</button></div>`;
+  $('#rdyGo').onclick=async()=>{const box=$('#rdy');box.textContent='Yükleniyor…';try{const r=await fetch('weeks/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const L=await r.json();const have=new Set(Object.values(W).map(w=>w.pack.pid).filter(Boolean));
+    box.innerHTML=L.length?L.slice().reverse().map((x,i)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap"><span><b>${esc(x.emoji||'')} ${esc(x.title)}</b> <span class="mute">${esc(x.date||'')}</span></span><button class="btn ${'alt'}" data-f="${esc(x.file)}" style="min-height:44px;padding:4px 16px">Ekle</button></div>`).join(''):'<p class="mute">Henüz hazır hafta yok.</p>';
+    box.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r2=await fetch('weeks/'+encodeURIComponent(b.dataset.f)+'?'+Date.now(),{cache:'no-store'});if(!r2.ok)throw 0;importCode(await r2.text())}catch(e){b.disabled=false;toast('İndirilemedi. İnternet bağlantısını kontrol edin.')}})}
+  catch(e){box.innerHTML='<p class="mute">Liste alınamadı. İnternet bağlantısını kontrol edin.</p><button class="btn alt" id="rdyGo2">Tekrar dene</button>';$('#rdyGo2').onclick=()=>pNew()}};
   $('#iFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{importCode(await f.text())}catch(err){toast('Dosya okunamadı')}};
   $('#iGo').onclick=()=>importCode($('#iCode').value);
   $('#fGo').onclick=makeManual}
