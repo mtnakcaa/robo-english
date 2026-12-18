@@ -1,4 +1,4 @@
-const V='egp-v11';
+const V='egp-v12';
 const FILES=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png',
 'fonts/baloo-2-latin-800.woff2','fonts/baloo-2-latin-ext-800.woff2','fonts/nunito-latin-500.woff2','fonts/nunito-latin-ext-500.woff2','fonts/nunito-latin-700.woff2','fonts/nunito-latin-ext-700.woff2','fonts/nunito-latin-800.woff2','fonts/nunito-latin-ext-800.woff2','fonts/atk-latin-400.woff2','fonts/atk-latin-ext-400.woff2','fonts/atk-latin-700.woff2','fonts/atk-latin-ext-700.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});

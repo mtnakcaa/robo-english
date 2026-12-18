@@ -397,7 +397,10 @@ const pic=w=>w.emoji||EMO[key(w.en)]||'🔤';
 
 /* ---------- item builders ---------- */
 function pool(k){const all=Object.keys(S.words);const same=weekKeys(wd(k).wk).filter(x=>x!==k);return same.length>=3?same:all.filter(x=>x!==k)}
-function iPick(k,mode){return{t:'pick',k,mode,o:shuffle([k,...take(pool(k),G().opts-1)])}}
+function smartD(k,n){const w=wd(k),tr=key(w.tr),en=key(w.en),isV=/m[ae]k$/.test(tr);
+  const c=bagKeys().filter(x=>x!==k&&wd(x).tr&&key(wd(x).tr)!==tr).map(x=>{const v=wd(x),ve=key(v.en),vt=key(v.tr);let sc=Math.random()*1.2;if(v.wk===w.wk)sc+=2.5;sc+=3*(1-lev(ve,en)/Math.max(ve.length,en.length,1));if(ve[0]===en[0])sc+=1;if(Math.abs(ve.length-en.length)<=2)sc+=.8;if(/m[ae]k$/.test(vt)===isV)sc+=1.5;if(vt[0]===tr[0])sc+=.6;if((ve.includes(' '))===(en.includes(' ')))sc+=.6;return[x,sc]}).sort((a,b)=>b[1]-a[1]);
+  const out=[],seen=new Set([tr]);for(const[x]of c){const t=key(wd(x).tr);if(seen.has(t))continue;seen.add(t);out.push(x);if(out.length>=n)break}return out}
+function iPick(k,mode){return{t:'pick',k,mode,o:shuffle([k,...((mode==='meaning'||mode==='hear')?smartD(k,G().opts-1):take(pool(k),G().opts-1))])}}
 const spellable=k=>/^[a-z]{2,10}$/.test(k);
 function iSpell(k){return{t:'spell',k}}
 const typable=k=>/^[a-z' ]{2,18}$/.test(k);
@@ -526,8 +529,8 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
       const tw=c.measureText(word).width,x0=(W0-tw)/2,ty=H0*.7;
       const L=[...word].map((ch,i)=>{const a=c.measureText(word.slice(0,i)).width,b=c.measureText(word.slice(0,i+1)).width;return{ch,a:x0+a,b:x0+b}}).filter(l=>l.ch.trim());
       const mk=(fn)=>{const k=document.createElement('canvas');k.width=W0;k.height=H0;const g=k.getContext('2d');g.font=F();g.textAlign='left';g.lineJoin='round';fn(g);return g};
-      const core=mk(g=>g.fillText(word,x0,ty));const zone=mk(g=>{g.lineWidth=fs*.16;g.fillText(word,x0,ty);g.strokeText(word,x0,ty)});
-      const us=document.createElement('canvas');us.width=W0;us.height=H0;const u=us.getContext('2d');u.lineCap=u.lineJoin='round';u.lineWidth=fs*.12;
+      const core=mk(g=>g.fillText(word,x0,ty));const zone=mk(g=>{g.lineWidth=fs*.26;g.fillText(word,x0,ty);g.strokeText(word,x0,ty)});
+      const us=document.createElement('canvas');us.width=W0;us.height=H0;const u=us.getContext('2d');u.lineCap=u.lineJoin='round';u.lineWidth=fs*.17;
       const base=(bad=[])=>{c.clearRect(0,0,W0,H0);c.strokeStyle='rgba(120,150,180,.5)';c.lineWidth=2;[[ty,0],[ty-fs*.5,1],[ty-fs*.74,1]].forEach(([y,d])=>{c.setLineDash(d?[8,8]:[]);c.beginPath();c.moveTo(10,y);c.lineTo(W0-10,y);c.stroke()});c.setLineDash([]);
         c.font=F();c.textAlign='left';c.fillStyle='rgba(130,150,175,.3)';c.fillText(word,x0,ty);c.setLineDash([5,7]);c.lineWidth=2;c.strokeStyle='rgba(110,130,160,.9)';c.strokeText(word,x0,ty);c.setLineDash([]);
         bad.forEach(l=>{c.fillStyle='rgba(255,90,78,.22)';c.fillRect(l.a-4,ty-fs*.95,l.b-l.a+8,fs*1.2)})};base();
@@ -540,11 +543,11 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
       $('#tcOk').onclick=()=>{if(R.lock)return;const md=core.getImageData(0,0,W0,H0).data,zd=zone.getImageData(0,0,W0,H0).data,ud=u.getImageData(0,0,W0,H0).data;
         const per=L.map(()=>[0,0]);let ink=0,out=0,tot=0,hit=0;
         for(let y=0;y<H0;y+=2)for(let x=0;x<W0;x+=2){const i=(y*W0+x)*4+3;if(md[i]>110){tot++;const li=L.findIndex(l=>x>=l.a&&x<l.b);const on=ud[i]>0;if(on)hit++;if(li>=0){per[li][1]++;if(on)per[li][0]++}}if(ud[i]>0){ink++;if(zd[i]<40)out++}}
-        const cov=tot?hit/tot:0,spill=ink?out/ink:1,pl=per.map(p=>p[1]?p[0]/p[1]:1),bad=L.filter((l,i)=>pl[i]<.6),minL=Math.min(...pl);
+        const cov=tot?hit/tot:0,spill=ink?out/ink:1,pl=per.map(p=>p[1]?p[0]/p[1]:1),bad=L.filter((l,i)=>pl[i]<.45),minL=Math.min(...pl);
         if(!ink){$('#tcMsg').textContent='Önce parmağınla harflerin üzerinden geç.';return}
-        const ok=cov>=.75&&minL>=.6&&spill<=.22;tries++;
-        if(ok){R.n++;R.c++;R.traced=(R.traced||0)+1;const great=cov>=.88&&spill<=.12&&minL>=.75;addStars(great?2:1);beep(true);feedback(true,great?'Mükemmel yazdın! ✏️⭐':'Güzel yazdın! ✏️')}
-        else{beep(false);base(bad);redraw();const why=spill>.22?'Çizgilerin harflerin dışına taşıyor. Yavaşça, harflerin tam üzerinden git.':bad.length?`Şu harfleri tam çizmedin: ${bad.map(l=>l.ch).join(', ')} (kırmızıyla işaretli).`:'Harflerin daha fazlasının üzerinden geç.';
+        const ok=cov>=.6&&minL>=.45&&spill<=.35;tries++;
+        if(ok){R.n++;R.c++;R.traced=(R.traced||0)+1;const great=cov>=.8&&spill<=.18&&minL>=.6;addStars(great?2:1);beep(true);feedback(true,great?'Mükemmel yazdın! ✏️⭐':'Güzel yazdın! ✏️')}
+        else{beep(false);base(bad);redraw();const why=spill>.35?'Çizgilerin harflerin dışına taşıyor. Yavaşça, harflerin tam üzerinden git.':bad.length?`Şu harfleri tam çizmedin: ${bad.map(l=>l.ch).join(', ')} (kırmızıyla işaretli).`:'Harflerin daha fazlasının üzerinden geç.';
           if(tries>=3){R.n++;R.wrong.push(it);feedback(false,'Bu kelimeyi bir sonraki turda tekrar yazacağız.');R.items.splice(Math.min(R.items.length,R.i+4),0,{t:'trace',k:it.k});return}
           $('#tcMsg').textContent=why+` (${tries}/3)`}}})();return}
   if(it.t==='type'){const word=w.en.toLowerCase(),dict=it.mode==='dict';let val='';
@@ -560,7 +563,7 @@ function renderItem(){R.lock=false;R.tries=0;$('#fb').className='';bar();const i
     $('#frOk').onclick=()=>{if(R.lock)return;const t=cap(val.trim());const toks=norm(t).split(' ').filter(Boolean);const has=(' '+norm(t)+' ').includes(' '+norm(word)+' ');
       if(!has){toast(`Cümlende "${word}" kelimesi olmalı.`);return}if(toks.length<3){toast('En az 3 kelime yaz.');return}
       S.writings=[...(S.writings||[]),{d:today(),w:word,s:t}].slice(-100);R.n++;R.c++;R.wrote=(R.wrote||0)+1;upd(it.k,true);addStars(2);beep(true);say(t);feedback(true,/[.!?]$/.test(t)?'Harika cümle! ✍️':'Güzel! Sonuna nokta koymayı unutma.')};return}
-  if(it.t==='flash'){const g=G();const d=deck();const pool=shuffle(bagKeys().filter(x=>x!==it.k&&wd(x).tr&&key(wd(x).tr)!==key(w.tr)));const seenTr=new Set([key(w.tr)]);const oth=[];for(const x of pool){if(oth.length>=g.opts-1)break;if(!seenTr.has(key(wd(x).tr))){seenTr.add(key(wd(x).tr));oth.push(x)}}const opts=shuffle([it.k,...oth]);
+  if(it.t==='flash'){const g=G();const d=deck();const oth=smartD(it.k,3);const opts=shuffle([it.k,...oth]);
     const pr=Math.round(d.i/Math.max(1,d.order.length)*100);
     h+=`<p class="dk">Tur ${d.cycle} · Kart ${Math.min(d.i+1,d.order.length)}/${d.order.length} <i><b style="width:${pr}%"></b></i></p><div class="fcard"><span class="fe hide" id="fe">${esc(pic(w))}</span><span class="fw">${esc(w.en)}</span><button class="say" data-say="${esc(w.en)}" aria-label="Tekrar dinle">🔊</button></div><p style="color:#fff;font-weight:800;margin:0;font-size:20px">What does it mean?</p><div class="opts">${opts.map(o=>`<button class="opt" data-k="${esc(o)}">${esc(wd(o).tr)}</button>`).join('')}</div>`;
     stage().innerHTML=h;setTimeout(()=>say(w.en),200);
