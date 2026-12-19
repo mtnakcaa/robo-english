@@ -396,9 +396,12 @@ function save(){S.updatedAt=Date.now();try{localStorage.setItem(LS,JSON.stringif
 try{navigator.storage?.persist?.()}catch(e){}
 
 /* ---------- sound ---------- */
-let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
+let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){}};
+const vRank=x=>(/natural|neural|online|premium|enhanced|wavenet|google/i.test(x.name)?10:0)+(/compact|espeak|robot/i.test(x.name)?-10:0)+(x.localService===false?2:0);
+function langVoices(L){return voices.filter(x=>{const l=x.lang.toLowerCase().replace('_','-');return L==='en'?l.startsWith('en'):l.startsWith('tr')}).sort((a,b)=>vRank(b)-vRank(a)||(L==='en'?(b.lang.toLowerCase().replace('_','-')==='en-us')-(a.lang.toLowerCase().replace('_','-')==='en-us'):0))}
+function bestVoice(L){const want=S.profile&&S.profile.vn&&S.profile.vn[L];const vs=langVoices(L);return(want&&vs.find(x=>x.name===want))||vs[0]||null}lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
 function say(text,lang='en'){if(!text||!S.profile.voice&&lang==='tr')return;
-  const L=lang==='en'?'en':'tr';let v=null;try{v=voices.find(x=>x.lang.toLowerCase().replace('_','-').startsWith(L==='en'?'en-us':'tr'))||voices.find(x=>x.lang.toLowerCase().startsWith(L))}catch(e){}
+  const L=lang==='en'?'en':'tr';let v=null;try{v=bestVoice(L)}catch(e){}
   if(window.speechSynthesis&&(v||L==='en')){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=L==='en'?'en-US':'tr-TR';u.rate=(L==='en'?(S.profile.grade<=2?.78:.88):1)*(S.profile.rate||1);speechSynthesis.speak(u);return}catch(e){}}
 }
 let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.15,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.2);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.22)})}catch(e){}}
@@ -827,7 +830,7 @@ function trWeek(i){const W=TWK[Math.max(0,Math.min(TWK.length-1,i))],st=trS(),fa
   const sents=c.p?c.p.split(/(?<=[.!?])\s+/).filter(Boolean):W.x;
   return{t:W.t,th:W.th,f:W.f,lo:fam.lo,up:fam.up,fam:fam.t,w:c.w&&c.w.length?c.w:dictWords(W),s:c.s&&c.s.length?c.s:focusSents(W).slice(0,3),p:sents,h:TTH[W.th].h[i%4]}}
 let trDay=(()=>{const d=new Date().getDay();return d===0||d===6?5:d-1})();
-function sayTr(t){const p=S.profile.voice;S.profile.voice=true;const r=S.profile.rate;S.profile.rate=(r||1)*.85;say(t,'tr');S.profile.voice=p;S.profile.rate=r}
+function sayTr(t){const p=S.profile.voice;S.profile.voice=true;const r=S.profile.rate;S.profile.rate=(r||1)*.92;say(t,'tr');S.profile.voice=p;S.profile.rate=r}
 const tblock=(n,ins,body)=>`<div class="card trc"><p class="trn"><b>${n}</b> ${esc(ins)}</p>${body}</div>`;
 function dictHtml(items,key,lab){const sc=trS().score[key];return `<div class="trd" data-key="${esc(key)}"><p class="mute" style="margin:0 0 10px">Robo her birini iki kez okur. Sen deftere yazarsın, ekrana bakmazsın. Hepsi bitince doğrusunu gösteririz.</p><ol class="dl">${items.map((x,i)=>`<li><button class="btn alt dsay" data-i="${i}">🔊 ${i+1}. ${lab}</button><span class="tt dt hide">${esc(x)}</span></li>`).join('')}</ol><div class="row" style="justify-content:flex-start"><button class="btn" id="dShow">👀 Doğrusunu göster</button></div><div class="dscore hide"><p style="font-weight:800;margin:12px 0 6px">Kaç tanesini doğru yazdın?</p><div class="seg">${Array.from({length:items.length+1},(_,i)=>`<button data-c="${i}" class="${sc&&sc.c===i?'on':''}">${i}</button>`).join('')}</div></div>${sc?`<p class="mute">Kayıtlı sonuç: ${sc.c}/${sc.n}</p>`:''}</div>`}
 function ruleCard(W){const F=TFOC[W.f];return `<div class="rule"><b>✏️ Haftanın yazım kuralı · ${esc(F.n)}</b><span>${esc(F.r)}</span></div>`}
@@ -1117,6 +1120,9 @@ function pSet(){const p=S.profile;
   $('#pBody').innerHTML=`<div class="card"><h3>Ayarlar</h3><div class="cols"><div class="f"><label for="sN">Çocuğun adı</label><input id="sN" value="${esc(p.name)}"></div>
   <div class="f"><label for="sG">Sınıf düzeyi</label><select id="sG">${[2,3,4,5,6,7,8].map(g=>`<option value="${g}" ${+p.grade===g?'selected':''}>${g}. sınıf</option>`).join('')}</select></div>
   <div class="f"><label for="sGo">Günlük görev hedefi</label><select id="sGo">${[1,2,3,4].map(g=>`<option ${p.goal===g?'selected':''}>${g}</option>`).join('')}</select></div>
+  <div class="f"><label for="sVt">Türkçe ses</label><div class="row" style="justify-content:flex-start;margin:0"><select id="sVt">${langVoices('tr').map(v=>`<option ${bestVoice('tr')===v?'selected':''}>${esc(v.name)}</option>`).join('')||'<option value="">Bu cihazda Türkçe ses yok</option>'}</select><button class="btn alt" id="sVtT" type="button">▶ Dene</button></div></div>
+  <div class="f"><label for="sVe">İngilizce ses</label><div class="row" style="justify-content:flex-start;margin:0"><select id="sVe">${langVoices('en').map(v=>`<option ${bestVoice('en')===v?'selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')||'<option value="">Bu cihazda İngilizce ses yok</option>'}</select><button class="btn alt" id="sVeT" type="button">▶ Try</button></div></div>
+  <p class="mute" style="font-size:15px">Ses tabletin konuşma motorundan gelir. Türkçe ses yoksa ya da Türkçeyi yabancı aksanla okuyorsa tabletin ayarlarında Google konuşma motorunu seçip Türkçe ses verisini indirin; sonra bu listeden en doğal sesi seçin.</p>
   <div class="f"><label for="sV">Türkçe sesli yönerge</label><select id="sV"><option value="1" ${p.voice?'selected':''}>Açık</option><option value="0" ${!p.voice?'selected':''}>Kapalı</option></select></div></div>
   <div class="f"><label for="sL">Günlük oyun süresi sınırı</label><select id="sL">${[[0,'Sınır yok'],[15,'15 dk'],[20,'20 dk'],[30,'30 dk'],[45,'45 dk'],[60,'60 dk']].map(([v,n])=>`<option value="${v}" ${(p.limit||0)===v?'selected':''}>${n}</option>`).join('')}</select></div>
   <div class="f"><label for="sW">Yazı Adası uzunluğu</label><select id="sW">${[4,5,6,8].map(v=>`<option value="${v}" ${(p.writeLen||5)===v?'selected':''}>${v} kelime (~${Math.round(v*7*.4)} dk)</option>`).join('')}</select></div>
@@ -1128,7 +1134,10 @@ function pSet(){const p=S.profile;
   <button class="btn go" id="sSave">Kaydet</button></div>
   <div class="card"><h3>PIN</h3><button class="btn alt" id="sPin">PIN'i değiştir</button></div>
   <div class="card"><h3>Yedek</h3><p class="mute">İlerleme yalnızca bu tablette saklanır. Tablet değişirse ya da tarayıcı verileri silinirse kaybolmaması için ara sıra yedek dosyası indirin.</p><div class="row" style="justify-content:flex-start"><button class="btn alt" id="sDl">Yedek dosyası indir</button><label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">Yedekten geri yükle<input type="file" id="sFile" accept=".json,application/json" class="hide"></label><button class="btn" id="sReset">Her şeyi sıfırla</button></div><textarea id="sBox" rows="3" class="hide" style="margin-top:10px" placeholder="Yedek kodunu buraya yapıştırın"></textarea></div>`;
-  $('#sSave').onclick=()=>{p.name=$('#sN').value.trim();p.grade=+$('#sG').value;p.goal=+$('#sGo').value;p.voice=$('#sV').value==='1';p.limit=+$('#sL').value;p.writeLen=+$('#sW').value;p.z=+$('#sZ').value;p.rate=+$('#sR').value;p.font=+$('#sF').value;p.pron=+$('#sP').value;applyA11y();save();toast('Kaydedildi')};
+  const vSel=()=>{p.vn=p.vn||{};const t=$('#sVt').value,e=$('#sVe').value.replace(/ \([^)]*\)$/,'');if(t)p.vn.tr=t;if(e)p.vn.en=e};
+  $('#sVtT').onclick=()=>{vSel();sayTr('Merhaba! Ben Robo. Bugün birlikte Türkçe çalışacağız. Çocuklar bahçede şarkı söylüyor.')};
+  $('#sVeT').onclick=()=>{vSel();say('Hello! I am Robo. Let us read a story together.','en')};
+  $('#sSave').onclick=()=>{vSel();p.name=$('#sN').value.trim();p.grade=+$('#sG').value;p.goal=+$('#sGo').value;p.voice=$('#sV').value==='1';p.limit=+$('#sL').value;p.writeLen=+$('#sW').value;p.z=+$('#sZ').value;p.rate=+$('#sR').value;p.font=+$('#sF').value;p.pron=+$('#sP').value;applyA11y();save();toast('Kaydedildi')};
   $('#sPin').onclick=()=>{pinMode='set';pin='';$('#pTabs').classList.add('hide');renderPin()};
   $('#sDl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({egp:'backup',S,W})],{type:'application/json'}));a.download='robo-yedek-'+today()+'.json';S.profile.lastBackup=today();save();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Yedek indirildi')};
   $('#sFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text());if(!j.S)throw 0;S=Object.assign(blank(),j.S);S.profile=Object.assign(blank().profile,j.S.profile);W=j.W||{};save();toast('Geri yüklendi');renderHome();pSet()}catch(err){toast('Yedek dosyası okunamadı')}};
