@@ -22,6 +22,10 @@
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-display:swap;src:url(fonts/atk-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atk-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-display:swap;src:url(fonts/atk-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/andika-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Andika";font-weight:400;font-display:swap;src:url(fonts/andika-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/andika-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Andika";font-weight:700;font-display:swap;src:url(fonts/andika-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 </style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#1683d8,#06263f);--sea2:light-dark(#0f6cbc,#041b2e);--panel:light-dark(#ffffff,#10314d);--soft:light-dark(#eaf5ff,#0b2741);--ink:light-dark(#16212e,#eef6ff);--mute:light-dark(#4f6072,#9fb6cc);--sand:#ffd36b;--coral:#ff5a4e;--ok:#21b573;--line:light-dark(#d4e4f3,#23496b);--r:22px}
@@ -110,7 +114,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .seg{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.seg button{background:var(--soft);font-weight:800;padding:6px 16px}.seg button.on{background:var(--coral);color:#fff}
 .bigbtn{width:100%;font-size:24px;min-height:64px}
 </style>
-<nav id="modes" aria-label="Oyunlar"><button data-m="ada" class="on">🏝️ Adalar</button><button data-m="yazi">✍️ Yazı Adası</button><button data-m="cark">🎡 Kelime Çarkı</button><button data-m="kart">📇 Kelime Kartları</button></nav>
+<nav id="modes" aria-label="Oyunlar"><button data-m="ada" class="on">🏝️ Adalar</button><button data-m="yazi">✍️ Yazı Adası</button><button data-m="cark">🎡 Kelime Çarkı</button><button data-m="kart">📇 Kelime Kartları</button><button data-m="tr">📒 Türkçe Defter</button></nav>
 <section id="yaziP" class="mode hide"><div class="card mp">
   <svg class="ill" viewBox="0 0 600 420" aria-hidden="true"><defs><linearGradient id="ys" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#1683d8"/></linearGradient></defs><rect width="600" height="420" fill="url(#ys)"/><circle cx="520" cy="70" r="34" fill="#ffe066"/><path d="M40 330 C60 250 200 220 300 230 C420 215 560 250 570 330 C520 380 120 385 40 330Z" fill="#f4c25a"/><path d="M60 322 C80 255 200 236 300 244 C410 232 545 262 552 322 C500 366 130 368 60 322Z" fill="#ffe39a"/>
   <g transform="translate(170 120) rotate(-8)"><rect width="230" height="170" rx="10" fill="#fff"/><rect width="230" height="170" rx="10" fill="none" stroke="#c9d8e6" stroke-width="4"/><g stroke="#9cc3ea" stroke-width="3"><line x1="20" y1="50" x2="210" y2="50"/><line x1="20" y1="90" x2="210" y2="90"/><line x1="20" y1="130" x2="210" y2="130"/></g><line x1="40" y1="10" x2="40" y2="160" stroke="#ff9a92" stroke-width="3"/><text x="58" y="82" font-family="Nunito" font-weight="800" font-size="40" fill="#ff5a4e">cat</text><text x="58" y="122" font-family="Nunito" font-weight="800" font-size="40" fill="#1683d8">cat</text><text x="58" y="162" font-family="Nunito" font-weight="800" font-size="40" fill="#21b573" opacity=".6">ca</text></g>
@@ -125,6 +129,22 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .fcard .fe{position:absolute;right:14px;top:10px;font-size:46px}
 .dk{color:#fff;font-weight:800;margin:0;display:flex;gap:10px;align-items:center}.dk i{display:block;width:160px;height:10px;border-radius:5px;background:#0003;overflow:hidden}.dk i b{display:block;height:100%;background:var(--sand)}
 </style>
+<style>
+#trP .trh{display:flex;align-items:center;gap:12px;margin-bottom:10px}#trP .trh h2{font-size:clamp(24px,3.4vw,34px);margin-right:auto}
+#trP .trh button{background:var(--soft);font-size:22px;width:52px;font-weight:800}
+.dayt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.dayt button{background:var(--soft);font-weight:800;padding:6px 14px}.dayt button.on{background:var(--coral);color:#fff}
+.trc{margin:0 0 14px;box-shadow:0 4px 0 #0002;border:2px solid var(--line)}
+.trn{margin:0 0 10px;font-size:16px;color:var(--mute)}.trn b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--coral);color:#fff;margin-right:6px}
+.tt{font-family:Andika,Nunito,sans-serif;font-size:clamp(28px,4.6vw,46px);line-height:1.7;margin:4px 0;color:var(--ink);word-spacing:.15em;user-select:text}
+.tt.big{font-size:clamp(34px,6vw,60px);letter-spacing:.12em}.tt.para{font-size:clamp(26px,4vw,40px)}.tt.q{font-size:clamp(22px,3.4vw,32px)}
+.tt .sep{display:inline-block;width:1.4em}
+.ttl{font-family:Andika,Nunito,sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.8;margin:0;padding-left:1.2em}
+.dl{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}.dl li{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.dl .dsay.done{background:var(--soft)}
+</style>
+<section id="trP" class="mode hide"><div class="card">
+  <div class="trh"><button id="trPrev" aria-label="Önceki hafta">◀</button><h2 id="trW">Hafta 1</h2><button id="trNext" aria-label="Sonraki hafta">▶</button></div>
+  <p class="mute" style="margin:0 0 12px">Ekrandaki metinleri gerçek defterine kalemle yaz. Uygulama yalnızca metni gösterir ve diktede sesli okur.</p>
+  <div class="dayt" id="trDays"></div><div id="trBody"></div></div></section>
 <section id="kartP" class="mode hide"><div class="card mp">
   <svg class="ill" viewBox="0 0 600 420" aria-hidden="true"><rect width="600" height="420" fill="#ffd36b"/><circle cx="90" cy="80" r="40" fill="#fff" opacity=".5"/><circle cx="520" cy="340" r="70" fill="#fff" opacity=".35"/>
    <g transform="translate(300 220) rotate(-12)"><rect x="-150" y="-95" width="300" height="190" rx="24" fill="#2f9bf0"/></g>
@@ -407,6 +427,17 @@ const typable=k=>/^[a-z' ]{2,18}$/.test(k);
 const bagKeys=()=>Object.keys(S.words);
 function bagDraw(n,avoid=[]){let pool=bagKeys().filter(k=>!avoid.includes(k));if(pool.length<n)pool=bagKeys();const out=[];const wt=k=>{const w=wd(k);return(6-Math.min(5,w.box))*(w.due<=dayNum()?2:1)*(w.seen?1:1.5)};
   while(out.length<n&&pool.length){const tot=pool.reduce((a,k)=>a+wt(k),0);let r=Math.random()*tot;let i=0;for(;i<pool.length;i++){r-=wt(pool[i]);if(r<=0)break}i=Math.min(i,pool.length-1);out.push(pool[i]);pool.splice(i,1)}return out}
+const TRW=[
+{t:'Düz çizgi ailesi',lo:'l i ı t j',up:'L I İ T E F H',w:['el','at','ip','ev','top','kalem','masa','elma','tilki','limon'],s:['Ela topu attı.','Masada bir elma var.','Tilki ormana gitti.'],p:'Bugün hava güzel. Ali ile Elif parka gitti. Top oynadılar. Çok eğlendiler.',f:'Bugün en çok ne yapmaktan hoşlandın? 2 cümle yaz.',h:'Ailene kısa bir not yaz: "Bugün ... yaptım."'},
+{t:'Düz çizgi ailesi (pekiştirme)',lo:'l i ı t j',up:'L I İ T E F H',w:['tepe','tatlı','ilk','kitap','tuz','defter','lale','tavuk','ütü','telefon'],s:['Defterime güzel yazı yazdım.','Lale kırmızı bir çiçektir.','Tavuk bir yumurta yaptı.'],p:'Ali\'nin bir kedisi var. Kedinin adı Tekir. Tekir sütü çok sever. Akşamları Ali\'nin yanında uyur.',f:'En sevdiğin hayvanı anlat. 2 cümle yaz.',h:'Alışveriş listesi yaz: evde eksik olan 5 şey.'},
+{t:'"c" ailesi: c ç a d g ğ',lo:'c ç a d g ğ',up:'C Ç G Ğ',w:['çiçek','ağaç','dağ','çanta','çocuk','doğa','cadde','değirmen','ağabey','gece'],s:['Ağacın dalında bir kuş var.','Çocuklar bahçede oynuyor.','Dağın tepesi karla kaplı.'],p:'Bahçemizde büyük bir ağaç var. Ağacın dalları çok uzun. Yazın gölgesinde dinleniriz. Kışın dalları karla dolar.',f:'Bahçede ya da parkta gördüğün bir şeyi anlat. 2–3 cümle yaz.',h:'Büyükannene ya da büyükbabana kısa bir kart yaz.'},
+{t:'"c" ailesi: o ö e s ş',lo:'o ö e s ş',up:'O Ö S Ş',w:['okul','öğretmen','şemsiye','sözlük','kuş','güneş','sabah','şeker','ödev','kardeş'],s:['Öğretmenim bize masal okudu.','Yağmurda şemsiyemi açtım.','Kardeşim okula başladı.'],p:'Sabah erkenden kalktım. Kahvaltımı yaptım ve dişlerimi fırçaladım. Okul çantamı hazırladım. Kardeşimle okula yürüdük.',f:'Sabah okula gelmeden önce neler yaparsın? 3 cümle yaz.',h:'Bu haftanın en güzel gününü 2 cümleyle yaz.'},
+{t:'Köprü ve karın ailesi',lo:'n m h r b p k',up:'B D P R',w:['balık','pembe','horoz','kurbağa','bulut','pazar','mektup','bisiklet','renk','hırka'],s:['Pazar günü bisiklete bindik.','Gökyüzünde beyaz bulutlar var.','Dedeme bir mektup yazdım.'],p:'Babam pazardan taze balık aldı. Annem akşam yemeği hazırladı. Hep birlikte sofraya oturduk. Yemekten sonra meyve yedik.',f:'Ailece yaptığın bir etkinliği anlat. 3 cümle yaz.',h:'Sevdiğin bir yemeğin tarifini 3 adımda yaz.'},
+{t:'Çapraz ve çanak; büyük harfler',lo:'v y z u ü f',up:'A K M N V Y Z J U Ü',w:['uçurtma','yüzük','kuzu','futbol','vazo','Ayşe','Zeynep','Umut','Yusuf','Ankara'],s:['Zeynep ile Umut uçurtma uçurdu.','Yusuf futbol oynamayı çok sever.','Ankara Türkiye\'nin başkentidir.'],p:'Kuzu annesinin yanında otluyordu. Birden bir kelebek gördü. Kelebeğin peşinden koştu. Sonra yorulup annesinin yanına döndü.',f:'Bir hayvanın başından geçen kısa bir olay yaz. 3 cümle yaz.',h:'Ailendeki herkesin adını büyük harfle başlayarak yaz.'},
+{t:'Metin: özel adlar ve soru işareti',lo:'a b c ç d e f g ğ h ı i j k l m n o ö p r s ş t u ü v y z',up:'A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z',w:['arkadaş','ödünç','kütüphane','öğrenci','teşekkür','yardım','eğlence','şarkı','hikâye','oyuncak'],s:['Kütüphaneden bir hikâye kitabı aldım.','Arkadaşım bana kalemini ödünç verdi.','Bu oyuncak kimin?'],p:'Elif ile Can aynı sınıftalar. Teneffüste birlikte oyun oynarlar. Bugün Can\'ın kalemi kırıldı. Elif ona kalemini ödünç verdi. Can teşekkür etti.',f:'Bir arkadaşına yardım ettiğin bir anı anlat. 3 cümle yaz.',h:'Bir arkadaşına 3 soru yaz. Her soru soru işaretiyle bitsin.'},
+{t:'Metin: virgül ve paragraf',lo:'a b c ç d e f g ğ h ı i j k l m n o ö p r s ş t u ü v y z',up:'A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z',w:['kış','kardan adam','eldiven','atkı','mevsim','sonbahar','yaprak','rüzgâr','sıcak','soğuk'],s:['Kışın atkı, bere ve eldiven takarız.','Ben de kardan adam yaptım.','Sonbaharda yapraklar sararır mı?'],p:'Kış geldi. Kar yağdı, her yer bembeyaz oldu. Çocuklar sokağa çıktı. Kardan adam yaptılar. Ellerini ısıtmak için eve döndüler.',f:'En sevdiğin mevsimi anlat. 3–4 cümle yaz.',h:'8 haftanın sonunda: kendine bir mektup yaz. Neyi daha güzel yazıyorsun?'}
+];
+
 function deck(){const all=bagKeys();let d=S.deck;if(!d||!Array.isArray(d.order)||!d.order.length){d=S.deck={order:shuffle(all),i:0,cycle:1}}
   d.order=d.order.filter(k=>S.words[k]);const seen=new Set(d.order);const fresh=all.filter(k=>!seen.has(k));fresh.forEach(k=>{const pos=d.i+Math.floor(Math.random()*(d.order.length-d.i+1));d.order.splice(pos,0,k)});
   if(d.i>=d.order.length){d.order=shuffle(all);d.i=0;d.cycle++}return d}
@@ -697,9 +728,38 @@ function archPick(g){if(!g)return;if(g.dataset.g){toast('Yeni ada, ebeveynin bir
 $('#archBox').addEventListener('click',e=>archPick(e.target.closest('.isl')));
 $('#archBox').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();archPick(e.target.closest('.isl'))}});
 $('#bArch').onclick=()=>{renderArch();$('#arch').classList.remove('hide')};
+/* ---------- Türkçe defter ---------- */
+const TRDAYS=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Hafta sonu'];
+function trS(){S.tr=S.tr||{week:0,done:{},score:{},custom:{}};S.tr.done=S.tr.done||{};S.tr.score=S.tr.score||{};S.tr.custom=S.tr.custom||{};return S.tr}
+function trWeek(i){const b=TRW[Math.max(0,Math.min(TRW.length-1,i))];const c=trS().custom[i];if(!c)return b;return Object.assign({},b,{w:c.w&&c.w.length?c.w:b.w,s:c.s&&c.s.length?c.s:b.s,p:c.p||b.p})}
+let trDay=(()=>{const d=new Date().getDay();return d===0||d===6?5:d-1})();
+function sayTr(t){const p=S.profile.voice;S.profile.voice=true;const r=S.profile.rate;S.profile.rate=(r||1)*.85;say(t,'tr');S.profile.voice=p;S.profile.rate=r}
+const tblock=(n,ins,body)=>`<div class="card trc"><p class="trn"><b>${n}</b> ${esc(ins)}</p>${body}</div>`;
+function dictHtml(items,key){const sc=trS().score[key];return `<div class="trd" data-key="${esc(key)}"><p class="mute" style="margin:0 0 10px">Robo her birini iki kez okur. Sen deftere yazarsın, ekrana bakmazsın. Hepsi bitince doğrusunu gösteririz.</p><ol class="dl">${items.map((x,i)=>`<li><button class="btn alt dsay" data-i="${i}">🔊 ${i+1}. ${items.length>5?'sözcük':'cümle'}</button><span class="tt dt hide">${esc(x)}</span></li>`).join('')}</ol><div class="row" style="justify-content:flex-start"><button class="btn" id="dShow">👀 Doğrusunu göster</button></div><div class="dscore hide"><p style="font-weight:800;margin:12px 0 6px">Kaç tanesini doğru yazdın?</p><div class="seg">${Array.from({length:items.length+1},(_,i)=>`<button data-c="${i}" class="${sc&&sc.c===i?'on':''}">${i}</button>`).join('')}</div></div>${sc?`<p class="mute">Kayıtlı sonuç: ${sc.c}/${sc.n}</p>`:''}</div>`}
+function renderTr(){const st=trS(),wi=st.week,W0=trWeek(wi),dk=`${wi}-${trDay}`;
+  $('#trW').textContent=`Hafta ${wi+1} · ${W0.t}`;
+  $('#trDays').innerHTML=TRDAYS.map((d,i)=>`<button class="${i===trDay?'on':''}" data-d="${i}">${st.done[`${wi}-${i}`]?'✓ ':''}${d}</button>`).join('');
+  let h='';const w=W0.w;
+  if(trDay===0){h=tblock('1','Harf ailesi: her harften bir satır yaz. Önce küçük harfler, sonra büyük harfler.',`<p class="tt big">${esc(W0.lo)}</p><p class="tt big">${esc(W0.up)}</p>`)+tblock('2','Sözcükler: her sözcüğü hece hece söyleyerek 2 kez yaz.',`<p class="tt">${w.slice(0,4).map(esc).join('<span class="sep"></span>')}</p>`)}
+  if(trDay===1){h=tblock('1','Bakarak yaz: her sözcüğü 2 kez yaz. Sözcükler arasında bir parmak boşluk bırak.',`<p class="tt">${w.map(esc).join('<span class="sep"></span>')}</p>`)+tblock('2','Bitirince en güzel yazdığın sözcüğü yuvarlak içine al.','')}
+  if(trDay===2){h=tblock('1','Sözcük diktesi: dinle, hece hece söyle, deftere yaz.',dictHtml(w,dk))}
+  if(trDay===3){h=tblock('1','Cümle diktesi: büyük harfle başla, noktayla ya da soru işaretiyle bitir.',dictHtml(W0.s,dk))}
+  if(trDay===4){h=tblock('1','Güzel yazı: metni en güzel yazınla deftere geçir.',`<p class="tt para">${esc(W0.p)}</p>`)+tblock('2','Serbest yazı:',`<p class="tt q">${esc(W0.f)}</p>`)+tblock('3','Öz değerlendirme: sayfanın altına yaz.',`<ul class="ttl"><li>Bu hafta en güzel yazdığım harf: ______</li><li>Gelecek hafta düzelteceğim bir şey: ______</li><li>Bu sayfaya kaç yıldız veriyorum? ☆ ☆ ☆</li></ul>`)}
+  if(trDay===5){h=tblock('1','İsteğe bağlı: gerçek bir amaçla yaz.',`<p class="tt q">${esc(W0.h)}</p>`)}
+  h+=`<div class="row"><button class="btn ${st.done[dk]?'alt':'go'} bigbtn" id="trDone" style="max-width:420px">${st.done[dk]?'✓ Bugün tamamlandı':'✏️ Deftere yazdım, bitti'}</button></div>`;
+  $('#trBody').innerHTML=h;
+  $('#trDone').onclick=()=>{if(!st.done[dk]){st.done[dk]=today();addStarsSolo(3);beep(true);toast('Harika! Defterine yazdığın için ⭐ +3')}save();renderTr()};
+  const dd=$('#trBody').querySelector('.trd');if(dd){const items=trDay===2?w:W0.s;
+    dd.querySelectorAll('.dsay').forEach(b=>b.onclick=()=>{const t=items[+b.dataset.i];sayTr(t);setTimeout(()=>sayTr(t),Math.max(2500,t.length*170));b.classList.add('done');b.textContent='✓ '+b.textContent.replace(/^✓ /,'')});
+    $('#dShow').onclick=()=>{dd.querySelectorAll('.dt').forEach(x=>x.classList.remove('hide'));dd.querySelector('.dscore').classList.remove('hide')};
+    dd.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.score[dk]={c:+b.dataset.c,n:items.length,d:today()};save();toast(`Kaydedildi: ${b.dataset.c}/${items.length}`);renderTr()})}}
+function addStarsSolo(n){const p=S.profile;if(p.dayStars.d!==today())p.dayStars={d:today(),n:0};const a=Math.min(Math.max(0,120-p.dayStars.n),n);p.dayStars.n+=a;p.stars+=a;$('#hStars').textContent=p.stars}
+$('#trDays').onclick=e=>{const b=e.target.closest('[data-d]');if(b){trDay=+b.dataset.d;renderTr()}};
+$('#trPrev').onclick=()=>{const st=trS();st.week=Math.max(0,st.week-1);save();renderTr()};
+$('#trNext').onclick=()=>{const st=trS();st.week=Math.min(TRW.length-1,st.week+1);save();renderTr()};
 /* ---------- modes ---------- */
 let MODE='ada';try{MODE=localStorage.getItem('egp_mode')||'ada'}catch(e){}
-function renderModes(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('#main').classList.toggle('hide',MODE!=='ada');$('#yaziP').classList.toggle('hide',MODE!=='yazi');$('#carkP').classList.toggle('hide',MODE!=='cark');$('#kartP').classList.toggle('hide',MODE!=='kart');
+function renderModes(){document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===MODE));$('#main').classList.toggle('hide',MODE!=='ada');$('#yaziP').classList.toggle('hide',MODE!=='yazi');$('#carkP').classList.toggle('hide',MODE!=='cark');$('#kartP').classList.toggle('hide',MODE!=='kart');$('#trP').classList.toggle('hide',MODE!=='tr');if(MODE==='tr')renderTr();
   if(bagKeys().length>=4){const d=deck();$('#dkN').textContent=d.order.length;$('#dkP').textContent=d.i+'/'+d.order.length;$('#dkC').textContent=d.cycle;const kp=S.profile.kart;$('#dkInfo').textContent=kp&&kp.n?`Şimdiye kadar ${kp.n} kart, %${Math.round(kp.c/kp.n*100)} doğru.`:'';$('#dkGo').textContent=d.i>0?`📇 Kaldığın yerden devam et (${d.i+1}/${d.order.length})`:'📇 Kartlara başla'}else{$('#dkN').textContent=bagKeys().length;$('#dkInfo').textContent='Önce bir adada kelimelerle tanış; kartlar oradan gelir.'}
   const p=S.profile;$('#yzX').textContent=p.writeXP||0;$('#yzN').textContent=p.yazi||0;$('#yzL').textContent=1+Math.floor((p.writeXP||0)/50);
   const n=p.writeLen||5;$('#yzInfo').textContent=bagKeys().filter(typable).length<2?'Önce bir adada kelimelerle tanış; yazılacak kelimeler oradan gelir.':`Bu oturum: ${n} kelime × 7 adım ≈ ${Math.round(n*7*0.4)} dakika. Uzunluğu ebeveyn ayarlarından değiştirebilirsin.`;
@@ -747,7 +807,14 @@ function renderPanel(){$('#pTabs').innerHTML=[['new','Yeni ödev'],['weeks','Ada
     $('#bkNow').onclick=()=>{pTab='set';renderPanel();setTimeout(()=>$('#sDl')?.click(),50)}}}
 
 function pNew(){if(draft)return pPreview();
-  $('#pBody').innerHTML=`<div class="card"><h3>Robo'nun hazır haftaları</h3><p class="mute">Hazırlanan hafta paketleri internetten doğrudan buraya gelir; dosya indirmenize gerek yok.</p><div id="rdy"><button class="btn go" id="rdyGo">⬇️ Hazır haftaları göster</button></div></div>
+  const tw=trS().week,tc=trS().custom[tw]||{},tb=trWeek(tw);
+  $('#pBody').innerHTML=`<div class="card"><h3>Türkçe defter · Hafta ${tw+1} metinleri</h3><p class="mute">Öğretmenin bu haftaki dikte listesini buraya yazarsanız Türkçe Defter bu sözcük ve cümleleri kullanır. Boş bırakılan alanlarda hazır metin kalır. Harf ailesi değişmez.</p>
+  <div class="f"><label for="tcW">Sözcükler (virgülle ya da satır satır, 6–12 sözcük)</label><textarea id="tcW" rows="2">${esc((tc.w||[]).join(', '))}</textarea></div>
+  <div class="f"><label for="tcS">Dikte cümleleri (her satıra bir cümle)</label><textarea id="tcS" rows="3">${esc((tc.s||[]).join('\n'))}</textarea></div>
+  <div class="f"><label for="tcP">Güzel yazı metni (cuma)</label><textarea id="tcP" rows="2">${esc(tc.p||'')}</textarea></div>
+  <p class="mute" style="font-size:15px">Şu an kullanılan sözcükler: ${esc(tb.w.join(', '))}</p>
+  <div class="row" style="justify-content:flex-start"><button class="btn go" id="tcSave">Kaydet</button><button class="btn alt" id="tcReset">Hazır metne dön</button></div></div>
+  <div class="card"><h3>Robo'nun hazır haftaları</h3><p class="mute">Hazırlanan hafta paketleri internetten doğrudan buraya gelir; dosya indirmenize gerek yok.</p><div id="rdy"><button class="btn go" id="rdyGo">⬇️ Hazır haftaları göster</button></div></div>
   <div class="card"><h3>Hafta dosyasını içe aktar</h3><p class="mute">Ebeveyn stüdyosunda hazırladığınız <b>.json</b> uzantılı hafta dosyasını seçin. Dosya tablete WhatsApp, e-posta, Google Drive ya da USB ile gelebilir; İndirilenler klasöründe bulunur.</p>
   <div class="drop"><input type="file" id="iFile" accept=".json,application/json,text/plain" style="max-width:420px"></div>
   <details style="margin-top:12px"><summary style="font-weight:800;cursor:pointer;min-height:44px">Ya da hafta kodunu yapıştırın</summary><textarea id="iCode" rows="4" placeholder='{"egp":"week", ...}'></textarea><button class="btn go" id="iGo" style="margin-top:10px">Kodu içe aktar</button></details></div>
@@ -756,6 +823,8 @@ function pNew(){if(draft)return pPreview();
   <div class="f"><label for="fText">Okuma metni (isteğe bağlı)</label><textarea id="fText" rows="3"></textarea></div>
   <div class="f"><label for="fNote">Ada adı (isteğe bağlı)</label><input id="fNote" placeholder="Örn. Animals"></div>
   <button class="btn go" id="fGo">Adayı oluştur</button></div>`;
+  $('#tcSave').onclick=()=>{const w=$('#tcW').value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,14),se=$('#tcS').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6),pp=$('#tcP').value.trim();trS().custom[tw]={w,s:se,p:pp};save();toast('Türkçe defter metinleri kaydedildi');pNew()};
+  $('#tcReset').onclick=()=>{delete trS().custom[tw];save();toast('Hazır metinlere dönüldü');pNew()};
   $('#rdyGo').onclick=async()=>{const box=$('#rdy');box.textContent='Yükleniyor…';try{const r=await fetch('weeks/index.json?'+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const L=await r.json();const have=new Set(Object.values(W).map(w=>w.pack.pid).filter(Boolean));
     box.innerHTML=L.length?L.slice().reverse().map((x,i)=>`<div style="display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;flex-wrap:wrap"><span><b>${esc(x.emoji||'')} ${esc(x.title)}</b> <span class="mute">${esc(x.date||'')}</span></span><button class="btn ${'alt'}" data-f="${esc(x.file)}" style="min-height:44px;padding:4px 16px">Ekle</button></div>`).join(''):'<p class="mute">Henüz hazır hafta yok.</p>';
     box.querySelectorAll('[data-f]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const r2=await fetch('weeks/'+encodeURIComponent(b.dataset.f)+'?'+Date.now(),{cache:'no-store'});if(!r2.ok)throw 0;importCode(await r2.text())}catch(e){b.disabled=false;toast('İndirilemedi. İnternet bağlantısını kontrol edin.')}})}
@@ -828,6 +897,8 @@ function pReport(){const w=W[S.active];const h=S.history;const mins=f=>Math.roun
   const p=S.profile,wr=(S.writings||[]).slice(-8).reverse();
   const pw=Object.entries(S.pron||{}).filter(([k,v])=>v.bad>0&&S.words[k]).sort((a,b)=>b[1].bad-a[1].bad).slice(0,12);
   if(pw.length)body+=`<div class="card"><h3>Telaffuzda zorlandığı kelimeler</h3><div class="scroll"><table class="tbl"><thead><tr><th>Kelime</th><th>Doğru</th><th>Zorlandı</th><th>Son duyulan</th></tr></thead><tbody>${pw.map(([k,v])=>`<tr><td>${esc(pic(S.words[k]))} ${esc(S.words[k].en)}</td><td>${v.ok}</td><td>${v.bad}</td><td>${esc(v.last||'')}</td></tr>`).join('')}</tbody></table></div></div>`;
+  {const st=trS();const rows=TRW.map((x,i)=>{const dn=TRDAYS.filter((_,d)=>st.done[`${i}-${d}`]).length;const a=st.score[`${i}-2`],b=st.score[`${i}-3`];return dn||a||b?`<tr><td>Hafta ${i+1} · ${esc(x.t)}</td><td>${dn}/6</td><td>${a?a.c+'/'+a.n:'–'}</td><td>${b?b.c+'/'+b.n:'–'}</td></tr>`:''}).join('');
+  body+=`<div class="card"><h3>Türkçe defter</h3>${rows?`<div class="scroll"><table class="tbl"><thead><tr><th>Hafta</th><th>Tamamlanan gün</th><th>Sözcük diktesi</th><th>Cümle diktesi</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="mute">Henüz Türkçe defter çalışması yok.</p>'}<p class="mute" style="margin-bottom:0">Dikte sonuçlarını çocuk kendi kontrolüyle girer; cuma sayfasını rubrikle siz puanlayın.</p></div>`}
   body+=`<div class="card"><h3>Yazı Adası ve Kelime Çarkı</h3><div class="cols"><div class="kpi"><b>${p.yazi||0}</b><span>yazı oturumu</span></div><div class="kpi"><b>${p.writeXP||0}</b><span>klavyeyle doğru yazılan</span></div><div class="kpi"><b>${p.cark?.rounds||0}</b><span>çark turu</span></div><div class="kpi"><b>${(p.cark?.best??-1)>=0?p.cark.best+'%':'–'}</b><span>en iyi çark turu</span></div></div>${wr.length?`<h3 style="font-size:20px;margin-top:16px">Son yazdığı cümleler</h3><ul>${wr.map(x=>`<li>${esc(x.s)} <span class="mute">(${esc(x.w)}, ${esc(x.d)})</span></li>`).join('')}</ul>`:''}<p class="mute" style="margin-bottom:0">Bugün ${minsToday()} dk oynadı${p.limit?` · günlük sınır ${p.limit} dk`:''}.</p></div>`;
   $('#pBody').innerHTML=body+`<div class="card"><h3>Son 7 gün (dakika)</h3><div class="days">${dm.map((m,i)=>`<div><b style="color:var(--ink)">${m}</b><i style="height:${m/mx*85}%"></i>${['Pz','Pt','Sa','Ça','Pe','Cu','Ct'][new Date(days[i]+'T12:00').getDay()]}</div>`).join('')}</div><p class="mute" style="margin-bottom:0">Toplam ${Object.keys(S.words).length} kelime · seri ${S.profile.streak} gün · ${S.profile.parts} roket parçası</p></div>`}
 function pSet(){const p=S.profile;
