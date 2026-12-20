@@ -977,7 +977,7 @@ function drawItem(){const st=trS(),W=TWK[st.week];
   if($('#tgL')){let c=0;$('#tgL').onclick=()=>{if(c++>=3)return toast('Metni 3 kez dinledin.');sayTr(it.txt.join(' '))};if(TG.i===0||!TG.heard){TG.heard=1;setTimeout(()=>sayTr(it.txt.join(' ')),400)}}
   const fin=(ok,showOk)=>{TG.res.push({sk:it.sk,ok});const g=trS().g;g.m[it.sk]=trM(it.sk)*.8+(ok?.2:0);g.n=(g.n||0)+1;if(ok){beep(true);addStarsSolo(1)}else beep(false);showOk&&showOk();
     $('#tgF').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?pick(['Doğru! 🎉','Harika!','Süpersin!']):'Doğrusu:'}</b> ${ok?'':esc(it.ex)}</div><div class="row"><button class="btn go" id="tgN">Devam ▶</button></div>`;
-    $('#trBody').querySelectorAll('.opt,.tok,#tgOk,#tgU').forEach(x=>x.disabled=true);$('#tgN').onclick=next;if(ok)setTimeout(()=>{if($('#tgN'))next()},1300);save()};
+    $('#trBody').querySelectorAll('.opt,.tok,#tgOk,#tgU').forEach(x=>x.disabled=true);$('#tgN').onclick=tgNext;if(ok)setTimeout(()=>{if($('#tgN'))tgNext()},1300);save()};
   if(it.k==='mcq')$('#trBody').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=+b.dataset.i===it.a;b.classList.add(ok?'ok':'no');fin(ok,()=>$('#trBody').querySelectorAll('.opt')[it.a].classList.add('ok'))});
   if(it.k==='tap'){const sel=new Set();$('#trBody').querySelectorAll('.tok').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle('on')});
     $('#tgOk').onclick=()=>{const ok=sel.size===it.ans.length&&it.ans.every(i=>sel.has(i));fin(ok,()=>$('#trBody').querySelectorAll('.tok').forEach(b=>{const i=+b.dataset.i;if(it.ans.includes(i)){b.classList.add('ok');b.textContent=tcap(b.textContent)}else if(sel.has(i))b.classList.add('no')}))}}
@@ -988,7 +988,7 @@ function drawItem(){const st=trS(),W=TWK[st.week];
       if(!ok&&it.free&&got[got.length-1]===it.tgt[it.tgt.length-1]){ok=true;it.ex='Bu da olur! Metindeki cümle: '+it.ex}
       fin(ok,()=>{if(!ok)$('#ordo').innerHTML=`<span class="okx">${esc(it.free?it.ex:it.tgt.join(it.big?' / ':' '))}</span>`;else if(it.free&&got.join('|')!==it.tgt.join('|'))$('#tgF').insertAdjacentHTML('afterbegin',`<p class="mute">${esc(it.ex)}</p>`)})}}}
 window.TRT=()=>({TG,trS,mixSet,TWK});
-function next(){TG.i++;if(TG.i<TG.items.length)return drawItem();finishSet()}
+function tgNext(){TG.i++;if(TG.i<TG.items.length)return drawItem();finishSet()}
 function finishSet(){const st=trS(),wi=st.week,g=wkG(wi),r=TG.res,k=TG.k,pct=Math.round(r.filter(x=>x.ok).length/r.length*100);let msg=`%${pct} doğru.`;
   if(['soz','anla','yaz'].includes(k)){g.st[k]=g.st[k]||today()}
   if(k==='mix')st.mixd[today()]=1;
