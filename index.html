@@ -443,7 +443,9 @@ const vRank=x=>(/natural|neural|online|premium|enhanced|wavenet|google/i.test(x.
 function langVoices(L){return voices.filter(x=>{const l=x.lang.toLowerCase().replace('_','-');return L==='en'?l.startsWith('en'):l.startsWith('tr')}).sort((a,b)=>vRank(b)-vRank(a)||(L==='en'?(b.lang.toLowerCase().replace('_','-')==='en-us')-(a.lang.toLowerCase().replace('_','-')==='en-us'):0))}
 function bestVoice(L){const want=S.profile&&S.profile.vn&&S.profile.vn[L];const vs=langVoices(L);return(want&&vs.find(x=>x.name===want))||vs[0]||null}lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
 function say(text,lang='en'){if(!text||!S.profile.voice&&lang==='tr')return;
-  const L=lang==='en'?'en':'tr';if(S.profile.aiVoice&&AIOK[L]){const t=String(text).replace(/[^\p{L}\p{N}\s.,!?;:'’"-]/gu,' ').replace(/\s+/g,' ').trim();if(t){try{speechSynthesis.cancel()}catch(e){}const r=(L==='en'?(S.profile.grade<=2?.85:.95):1)*(S.profile.rate||1);aiSay(t,L,r).catch(()=>{AIOK[L]=false;say(text,lang)});return}}
+  const L=lang==='en'?'en':'tr';if(S.profile.aiVoice&&AIOK[L]!==false){const t=String(text).replace(/[^\p{L}\p{N}\s.,!?;:'’"-]/gu,' ').replace(/\s+/g,' ').trim();if(t){try{speechSynthesis.cancel()}catch(e){}const r=(L==='en'?(S.profile.grade<=2?.85:.95):1)*(S.profile.rate||1);aiReady().then(ok=>{if(ok&&AIOK[L])return aiSay(t,L,r).catch(e=>{aiFail(L,e);if(e&&e.name!=='NotAllowedError'&&AIOK[L]===false)sayEngine(text,lang)});AIOK[L]=false;sayEngine(text,lang)});return}}
+  sayEngine(text,lang)}
+function sayEngine(text,lang){const L=lang==='en'?'en':'tr';
   let v=null;try{v=bestVoice(L)}catch(e){}
   if(window.speechSynthesis&&(v||L==='en')){try{(stopVoice(),speechSynthesis.cancel());const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=L==='en'?'en-US':'tr-TR';u.rate=(L==='en'?(S.profile.grade<=2?.78:.88):1)*(S.profile.rate||1);speechSynthesis.speak(u);return}catch(e){}}
 }
@@ -451,10 +453,15 @@ function say(text,lang='en'){if(!text||!S.profile.voice&&lang==='tr')return;
 let RVp=null;const AIOK={tr:false,en:false};let aiSeq=0,curAud=null;const AIC=new Map();
 function rv(){return RVp||(RVp=import('./voice/robo-voice.js'))}
 function aiIds(){const p=S.profile;p.aiv=p.aiv||{tr:'tr_TR-fahrettin-medium',en:'en_US-lessac-medium'};return p.aiv}
-async function aiCheck(){AIOK.tr=AIOK.en=false;if(!S.profile.aiVoice)return;try{const m=await rv(),v=aiIds();AIOK.tr=await m.has(v.tr);AIOK.en=await m.has(v.en);if(AIOK.tr)m.warm(v.tr).catch(()=>{AIOK.tr=false});if(AIOK.en)setTimeout(()=>m.warm(v.en).catch(()=>{AIOK.en=false}),2500)}catch(e){AIOK.tr=AIOK.en=false}}
+let AIP=null,aiFails={tr:0,en:0},pendAud=null;
+function aiReady(){return AIP||aiCheck()}
+function aiCheck(){AIOK.tr=AIOK.en=undefined;if(!S.profile.aiVoice){AIOK.tr=AIOK.en=false;return AIP=Promise.resolve(false)}
+  return AIP=(async()=>{for(let k=0;k<3;k++){try{const m=await rv(),v=aiIds();AIOK.tr=await m.has(v.tr);AIOK.en=await m.has(v.en);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(AIOK.tr)m.warm(v.tr).catch(()=>{});if(AIOK.en)setTimeout(()=>m.warm(v.en).catch(()=>{}),4000);return AIOK.tr||AIOK.en}catch(e){await new Promise(r=>setTimeout(r,1500))}}AIOK.tr=AIOK.en=false;return false})()}
+function aiFail(L,e){if(e&&e.name==='NotAllowedError')return;aiFails[L]++;if(aiFails[L]>=3)AIOK[L]=false}
+document.addEventListener('pointerdown',()=>{if(pendAud){const a=pendAud;pendAud=null;a.play().catch(()=>{})}},true);
 function stopVoice(){aiSeq++;if(curAud){try{curAud.pause()}catch(e){}curAud=null}}
-async function aiSay(text,L,rate){const my=++aiSeq;const id=aiIds()[L],k=id+'|'+rate+'|'+text;let url=AIC.get(k);if(!url){const m=await rv();const b=await m.synth(text,id,rate);url=URL.createObjectURL(b);AIC.set(k,url);if(AIC.size>250){const f=AIC.keys().next().value;URL.revokeObjectURL(AIC.get(f));AIC.delete(f)}}if(my!==aiSeq)return;if(curAud)try{curAud.pause()}catch(e){}curAud=new Audio(url);await curAud.play()}
-setTimeout(()=>aiCheck(),1200);
+async function aiSay(text,L,rate){const my=++aiSeq;const id=aiIds()[L],k=id+'|'+rate+'|'+text;let url=AIC.get(k);if(!url){const m=await rv();const b=await m.synth(text,id,rate);url=URL.createObjectURL(b);AIC.set(k,url);if(AIC.size>250){const f=AIC.keys().next().value;URL.revokeObjectURL(AIC.get(f));AIC.delete(f)}}if(my!==aiSeq)return;if(curAud)try{curAud.pause()}catch(e){}curAud=new Audio(url);aiFails[L]=0;try{await curAud.play()}catch(e){if(e&&e.name==='NotAllowedError'){pendAud=curAud;return}throw e}}
+setTimeout(()=>aiReady(),300);
 let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t=AC.currentTime;(ok?[523,659,784]:[220,180]).forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=ok?'triangle':'sawtooth';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.09);g.gain.exponentialRampToValueAtTime(.15,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.0001,t+i*.09+.2);o.connect(g).connect(AC.destination);o.start(t+i*.09);o.stop(t+i*.09+.22)})}catch(e){}}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2600)}
 
