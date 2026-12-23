@@ -1,0 +1,396 @@
+{
+ "egp": "week",
+ "v": 1,
+ "pid": "g2-2026-12-21",
+ "createdAt": 1797811200000,
+ "pack": {
+  "title": "Tommy's Day at the Park",
+  "titleTr": "Tommy'nin Park Günü",
+  "emoji": "🚦",
+  "summaryTr": "21–25 Aralık ödevi: iletişim araçları (I use …), must / mustn't kuralları (trafik ışığı, kütüphane, kask), karışık cümleleri sıralama ve “Tommy’s Day at the Park” okuma metni (always, usually, often, sometimes, never). Proje: bir kelime gibi giyinme (intelligent).",
+  "grammarTr": "must = yapmalıyız (kural, zorunluluk) · mustn't = yapmamalıyız (yasak) · sıklık zarfları: always, usually, often, sometimes, never",
+  "words": [
+   {
+    "en": "phone",
+    "tr": "telefon",
+    "emoji": "📱",
+    "ex": "I use a phone to call my grandma."
+   },
+   {
+    "en": "letter",
+    "tr": "mektup",
+    "emoji": "✉️",
+    "ex": "I write a letter to my friend."
+   },
+   {
+    "en": "computer",
+    "tr": "bilgisayar",
+    "emoji": "💻",
+    "ex": "We use a computer to send an email."
+   },
+   {
+    "en": "traffic light",
+    "tr": "trafik ışığı",
+    "emoji": "🚦",
+    "ex": "When the traffic light is red, we must stop."
+   },
+   {
+    "en": "helmet",
+    "tr": "kask",
+    "emoji": "⛑️",
+    "ex": "We must wear a helmet when we ride a bike."
+   },
+   {
+    "en": "library",
+    "tr": "kütüphane",
+    "emoji": "📚",
+    "ex": "We must be quiet in the library."
+   },
+   {
+    "en": "quiet",
+    "tr": "sessiz",
+    "emoji": "🤫",
+    "ex": "Be quiet, please. The baby is sleeping."
+   },
+   {
+    "en": "late",
+    "tr": "geç",
+    "emoji": "⏰",
+    "ex": "We mustn't be late for school."
+   },
+   {
+    "en": "junk food",
+    "tr": "abur cubur",
+    "emoji": "🍟",
+    "ex": "I mustn't eat junk food every day."
+   },
+   {
+    "en": "raise your hand",
+    "tr": "elini kaldır",
+    "emoji": "🙋",
+    "ex": "We must raise our hands in the lesson."
+   },
+   {
+    "en": "thirsty",
+    "tr": "susamış",
+    "emoji": "🥤",
+    "ex": "Tommy gets very thirsty after running."
+   },
+   {
+    "en": "intelligent",
+    "tr": "zeki",
+    "emoji": "🧠",
+    "ex": "My robot is very intelligent."
+   }
+  ],
+  "story": {
+   "title": "Tommy's Day at the Park",
+   "sentences": [
+    "Tommy loves to go to the park.",
+    "He always goes there on weekends.",
+    "Every Saturday, he wakes up early and puts on his shoes.",
+    "Tommy usually brings his ball, and he plays with it for a long time.",
+    "His friend Lucy often joins him at the park, and they run together.",
+    "Sometimes, they stop to watch the birds or pick flowers.",
+    "Tommy never forgets to bring a water bottle, because he gets very thirsty after running.",
+    "After playing, Tommy and Lucy usually sit on the grass and talk.",
+    "They always laugh and tell funny stories.",
+    "When it's time to go home, Tommy says goodbye to Lucy and walks back home.",
+    "Tommy always feels happy after a fun day at the park!"
+   ]
+  },
+  "storyGenerated": false,
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does Tommy always do on weekends?",
+    "options": [
+     "He goes to the park.",
+     "He goes to school.",
+     "He visits Lucy's house."
+    ],
+    "answer": 0,
+    "tr": "Tommy hafta sonları her zaman ne yapar?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "Who often joins Tommy at the park?",
+    "options": [
+     "Lucy",
+     "His mother",
+     "His teacher"
+    ],
+    "answer": 0,
+    "tr": "Parkta Tommy'ye sık sık kim katılır?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What do Tommy and Lucy sometimes do at the park?",
+    "options": [
+     "They watch the birds or pick flowers.",
+     "They feed the ducks or swim.",
+     "They read books or draw pictures."
+    ],
+    "answer": 0,
+    "tr": "Tommy ve Lucy parkta bazen ne yapar?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What does Tommy usually bring to the park?",
+    "options": [
+     "his ball",
+     "his bike",
+     "his kite"
+    ],
+    "answer": 0,
+    "tr": "Tommy parka genellikle ne getirir?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "How does Tommy feel after a fun day at the park?",
+    "options": [
+     "happy",
+     "tired",
+     "sad"
+    ],
+    "answer": 0,
+    "tr": "Parkta eğlenceli bir günün sonunda Tommy nasıl hisseder?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "Why does Tommy bring a water bottle?",
+    "options": [
+     "He gets thirsty after running.",
+     "Lucy asks for water.",
+     "He waters the flowers."
+    ],
+    "answer": 0,
+    "tr": "Tommy neden su şişesi getirir?",
+    "skill": "inference"
+   },
+   {
+    "type": "tf",
+    "q": "Tommy never forgets his water bottle.",
+    "answer": true,
+    "tr": "Tommy su şişesini hiç unutmaz.",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Tommy wakes up late every Saturday.",
+    "answer": false,
+    "tr": "Tommy her cumartesi geç kalkar.",
+    "skill": "detail"
+   }
+  ],
+  "cloze": [
+   {
+    "s": "Tommy ___ goes to the park on weekends.",
+    "a": "always",
+    "options": [
+     "always",
+     "never",
+     "rarely"
+    ]
+   },
+   {
+    "s": "Lucy ___ joins him at the park.",
+    "a": "often",
+    "options": [
+     "often",
+     "never",
+     "always"
+    ]
+   },
+   {
+    "s": "When the traffic light is red, we ___ stop.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't",
+     "can't"
+    ]
+   },
+   {
+    "s": "We ___ be late for school.",
+    "a": "mustn't",
+    "options": [
+     "mustn't",
+     "must",
+     "always"
+    ]
+   }
+  ],
+  "build": [
+   "I mustn't eat junk food.",
+   "We must do homework.",
+   "We must listen to the teacher.",
+   "We must raise our hands in the lesson."
+  ],
+  "grammar": [
+   {
+    "s": "🚦 The light is red. We ___ stop.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Kural ve zorunluluk için must kullanılır: kırmızı ışıkta durmalıyız."
+   },
+   {
+    "s": "🍎 We ___ eat fruit.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Sağlığımız için yapmamız gereken şeylerde must kullanılır."
+   },
+   {
+    "s": "⏰ We ___ be late for school.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Yasak ya da yapılmaması gereken şeylerde mustn't kullanılır."
+   },
+   {
+    "s": "📚 We ___ be quiet in the library.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Kütüphanede sessiz olmak bir kuraldır: must."
+   },
+   {
+    "s": "🚗 We ___ drive fast.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Hızlı araba sürmek tehlikelidir, yasaktır: mustn't."
+   },
+   {
+    "s": "🚲 We ___ wear a helmet when we ride a bike.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Bisiklete binerken kask takmak zorunludur: must."
+   },
+   {
+    "s": "📝 We ___ study for the spelling test.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Sınava çalışmak yapmamız gereken bir şey: must."
+   }
+  ],
+  "exam": {
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "When does Tommy wake up on Saturdays?",
+     "options": [
+      "early",
+      "late",
+      "at noon"
+     ],
+     "answer": 0,
+     "tr": "Tommy cumartesileri ne zaman kalkar?",
+     "skill": "detail"
+    },
+    {
+     "type": "mcq",
+     "q": "What do Tommy and Lucy usually do after playing?",
+     "options": [
+      "They sit on the grass and talk.",
+      "They go to the library.",
+      "They eat junk food."
+     ],
+     "answer": 0,
+     "tr": "Tommy ve Lucy oyundan sonra genellikle ne yapar?",
+     "skill": "detail"
+    },
+    {
+     "type": "mcq",
+     "q": "In the library, we must be ___.",
+     "options": [
+      "quiet",
+      "late",
+      "fast"
+     ],
+     "answer": 0,
+     "tr": "Kütüphanede ___ olmalıyız.",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "What do we wear when we ride a bike?",
+     "options": [
+      "a helmet",
+      "a hat",
+      "a scarf"
+     ],
+     "answer": 0,
+     "tr": "Bisiklete binerken ne takarız?",
+     "skill": "vocab"
+    },
+    {
+     "type": "tf",
+     "q": "Tommy and Lucy always laugh and tell funny stories.",
+     "answer": true,
+     "tr": "Tommy ve Lucy her zaman güler ve komik hikâyeler anlatır.",
+     "skill": "detail"
+    },
+    {
+     "type": "tf",
+     "q": "Tommy rides his bike home.",
+     "answer": false,
+     "tr": "Tommy eve bisikletle döner.",
+     "skill": "inference"
+    }
+   ],
+   "cloze": [
+    {
+     "s": "I use a ___ to call my grandma.",
+     "a": "phone",
+     "options": [
+      "phone",
+      "helmet",
+      "library"
+     ]
+    },
+    {
+     "s": "We ___ eat junk food every day.",
+     "a": "mustn't",
+     "options": [
+      "mustn't",
+      "must",
+      "always"
+     ]
+    },
+    {
+     "s": "Tommy gets very ___ after running.",
+     "a": "thirsty",
+     "options": [
+      "thirsty",
+      "quiet",
+      "late"
+     ]
+    }
+   ]
+  }
+ }
+}
