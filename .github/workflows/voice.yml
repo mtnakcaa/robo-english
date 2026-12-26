@@ -1,0 +1,25 @@
+name: Robo ses kütüphanesi
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['weeks/**', 'audio/texts.json', 'tools/**', '.github/workflows/voice.yml']
+permissions:
+  contents: write
+concurrency: { group: voice, cancel-in-progress: false }
+jobs:
+  gen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install edge-tts regex
+      - run: cd tools && python gen_audio.py
+      - name: Commit
+        run: |
+          git config user.name "robo-ses-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add audio
+          git diff --cached --quiet || (git commit -m "Ses kütüphanesi güncellendi" && git pull --rebase && git push)
