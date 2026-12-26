@@ -442,7 +442,11 @@ let voices=[];const lv=()=>{try{voices=speechSynthesis.getVoices()||[]}catch(e){
 const vRank=x=>(/natural|neural|online|premium|enhanced|wavenet|google/i.test(x.name)?10:0)+(/compact|espeak|robot/i.test(x.name)?-10:0)+(x.localService===false?2:0);
 function langVoices(L){return voices.filter(x=>{const l=x.lang.toLowerCase().replace('_','-');return L==='en'?l.startsWith('en'):l.startsWith('tr')}).sort((a,b)=>vRank(b)-vRank(a)||(L==='en'?(b.lang.toLowerCase().replace('_','-')==='en-us')-(a.lang.toLowerCase().replace('_','-')==='en-us'):0))}
 function bestVoice(L){const want=S.profile&&S.profile.vn&&S.profile.vn[L];const vs=langVoices(L);return(want&&vs.find(x=>x.name===want))||vs[0]||null}lv();try{speechSynthesis.onvoiceschanged=lv}catch(e){}
-function say(text,lang='en'){if(!text||!S.profile.voice&&lang==='tr')return;
+function say(text,lang='en',opt){if(window.__SAYLOG&&text)window.__SAYLOG.push([lang==='en'?'en':'tr',String(text)]);if(!text||!S.profile.voice&&lang==='tr'&&!(opt&&opt.force))return;
+  if(!VMAN){vMan().then(()=>say(text,lang,opt));return}
+  {const L0=lang==='en'?'en':'tr',parts=vParts(text,L0);
+   if(parts.length&&parts.every(p=>vHas(p,L0))){libPlay(parts,L0);return}
+   if(opt&&opt.robo){const h=parts.filter(p=>vHas(p,L0));if(h.length)libPlay(h,L0);return}}
   const L=lang==='en'?'en':'tr';if(S.profile.aiVoice&&AIOK[L]!==false){const t=String(text).replace(/[^\p{L}\p{N}\s.,!?;:'’"-]/gu,' ').replace(/\s+/g,' ').trim();if(t){try{speechSynthesis.cancel()}catch(e){}const r=(L==='en'?(S.profile.grade<=2?.85:.95):1)*(S.profile.rate||1);aiReady().then(ok=>{if(ok&&AIOK[L])return aiSay(t,L,r).catch(e=>{aiFail(L,e);if(e&&e.name!=='NotAllowedError'&&AIOK[L]===false)sayEngine(text,lang)});AIOK[L]=false;sayEngine(text,lang)});return}}
   sayEngine(text,lang)}
 function sayEngine(text,lang){const L=lang==='en'?'en':'tr';
@@ -450,13 +454,30 @@ function sayEngine(text,lang){const L=lang==='en'?'en':'tr';
   if(window.speechSynthesis&&(v||L==='en')){try{(stopVoice(),speechSynthesis.cancel());const u=new SpeechSynthesisUtterance(text);if(v)u.voice=v;u.lang=L==='en'?'en-US':'tr-TR';u.rate=(L==='en'?(S.profile.grade<=2?.78:.88):1)*(S.profile.rate||1);speechSynthesis.speak(u);return}catch(e){}}
 }
 
+/* ---------- hazır ses kütüphanesi (doğal ses, audio/) ---------- */
+let VMAN=null,VMP=null;
+function vNorm(t){return String(t).normalize('NFC').replace(/[\u2018\u2019]/g,"'").replace(/[^\p{L}\p{N}\s.,!?;:'\-]/gu,' ').replace(/\s+/g,' ').trim().replace(/\s+([.,!?;:])/g,'$1')}
+function vSplit(t){return vNorm(t).split(/(?<=[.!?])\s+/).filter(x=>/[\p{L}\p{N}]/u.test(x))}
+function vFnv(s,h){const b=new TextEncoder().encode(s);for(const x of b){h^=x;h=Math.imul(h,16777619)>>>0}return h>>>0}
+function vKey(L,s){s=L+'|'+s;return vFnv(s,2166136261).toString(16).padStart(8,'0')+vFnv(s,(0x811c9dc6^0x5bd1e995)>>>0).toString(16).padStart(8,'0')}
+function vSetMan(j){VMAN={tr:new Set(j.tr||[]),en:new Set(j.en||[])};return VMAN}
+function vMan(){return VMP||(VMP=fetch('audio/manifest.json?'+Math.floor(Date.now()/36e5),{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{try{localStorage.robo_vman=JSON.stringify(j)}catch(e){}return vSetMan(j)}).catch(()=>{let j={};try{j=JSON.parse(localStorage.robo_vman||'{}')}catch(e){}return vSetMan(j)}))}
+function vParts(text,L){return vSplit(text).map(x=>({s:x,k:vKey(L,x)}))}
+function vHas(p,L){return !!VMAN&&VMAN[L].has(p.k)}
+async function libPlay(parts,L){const my=++aiSeq;if(curAud)try{curAud.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+  for(const p of parts){if(my!==aiSeq)return;const a=new Audio(`audio/${L}/${p.k}.mp3`);a.playbackRate=S.profile.rate||1;curAud=a;
+    try{await a.play()}catch(e){if(e&&e.name==='NotAllowedError'){pendAud=a;return}continue}
+    await new Promise(r=>{a.onended=r;a.onerror=r;a.onpause=()=>{if(my!==aiSeq)r()}})}}
+function vPrefetch(texts){if(!navigator.onLine)return;vMan().then(M=>{const urls=[];texts.forEach(([L,t])=>vParts(t,L).forEach(p=>{if(M[L].has(p.k))urls.push(`audio/${L}/${p.k}.mp3`)}));
+  let i=0;const go=()=>{const u=urls.slice(i,i+6);i+=6;if(!u.length)return;Promise.all(u.map(x=>fetch(x).catch(()=>{}))).then(()=>setTimeout(go,150))};setTimeout(go,3000)})}
+setTimeout(vMan,0);
 let RVp=null;const AIOK={tr:false,en:false};let aiSeq=0,curAud=null;const AIC=new Map();
 function rv(){return RVp||(RVp=import('./voice/robo-voice.js'))}
 function aiIds(){const p=S.profile;p.aiv=p.aiv||{tr:'tr_TR-fahrettin-medium',en:'en_US-lessac-medium'};return p.aiv}
 let AIP=null,aiFails={tr:0,en:0},pendAud=null;
 function aiReady(){return AIP||aiCheck()}
 function aiCheck(){AIOK.tr=AIOK.en=undefined;if(!S.profile.aiVoice){AIOK.tr=AIOK.en=false;return AIP=Promise.resolve(false)}
-  return AIP=(async()=>{for(let k=0;k<3;k++){try{const m=await rv(),v=aiIds();AIOK.tr=await m.has(v.tr);AIOK.en=await m.has(v.en);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(AIOK.tr)m.warm(v.tr).catch(()=>{});if(AIOK.en)setTimeout(()=>m.warm(v.en).catch(()=>{}),4000);return AIOK.tr||AIOK.en}catch(e){await new Promise(r=>setTimeout(r,1500))}}AIOK.tr=AIOK.en=false;return false})()}
+  return AIP=(async()=>{for(let k=0;k<3;k++){try{const m=await rv(),v=aiIds();AIOK.tr=await m.has(v.tr);AIOK.en=await m.has(v.en);if(navigator.onLine&&m.download){for(const L of ['tr','en'])if(!AIOK[L])m.download(v[L],()=>{}).then(()=>{AIOK[L]=true;m.warm(v[L]).catch(()=>{})}).catch(()=>{})}try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}if(AIOK.tr)m.warm(v.tr).catch(()=>{});if(AIOK.en)setTimeout(()=>m.warm(v.en).catch(()=>{}),4000);return AIOK.tr||AIOK.en}catch(e){await new Promise(r=>setTimeout(r,1500))}}AIOK.tr=AIOK.en=false;return false})()}
 function aiFail(L,e){if(e&&e.name==='NotAllowedError')return;aiFails[L]++;if(aiFails[L]>=3)AIOK[L]=false}
 document.addEventListener('pointerdown',()=>{if(pendAud){const a=pendAud;pendAud=null;a.play().catch(()=>{})}},true);
 function stopVoice(){aiSeq++;if(curAud){try{curAud.pause()}catch(e){}curAud=null}}
@@ -889,7 +910,7 @@ function trWeek(i){const W=TWK[Math.max(0,Math.min(TWK.length-1,i))],st=trS(),fa
   const sents=c.p?c.p.split(/(?<=[.!?])\s+/).filter(Boolean):W.rev?W.x.filter((_,i)=>i%2===0):W.x;
   return{t:W.t,th:W.th,f:W.f,lo:fam.lo,up:fam.up,fam:fam.t,w:c.w&&c.w.length?c.w:dictWords(W),s:c.s&&c.s.length?c.s:focusSents(W).slice(0,3),p:sents,h:TTH[W.th].h[i%4]}}
 let trDay=(()=>{const d=new Date().getDay();return d===0?6:d===6?5:d-1})();
-function sayTr(t){const p=S.profile.voice;S.profile.voice=true;const r=S.profile.rate;S.profile.rate=(r||1)*.92;say(t,'tr');S.profile.voice=p;S.profile.rate=r}
+function sayTr(t){const p=S.profile.voice;S.profile.voice=true;const r=S.profile.rate;S.profile.rate=(r||1)*.92;say(t,'tr',{force:1});S.profile.voice=p;S.profile.rate=r}
 const tblock=(n,ins,body)=>`<div class="card trc"><p class="trn"><b>${n}</b> ${esc(ins)}</p>${body}</div>`;
 function dictHtml(items,key,lab){const sc=trS().score[key];return `<div class="trd" data-key="${esc(key)}"><p class="mute" style="margin:0 0 10px">Robo her birini iki kez okur. Sen deftere yazarsın. Hepsi bitince “Kontrol et” düğmesine bas, doğrusunu birlikte karşılaştıracağız.</p><ol class="dl">${items.map((x,i)=>`<li><button class="btn alt dsay" data-i="${i}">🔊 ${i+1}. ${lab}</button><span class="tt dt hide">${esc(x)}</span></li>`).join('')}</ol></div>`}
 function ruleCard(W){const F=TFOC[W.f];return `<div class="rule"><b>✏️ Haftanın yazım kuralı · ${esc(F.n)}</b><span>${esc(F.r)}</span></div>`}
@@ -1070,7 +1091,7 @@ function drawItem(){if(TG&&TG.flu)return drawFlu();const st=trS(),W=TWK[st.week]
     $('#tgOk').onclick=()=>{if(seq.length<it.toks.length)return toast('Önce bütün parçaları kullan.');const got=seq.map(i=>it.toks[i]);let ok=got.join('|')===it.tgt.join('|');
       if(!ok&&it.free&&got[got.length-1]===it.tgt[it.tgt.length-1]){ok=true;it.ex='Bu da olur! Metindeki cümle: '+it.ex}
       fin(ok,()=>{if(!ok)$('#ordo').innerHTML=`<span class="okx">${esc(it.free?it.ex:it.tgt.join(it.big?' / ':' '))}</span>`;else if(it.free&&got.join('|')!==it.tgt.join('|'))$('#tgF').insertAdjacentHTML('afterbegin',`<p class="mute">${esc(it.ex)}</p>`)})}}}
-window.TRT=()=>({TG,trS,mixSet,TWK,PL,planState,enNeed,enLeft,nextTask,finish,startRun,RW,prof:()=>S.profile,calInfo,errBox,weekSummary,startSt});
+window.TRT=()=>({trWeek,vSplit,vKey,vParts,vMan,TG,trS,mixSet,TWK,PL,planState,enNeed,enLeft,nextTask,finish,startRun,RW,prof:()=>S.profile,calInfo,errBox,weekSummary,startSt});
 /* ---------- Ortak günlük plan (1 İngilizce + 1 Türkçe) ---------- */
 const PLANK=['meet','play','story','write','boss','review','train'];
 let TRPLAN=0,TRW_OVR=null;
@@ -1139,8 +1160,9 @@ function roboLine(){const p=S.profile,nm=p.name||'kâşif',h=new Date().getHours
   if(fresh){return{m:'happy',t:`${hi} ${s.cr?'Dün bir görevimiz yarım kaldı, önce onu bitirelim. ':''}Bugün ${left} görevimiz var: ${s.en?(defReq()?'Türkçe oyun, Türkçe defter':'Türkçe oyun'):'önce İngilizce, sonra Türkçe'}, en sonda da ${XKN[s.xk].slice(2).trim()}. Hadi başlayalım! 🚀${p.streak>=3?` ${p.streak} gündür hiç aksatmadın!`:''}`}}
   const nx=!s.en?'İngilizce görev':s.cr?'dünden kalan defter':!s.trP?'Türkçe oyun':!s.trD?'Türkçe defter':XKN[s.xk].slice(2).trim();
   return{m:'happy',t:`Harika gidiyorsun ${nm}! ${left} görev kaldı. Sırada ${nx} var. ${g?`Her görev seni ${g.e} ${g.n} hedefine yaklaştırıyor.`:''}`}}
-function sayRobo(t){if(S.profile.voice)sayTr(t.replace(/[^\p{L}\p{N}\s.,!?'’-]/gu,''))}
-function renderWorld(){const p=S.profile,s=planCheck(),L=lvl(),r=RW(),g=goalR(),line=roboLine(),mon=monOf(new Date()),wk=Object.keys(PL().ok).filter(x=>x>=mon).length;
+function sayRobo(t){if(window.__ROBOLOG)window.__ROBOLOG.push(t);if(!S.profile.voice)return;const nm=(S.profile.name||'kâşif').trim();if(nm)t=t.split(nm).join('');t=t.replace(/\s+([!?.,])/g,'$1');say(t,'tr',{robo:1,force:1})}
+function renderWorld(){if(!window.__vpf){window.__vpf=1;try{const pk=W[S.active]&&W[S.active].pack,tw=TWK[trS().week],T=[];if(pk){(pk.words||[]).forEach(w=>{T.push(['en',w.en]);if(w.ex)T.push(['en',w.ex])});((pk.story||{}).sentences||[]).forEach(x=>T.push(['en',x]))}if(tw)(tw.x||[]).forEach(x=>T.push(['tr',x]));vPrefetch(T)}catch(e){}}
+  const p=S.profile,s=planCheck(),L=lvl(),r=RW(),g=goalR(),line=roboLine(),mon=monOf(new Date()),wk=Object.keys(PL().ok).filter(x=>x>=mon).length;
   const steps=[!s.en,!!s.cr,!s.trP,!s.trD,!s.xD],tot=(s.cr?5:4)-(s.hol||!defReq()?1:0),done=tot-steps.filter(Boolean).length;
   const pct=Math.round(done/tot*100);
   $('#hwHero').innerHTML=`<div class="hwRobo" id="hwRobo" role="button" aria-label="Robo'yu dinle">${robo(p.wear,line.m==='party'?'happy':'happy')}</div>

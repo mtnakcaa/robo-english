@@ -1,0 +1,5434 @@
+[
+[
+"tr",
+"Günaydın!"
+],
+[
+"tr",
+"Merhaba!"
+],
+[
+"tr",
+"İyi akşamlar!"
+],
+[
+"tr",
+"Yaşasın!"
+],
+[
+"tr",
+"Bugün izin günü."
+],
+[
+"tr",
+"Dinlen, istersen Yazı Adası'nda biraz oynayabiliriz."
+],
+[
+"tr",
+"Bugünün bütün görevlerini bitirdin, süpersin!"
+],
+[
+"tr",
+"Hazine Adası'nda kendine bir hedef seç!"
+],
+[
+"tr",
+"Artık serbest oyun açık."
+],
+[
+"tr",
+"Hazine Adası'na gidip isteyebilirsin."
+],
+[
+"tr",
+"Dün bir görevimiz yarım kaldı, önce onu bitirelim."
+],
+[
+"tr",
+"Hadi başlayalım!"
+],
+[
+"tr",
+"Harika gidiyorsun!"
+],
+[
+"tr",
+"Çok çalıştın, bunu hak ettin."
+],
+[
+"tr",
+"10 jeton kazandın, Dükkân'da Robo'ya bir şey alabilirsin."
+],
+[
+"tr",
+"Roket kalktı!"
+],
+[
+"tr",
+"Önce bugünün planını bitirelim."
+],
+[
+"tr",
+"Önce önceki durağı bitirelim."
+],
+[
+"tr",
+"Seviye atladın: artık 2. seviye, Minik Denizci!"
+],
+[
+"tr",
+"Seviye atladın: artık 3. seviye, Ada Kâşifi!"
+],
+[
+"tr",
+"Seviye atladın: artık 4. seviye, Cesur Denizci!"
+],
+[
+"tr",
+"Seviye atladın: artık 5. seviye, Usta Gezgin!"
+],
+[
+"tr",
+"Seviye atladın: artık 6. seviye, Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 7. seviye, Büyük Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 8. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 9. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 10. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 11. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 12. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 13. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 14. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 15. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 16. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 17. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 18. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 19. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 20. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 21. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 22. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 23. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 24. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 25. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 26. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 27. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 28. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 29. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 30. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 31. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 32. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 33. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 34. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 35. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 36. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 37. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 38. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 39. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Seviye atladın: artık 40. seviye, Efsane Kaptan!"
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 1 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"1 görev kaldı."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 2 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"2 görev kaldı."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 3 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"3 görev kaldı."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 4 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"4 görev kaldı."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 5 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"5 görev kaldı."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, Türkçe defter, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Yazı Adası."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Kartları."
+],
+[
+"tr",
+"Bugün 6 görevimiz var: önce İngilizce, sonra Türkçe, en sonda da Kelime Çarkı."
+],
+[
+"tr",
+"6 görev kaldı."
+],
+[
+"tr",
+"Sırada İngilizce görev var."
+],
+[
+"tr",
+"Sırada dünden kalan defter var."
+],
+[
+"tr",
+"Sırada Türkçe oyun var."
+],
+[
+"tr",
+"Sırada Türkçe defter var."
+],
+[
+"tr",
+"Sırada Yazı Adası var."
+],
+[
+"tr",
+"Sırada Kelime Kartları var."
+],
+[
+"tr",
+"Sırada Kelime Çarkı var."
+],
+[
+"tr",
+"3 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"4 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"5 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"6 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"7 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"8 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"9 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"10 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"11 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"12 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"13 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"14 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"15 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"16 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"17 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"18 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"19 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"20 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"21 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"22 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"23 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"24 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"25 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"26 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"27 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"28 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"29 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"30 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"31 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"32 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"33 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"34 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"35 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"36 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"37 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"38 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"39 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"40 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"41 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"42 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"43 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"44 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"45 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"46 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"47 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"48 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"49 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"50 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"51 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"52 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"53 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"54 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"55 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"56 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"57 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"58 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"59 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"60 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"61 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"62 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"63 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"64 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"65 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"66 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"67 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"68 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"69 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"70 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"71 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"72 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"73 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"74 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"75 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"76 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"77 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"78 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"79 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"80 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"81 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"82 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"83 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"84 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"85 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"86 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"87 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"88 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"89 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"90 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"91 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"92 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"93 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"94 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"95 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"96 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"97 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"98 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"99 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"100 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"101 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"102 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"103 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"104 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"105 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"106 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"107 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"108 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"109 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"110 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"111 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"112 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"113 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"114 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"115 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"116 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"117 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"118 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"119 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"120 gündür hiç aksatmadın!"
+],
+[
+"tr",
+"Yeni dünyamız: Adalar haritası"
+],
+[
+"tr",
+"Yeni dünyamız: Uzay Takımadaları"
+],
+[
+"tr",
+"Yeni dünyamız: Orman Adaları"
+],
+[
+"tr",
+"Yeni dünyamız: Buzul Adaları"
+],
+[
+"tr",
+"Yeni dünyamız: Volkan Adaları"
+],
+[
+"en",
+"Hello! I am Robo. Let us read a story together."
+],
+[
+"tr",
+"Merhaba! Ben Robo. Bugün birlikte Türkçe çalışacağız. Çocuklar bahçede şarkı söylüyor."
+],
+[
+"tr",
+"Merhaba kâşif! Bugün 1 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı. Hadi başlayalım! 🚀"
+],
+[
+"tr",
+"İyi akşamlar kâşif! Bugün 1 görevimiz var: Türkçe oyun, en sonda da Kelime Çarkı. Hadi başlayalım! 🚀"
+],
+[
+"tr",
+"Merhaba kâşif! Bugün 1 görevimiz var: Türkçe oyun, en sonda da Kelime Kartları. Hadi başlayalım! 🚀"
+],
+[
+"tr",
+"Bugünün bütün görevlerini bitirdin, süpersin! 🎉 Hazine Adası’nda kendine bir hedef seç! Artık serbest oyun açık."
+],
+[
+"tr",
+"Merhaba kâşif! Bugün 1 görevimiz var: Türkçe oyun, en sonda da Yazı Adası. Hadi başlayalım! 🚀"
+],
+[
+"tr",
+"Roket kalktı! Yeni dünyamız: Uzay Takımadaları"
+],
+[
+"en",
+"quiet"
+],
+[
+"en",
+"quiet = sessiz"
+],
+[
+"en",
+"junk food"
+],
+[
+"en",
+"computer"
+],
+[
+"en",
+"computer = bilgisayar"
+],
+[
+"en",
+"helmet"
+],
+[
+"en",
+"helmet = kask"
+],
+[
+"en",
+"thirsty"
+],
+[
+"en",
+"thirsty = susamış"
+],
+[
+"en",
+"traffic light"
+],
+[
+"en",
+"raise your hand"
+],
+[
+"en",
+"raise your hand = elini kaldır"
+],
+[
+"en",
+"letter"
+],
+[
+"en",
+"letter = mektup"
+],
+[
+"en",
+"intelligent"
+],
+[
+"en",
+"intelligent = zeki"
+],
+[
+"en",
+"phone"
+],
+[
+"en",
+"phone = telefon"
+],
+[
+"en",
+"late"
+],
+[
+"en",
+"late = geç"
+],
+[
+"en",
+"library"
+],
+[
+"en",
+"library = kütüphane"
+],
+[
+"en",
+"Good try!"
+],
+[
+"en",
+"cow"
+],
+[
+"en",
+"Well done!"
+],
+[
+"en",
+"Great job!"
+],
+[
+"tr",
+"Ela sabah erkenden uyandı."
+],
+[
+"tr",
+"Annesi mutfakta kahvaltı hazırlıyordu."
+],
+[
+"tr",
+"Ela hemen masayı kurmaya yardım etti."
+],
+[
+"tr",
+"Tabakları ve bardakları dikkatle yerleştirdi."
+],
+[
+"tr",
+"Annesi ona gülümseyerek teşekkür etti."
+],
+[
+"tr",
+"Ela sabah erkenden uyandı. Annesi mutfakta kahvaltı hazırlıyordu. Ela hemen masayı kurmaya yardım etti. Tabakları ve bardakları dikkatle yerleştirdi. Annesi ona gülümseyerek teşekkür etti."
+],
+[
+"tr",
+"YARDIMSEVER ELA"
+],
+[
+"tr",
+"Ela ne yaptı?"
+],
+[
+"tr",
+"Masayı kurmaya yardım etti."
+],
+[
+"tr",
+"Kahvaltıyı tek başına hazırladı."
+],
+[
+"tr",
+"Annesini erkenden uyandırdı."
+],
+[
+"tr",
+"Tabakları yıkamaya başladı."
+],
+[
+"tr",
+"Annesi neden teşekkür etti?"
+],
+[
+"tr",
+"Ela masayı kurmaya yardım ettiği için"
+],
+[
+"tr",
+"Ela erkenden uyandığı için"
+],
+[
+"tr",
+"Ela kahvaltısını bitirdiği için"
+],
+[
+"tr",
+"Ela tabakları yıkadığı için"
+],
+[
+"tr",
+"Ela nasıl bir çocuk?"
+],
+[
+"tr",
+"Yardımsever"
+],
+[
+"tr",
+"Sabırsız"
+],
+[
+"tr",
+"Utangaç"
+],
+[
+"tr",
+"Dikkatsiz"
+],
+[
+"tr",
+"sabah"
+],
+[
+"tr",
+"akşam"
+],
+[
+"tr",
+"erken"
+],
+[
+"tr",
+"geç"
+],
+[
+"tr",
+"hemen"
+],
+[
+"tr",
+"çabucak"
+],
+[
+"tr",
+"dikkat"
+],
+[
+"tr",
+"özen"
+],
+[
+"tr",
+"yardım"
+],
+[
+"tr",
+"destek"
+],
+[
+"tr",
+"Komşumuz Hasan Amca üst katta oturur."
+],
+[
+"tr",
+"Onun Pamuk adında beyaz bir kedisi var."
+],
+[
+"tr",
+"Bir gün Pamuk kayboldu."
+],
+[
+"tr",
+"Ben ve kardeşim Can her yeri aradık."
+],
+[
+"tr",
+"Pamuk merdivenin altında uyuyordu."
+],
+[
+"tr",
+"Hasan Amca bize çok teşekkür etti."
+],
+[
+"tr",
+"Komşumuz Hasan Amca üst katta oturur. Onun Pamuk adında beyaz bir kedisi var. Bir gün Pamuk kayboldu. Ben ve kardeşim Can her yeri aradık. Pamuk merdivenin altında uyuyordu. Hasan Amca bize çok teşekkür etti."
+],
+[
+"tr",
+"KAYBOLAN KEDİ"
+],
+[
+"tr",
+"Pamuk kimin kedisi?"
+],
+[
+"tr",
+"Hasan Amca’nın"
+],
+[
+"tr",
+"Can’ın"
+],
+[
+"tr",
+"Benim"
+],
+[
+"tr",
+"Kardeşimin"
+],
+[
+"tr",
+"Pamuk nerede bulundu?"
+],
+[
+"tr",
+"Merdivenin altında"
+],
+[
+"tr",
+"Üst katta"
+],
+[
+"tr",
+"Kapının önünde"
+],
+[
+"tr",
+"Hasan Amca’nın evinde"
+],
+[
+"tr",
+"Çocuklar ne yaptı?"
+],
+[
+"tr",
+"Kediyi her yerde aradılar."
+],
+[
+"tr",
+"Kediyi besleyip uyuttular."
+],
+[
+"tr",
+"Hasan Amca’yı aradılar."
+],
+[
+"tr",
+"Kediye yeni bir ad verdiler."
+],
+[
+"tr",
+"üst"
+],
+[
+"tr",
+"alt"
+],
+[
+"tr",
+"beyaz"
+],
+[
+"tr",
+"ak"
+],
+[
+"tr",
+"siyah"
+],
+[
+"tr",
+"kaybolmak"
+],
+[
+"tr",
+"bulunmak"
+],
+[
+"tr",
+"uyumak"
+],
+[
+"tr",
+"uyanmak"
+],
+[
+"tr",
+"çok"
+],
+[
+"tr",
+"az"
+],
+[
+"tr",
+"Otobüste yaşlı bir teyze ayakta duruyordu."
+],
+[
+"tr",
+"Mert hemen yerinden kalktı."
+],
+[
+"tr",
+"– Buyurun teyze, oturur musunuz?"
+],
+[
+"tr",
+"Teyze sevinerek oturdu."
+],
+[
+"tr",
+"Mert çok kibar bir çocuktur."
+],
+[
+"tr",
+"Sen de büyüklerine yer verir misin?"
+],
+[
+"tr",
+"Otobüste yaşlı bir teyze ayakta duruyordu. Mert hemen yerinden kalktı. – Buyurun teyze, oturur musunuz? Teyze sevinerek oturdu. Mert çok kibar bir çocuktur. Sen de büyüklerine yer verir misin?"
+],
+[
+"tr",
+"OTOBÜSTE"
+],
+[
+"tr",
+"Mert neden yerinden kalktı?"
+],
+[
+"tr",
+"Teyze ayakta durduğu için"
+],
+[
+"tr",
+"Otobüsten ineceği için"
+],
+[
+"tr",
+"Teyze ona seslendiği için"
+],
+[
+"tr",
+"Yeri rahat olmadığı için"
+],
+[
+"tr",
+"Teyze ne yaptı?"
+],
+[
+"tr",
+"Sevinerek oturdu."
+],
+[
+"tr",
+"Teşekkür edip ayakta kaldı."
+],
+[
+"tr",
+"Mert’in yanına oturdu."
+],
+[
+"tr",
+"Bir sonraki durakta indi."
+],
+[
+"tr",
+"Mert nasıl bir çocuk?"
+],
+[
+"tr",
+"Kibar"
+],
+[
+"tr",
+"Aceleci"
+],
+[
+"tr",
+"yaşlı"
+],
+[
+"tr",
+"ihtiyar"
+],
+[
+"tr",
+"genç"
+],
+[
+"tr",
+"kalkmak"
+],
+[
+"tr",
+"oturmak"
+],
+[
+"tr",
+"sevinmek"
+],
+[
+"tr",
+"üzülmek"
+],
+[
+"tr",
+"kibar"
+],
+[
+"tr",
+"nazik"
+],
+[
+"tr",
+"kaba"
+],
+[
+"tr",
+"ayakta"
+],
+[
+"tr",
+"Zeynep okula iki elma getirdi."
+],
+[
+"tr",
+"Arkadaşı Arda beslenmesini evde unutmuştu."
+],
+[
+"tr",
+"Zeynep elmalardan birini Arda’ya uzattı."
+],
+[
+"tr",
+"– Elma ister misin?"
+],
+[
+"tr",
+"Arda çok sevindi ve teşekkür etti."
+],
+[
+"tr",
+"İki arkadaş elmalarını birlikte yedi."
+],
+[
+"tr",
+"Zeynep okula iki elma getirdi. Arkadaşı Arda beslenmesini evde unutmuştu. Zeynep elmalardan birini Arda’ya uzattı. – Elma ister misin? Arda çok sevindi ve teşekkür etti. İki arkadaş elmalarını birlikte yedi."
+],
+[
+"tr",
+"PAYLAŞMAK GÜZELDİR"
+],
+[
+"tr",
+"Arda neyi unutmuştu?"
+],
+[
+"tr",
+"Beslenmesini"
+],
+[
+"tr",
+"Elmasını"
+],
+[
+"tr",
+"Su şişesini"
+],
+[
+"tr",
+"Çantasını"
+],
+[
+"tr",
+"Zeynep ne yaptı?"
+],
+[
+"tr",
+"Elmalardan birini Arda’ya verdi."
+],
+[
+"tr",
+"İki elmayı da Arda’ya verdi."
+],
+[
+"tr",
+"Elmasını öğretmenine verdi."
+],
+[
+"tr",
+"Arda’dan elma istedi."
+],
+[
+"tr",
+"Arda nasıl hissetti?"
+],
+[
+"tr",
+"Sevindi."
+],
+[
+"tr",
+"Utandı."
+],
+[
+"tr",
+"Şaşırdı."
+],
+[
+"tr",
+"Üzüldü."
+],
+[
+"tr",
+"getirmek"
+],
+[
+"tr",
+"götürmek"
+],
+[
+"tr",
+"unutmak"
+],
+[
+"tr",
+"hatırlamak"
+],
+[
+"tr",
+"vermek"
+],
+[
+"tr",
+"almak"
+],
+[
+"tr",
+"birlikte"
+],
+[
+"tr",
+"beraber"
+],
+[
+"tr",
+"ayrı"
+],
+[
+"tr",
+"arkadaş"
+],
+[
+"tr",
+"dost"
+],
+[
+"tr",
+"29 Ekim Cumhuriyet Bayramı’dır."
+],
+[
+"tr",
+"Okulumuzu bayraklarla süsledik."
+],
+[
+"tr",
+"Sınıfça Atatürk şiirleri okuduk."
+],
+[
+"tr",
+"Annem ve babam da törene geldi."
+],
+[
+"tr",
+"Cumhuriyet’i bize Atatürk armağan etti."
+],
+[
+"tr",
+"29 Ekim Cumhuriyet Bayramı’dır. Okulumuzu bayraklarla süsledik. Sınıfça Atatürk şiirleri okuduk. Annem ve babam da törene geldi. Cumhuriyet’i bize Atatürk armağan etti."
+],
+[
+"tr",
+"CUMHURİYET BAYRAMI"
+],
+[
+"tr",
+"Cumhuriyet Bayramı hangi gün kutlanır?"
+],
+[
+"tr",
+"29 Ekim"
+],
+[
+"tr",
+"23 Nisan"
+],
+[
+"tr",
+"19 Mayıs"
+],
+[
+"tr",
+"30 Ağustos"
+],
+[
+"tr",
+"Okulu ne ile süslediler?"
+],
+[
+"tr",
+"Bayraklarla"
+],
+[
+"tr",
+"Balonlarla"
+],
+[
+"tr",
+"Atatürk resimleriyle"
+],
+[
+"tr",
+"Çiçeklerle"
+],
+[
+"tr",
+"Cumhuriyet’i bize kim armağan etti?"
+],
+[
+"tr",
+"Atatürk"
+],
+[
+"tr",
+"Öğretmenimiz"
+],
+[
+"tr",
+"Annem ve babam"
+],
+[
+"tr",
+"Sınıf arkadaşlarımız"
+],
+[
+"tr",
+"armağan"
+],
+[
+"tr",
+"hediye"
+],
+[
+"tr",
+"bayrak"
+],
+[
+"tr",
+"sancak"
+],
+[
+"tr",
+"gelmek"
+],
+[
+"tr",
+"gitmek"
+],
+[
+"tr",
+"süslemek"
+],
+[
+"tr",
+"donatmak"
+],
+[
+"tr",
+"tören"
+],
+[
+"tr",
+"Atatürk çocukları çok severdi."
+],
+[
+"tr",
+"23 Nisan’ı çocuklara bayram olarak armağan etti."
+],
+[
+"tr",
+"Atatürk’ün en büyük isteği çocukların okumasıydı."
+],
+[
+"tr",
+"Biz de Atatürk’ü sevgiyle anıyoruz."
+],
+[
+"tr",
+"Onun izinden gideceğiz."
+],
+[
+"tr",
+"Atatürk çocukları çok severdi. 23 Nisan’ı çocuklara bayram olarak armağan etti. Atatürk’ün en büyük isteği çocukların okumasıydı. Biz de Atatürk’ü sevgiyle anıyoruz. Onun izinden gideceğiz."
+],
+[
+"tr",
+"ATATÜRK VE ÇOCUKLAR"
+],
+[
+"tr",
+"Atatürk 23 Nisan’ı kimlere armağan etti?"
+],
+[
+"tr",
+"Çocuklara"
+],
+[
+"tr",
+"Gençlere"
+],
+[
+"tr",
+"Öğretmenlere"
+],
+[
+"tr",
+"Annelere"
+],
+[
+"tr",
+"Atatürk’ün en büyük isteği neydi?"
+],
+[
+"tr",
+"Çocukların okuması"
+],
+[
+"tr",
+"Çocukların oyun oynaması"
+],
+[
+"tr",
+"Çocukların bayram yapması"
+],
+[
+"tr",
+"Çocukların şarkı söylemesi"
+],
+[
+"tr",
+"Biz Atatürk’ü nasıl anıyoruz?"
+],
+[
+"tr",
+"Sevgiyle"
+],
+[
+"tr",
+"Üzüntüyle"
+],
+[
+"tr",
+"Merakla"
+],
+[
+"tr",
+"Korkuyla"
+],
+[
+"tr",
+"istek"
+],
+[
+"tr",
+"arzu"
+],
+[
+"tr",
+"büyük"
+],
+[
+"tr",
+"küçük"
+],
+[
+"tr",
+"sevgi"
+],
+[
+"tr",
+"nefret"
+],
+[
+"tr",
+"anmak"
+],
+[
+"tr",
+"çocuk"
+],
+[
+"tr",
+"yetişkin"
+],
+[
+"tr",
+"Atatürk Selanik’te doğdu."
+],
+[
+"tr",
+"Annesinin adı Zübeyde, babasının adı Ali Rıza’ydı."
+],
+[
+"tr",
+"Küçük Mustafa okumayı, yazmayı ve öğrenmeyi çok severdi."
+],
+[
+"tr",
+"Okulda düzenli, çalışkan ve meraklı bir öğrenciydi."
+],
+[
+"tr",
+"Öğretmeni ona Kemal adını verdi."
+],
+[
+"tr",
+"Atatürk Selanik’te doğdu. Annesinin adı Zübeyde, babasının adı Ali Rıza’ydı. Küçük Mustafa okumayı, yazmayı ve öğrenmeyi çok severdi. Okulda düzenli, çalışkan ve meraklı bir öğrenciydi. Öğretmeni ona Kemal adını verdi."
+],
+[
+"tr",
+"ATATÜRK’ÜN ÇOCUKLUĞU"
+],
+[
+"tr",
+"Atatürk nerede doğdu?"
+],
+[
+"tr",
+"Selanik’te"
+],
+[
+"tr",
+"Ankara’da"
+],
+[
+"tr",
+"Samsun’da"
+],
+[
+"tr",
+"İstanbul’da"
+],
+[
+"tr",
+"Atatürk’e Kemal adını kim verdi?"
+],
+[
+"tr",
+"Öğretmeni"
+],
+[
+"tr",
+"Annesi Zübeyde"
+],
+[
+"tr",
+"Babası Ali Rıza"
+],
+[
+"tr",
+"Arkadaşları"
+],
+[
+"tr",
+"Atatürk nasıl bir öğrenciydi?"
+],
+[
+"tr",
+"Çalışkan"
+],
+[
+"tr",
+"Dağınık"
+],
+[
+"tr",
+"Sessiz"
+],
+[
+"tr",
+"düzenli"
+],
+[
+"tr",
+"dağınık"
+],
+[
+"tr",
+"çalışkan"
+],
+[
+"tr",
+"tembel"
+],
+[
+"tr",
+"öğrenci"
+],
+[
+"tr",
+"talebe"
+],
+[
+"tr",
+"ufak"
+],
+[
+"tr",
+"meraklı"
+],
+[
+"tr",
+"Atatürk 19 Mayıs 1919’da Samsun’a çıktı."
+],
+[
+"tr",
+"O gün Millî Mücadele başladı."
+],
+[
+"tr",
+"Atatürk bu bayramı gençlere armağan etti."
+],
+[
+"tr",
+"Bugün stadyumda gösteri yapacağız."
+],
+[
+"tr",
+"Ne kadar heyecanlıyız!"
+],
+[
+"tr",
+"Yaşasın 19 Mayıs!"
+],
+[
+"tr",
+"Atatürk 19 Mayıs 1919’da Samsun’a çıktı. O gün Millî Mücadele başladı. Atatürk bu bayramı gençlere armağan etti. Bugün stadyumda gösteri yapacağız. Ne kadar heyecanlıyız! Yaşasın 19 Mayıs!"
+],
+[
+"tr",
+"19 MAYIS"
+],
+[
+"tr",
+"Atatürk Samsun’a hangi tarihte çıktı?"
+],
+[
+"tr",
+"19 Mayıs 1919"
+],
+[
+"tr",
+"23 Nisan 1920"
+],
+[
+"tr",
+"29 Ekim 1923"
+],
+[
+"tr",
+"19 Mayıs 1923"
+],
+[
+"tr",
+"19 Mayıs kimlere armağan edildi?"
+],
+[
+"tr",
+"Askerlere"
+],
+[
+"tr",
+"Çocuklar nasıl hissediyor?"
+],
+[
+"tr",
+"Heyecanlı"
+],
+[
+"tr",
+"Yorgun"
+],
+[
+"tr",
+"Sıkılmış"
+],
+[
+"tr",
+"Korkmuş"
+],
+[
+"tr",
+"başlamak"
+],
+[
+"tr",
+"bitirmek"
+],
+[
+"tr",
+"heyecan"
+],
+[
+"tr",
+"coşku"
+],
+[
+"tr",
+"bugün"
+],
+[
+"tr",
+"dün"
+],
+[
+"tr",
+"gösteri"
+],
+[
+"tr",
+"Karlar erimeye başlamıştı."
+],
+[
+"tr",
+"Ece bahçede küçük beyaz bir çiçek gördü."
+],
+[
+"tr",
+"– Anne, bu çiçeğin adı ne?"
+],
+[
+"tr",
+"– Onun adı kardelen, kızım."
+],
+[
+"tr",
+"– Karın içinden nasıl çıkmış?"
+],
+[
+"tr",
+"– Kardelen çok güçlü bir çiçektir."
+],
+[
+"tr",
+"Ece çiçeğe dokunmadan uzun uzun baktı."
+],
+[
+"tr",
+"Karlar erimeye başlamıştı. Ece bahçede küçük beyaz bir çiçek gördü. – Anne, bu çiçeğin adı ne? – Onun adı kardelen, kızım. – Karın içinden nasıl çıkmış? – Kardelen çok güçlü bir çiçektir. Ece çiçeğe dokunmadan uzun uzun baktı."
+],
+[
+"tr",
+"KARDELEN"
+],
+[
+"tr",
+"Ece bahçede ne gördü?"
+],
+[
+"tr",
+"Küçük beyaz bir çiçek"
+],
+[
+"tr",
+"Küçük beyaz bir kuş"
+],
+[
+"tr",
+"Karın içinde bir böcek"
+],
+[
+"tr",
+"Büyük sarı bir çiçek"
+],
+[
+"tr",
+"Çiçeğin adı nedir?"
+],
+[
+"tr",
+"Kardelen"
+],
+[
+"tr",
+"Papatya"
+],
+[
+"tr",
+"Lale"
+],
+[
+"tr",
+"Menekşe"
+],
+[
+"tr",
+"Ece çiçeğe ne yaptı?"
+],
+[
+"tr",
+"Dokunmadan uzun uzun baktı."
+],
+[
+"tr",
+"Koparıp annesine götürdü."
+],
+[
+"tr",
+"Çiçeği suladı."
+],
+[
+"tr",
+"Üzerindeki karı temizledi."
+],
+[
+"tr",
+"erimek"
+],
+[
+"tr",
+"donmak"
+],
+[
+"tr",
+"güçlü"
+],
+[
+"tr",
+"kuvvetli"
+],
+[
+"tr",
+"güçsüz"
+],
+[
+"tr",
+"uzun"
+],
+[
+"tr",
+"kısa"
+],
+[
+"tr",
+"Bir yılda dört mevsim vardır."
+],
+[
+"tr",
+"Bunlar ilkbahar, yaz, sonbahar ve kıştır."
+],
+[
+"tr",
+"İlkbaharda ağaçlar çiçek açar."
+],
+[
+"tr",
+"Yazın günler uzun, geceler kısadır."
+],
+[
+"tr",
+"Sonbaharda yapraklar sararır, dökülür."
+],
+[
+"tr",
+"Kışın kar yağar, göller donar."
+],
+[
+"tr",
+"Bir yılda dört mevsim vardır. Bunlar ilkbahar, yaz, sonbahar ve kıştır. İlkbaharda ağaçlar çiçek açar. Yazın günler uzun, geceler kısadır. Sonbaharda yapraklar sararır, dökülür. Kışın kar yağar, göller donar."
+],
+[
+"tr",
+"MEVSİMLER"
+],
+[
+"tr",
+"Bir yılda kaç mevsim vardır?"
+],
+[
+"tr",
+"Dört"
+],
+[
+"tr",
+"Üç"
+],
+[
+"tr",
+"İki"
+],
+[
+"tr",
+"Beş"
+],
+[
+"tr",
+"Yapraklar hangi mevsimde dökülür?"
+],
+[
+"tr",
+"Sonbaharda"
+],
+[
+"tr",
+"Kışın"
+],
+[
+"tr",
+"İlkbaharda"
+],
+[
+"tr",
+"Yazın"
+],
+[
+"tr",
+"Hangi mevsimde göller donar?"
+],
+[
+"tr",
+"yıl"
+],
+[
+"tr",
+"sene"
+],
+[
+"tr",
+"gece"
+],
+[
+"tr",
+"gündüz"
+],
+[
+"tr",
+"yaz"
+],
+[
+"tr",
+"kış"
+],
+[
+"tr",
+"Arılar çok çalışkan hayvanlardır."
+],
+[
+"tr",
+"Çiçekten çiçeğe konarak bal yaparlar."
+],
+[
+"tr",
+"Kovanda binlerce arı birlikte yaşar."
+],
+[
+"tr",
+"Her arının bir görevi vardır."
+],
+[
+"tr",
+"Arılar olmasaydı meyveler de olmazdı."
+],
+[
+"tr",
+"Arılar çok çalışkan hayvanlardır. Çiçekten çiçeğe konarak bal yaparlar. Kovanda binlerce arı birlikte yaşar. Her arının bir görevi vardır. Arılar olmasaydı meyveler de olmazdı."
+],
+[
+"tr",
+"ÇALIŞKAN ARILAR"
+],
+[
+"tr",
+"Arılar ne yapar?"
+],
+[
+"tr",
+"Bal yapar."
+],
+[
+"tr",
+"Çiçek eker."
+],
+[
+"tr",
+"Meyve toplar."
+],
+[
+"tr",
+"Ağaç diker."
+],
+[
+"tr",
+"Kovanda kaç arı yaşar?"
+],
+[
+"tr",
+"Binlerce"
+],
+[
+"tr",
+"Onlarca"
+],
+[
+"tr",
+"Yüzlerce"
+],
+[
+"tr",
+"Yalnızca bir"
+],
+[
+"tr",
+"Arılar olmasaydı ne olmazdı?"
+],
+[
+"tr",
+"Meyveler"
+],
+[
+"tr",
+"Kovanlar"
+],
+[
+"tr",
+"Yapraklar"
+],
+[
+"tr",
+"Bulutlar"
+],
+[
+"tr",
+"yalnız"
+],
+[
+"tr",
+"görev"
+],
+[
+"tr",
+"vazife"
+],
+[
+"tr",
+"kovan"
+],
+[
+"tr",
+"meyve"
+],
+[
+"tr",
+"Sabah gökyüzü kara bulutlarla doluydu."
+],
+[
+"tr",
+"Öğlene doğru yağmur yağmaya başladı."
+],
+[
+"tr",
+"Kerem pencereden damlaları izledi."
+],
+[
+"tr",
+"Yağmurdan sonra gökyüzünde bir gökkuşağı çıktı."
+],
+[
+"tr",
+"– Anne, gökkuşağı yedi renkli mi?"
+],
+[
+"tr",
+"Annesi gülümseyerek başını salladı."
+],
+[
+"tr",
+"Sabah gökyüzü kara bulutlarla doluydu. Öğlene doğru yağmur yağmaya başladı. Kerem pencereden damlaları izledi. Yağmurdan sonra gökyüzünde bir gökkuşağı çıktı. – Anne, gökkuşağı yedi renkli mi? Annesi gülümseyerek başını salladı."
+],
+[
+"tr",
+"GÖKKUŞAĞI"
+],
+[
+"tr",
+"Gökyüzü sabah nasıldı?"
+],
+[
+"tr",
+"Kara bulutlarla doluydu."
+],
+[
+"tr",
+"Güneşli ve açıktı."
+],
+[
+"tr",
+"Gökkuşağıyla doluydu."
+],
+[
+"tr",
+"Karla kaplıydı."
+],
+[
+"tr",
+"Kerem pencereden neyi izledi?"
+],
+[
+"tr",
+"Yağmur damlalarını"
+],
+[
+"tr",
+"Bulutları"
+],
+[
+"tr",
+"Kuşları"
+],
+[
+"tr",
+"Annesini"
+],
+[
+"tr",
+"Yağmurdan sonra ne çıktı?"
+],
+[
+"tr",
+"Gökkuşağı"
+],
+[
+"tr",
+"Güneş"
+],
+[
+"tr",
+"Kar"
+],
+[
+"tr",
+"Kara bulutlar"
+],
+[
+"tr",
+"kara"
+],
+[
+"tr",
+"dolu"
+],
+[
+"tr",
+"boş"
+],
+[
+"tr",
+"izlemek"
+],
+[
+"tr",
+"seyretmek"
+],
+[
+"tr",
+"sonra"
+],
+[
+"tr",
+"önce"
+],
+[
+"tr",
+"yağmur"
+],
+[
+"tr",
+"Cuma günü sınıfça kütüphaneye gittik."
+],
+[
+"tr",
+"Kütüphaneci Ayşe Hanım bizi güler yüzle karşıladı."
+],
+[
+"tr",
+"Ben Nasreddin Hoca’nın fıkralarını seçtim."
+],
+[
+"tr",
+"Selin’in seçtiği kitap kuşlarla ilgiliydi."
+],
+[
+"tr",
+"Kitapları iki hafta sonra geri getireceğiz."
+],
+[
+"tr",
+"Cuma günü sınıfça kütüphaneye gittik. Kütüphaneci Ayşe Hanım bizi güler yüzle karşıladı. Ben Nasreddin Hoca’nın fıkralarını seçtim. Selin’in seçtiği kitap kuşlarla ilgiliydi. Kitapları iki hafta sonra geri getireceğiz."
+],
+[
+"tr",
+"KÜTÜPHANEDE"
+],
+[
+"tr",
+"Çocuklar nereye gitti?"
+],
+[
+"tr",
+"Kütüphaneye"
+],
+[
+"tr",
+"Kitapçıya"
+],
+[
+"tr",
+"Müzeye"
+],
+[
+"tr",
+"Okul bahçesine"
+],
+[
+"tr",
+"Kütüphanecinin adı nedir?"
+],
+[
+"tr",
+"Ayşe Hanım"
+],
+[
+"tr",
+"Selin Hanım"
+],
+[
+"tr",
+"Nur Hanım"
+],
+[
+"tr",
+"Zeynep Hanım"
+],
+[
+"tr",
+"Kitaplar ne zaman geri getirilecek?"
+],
+[
+"tr",
+"İki hafta sonra"
+],
+[
+"tr",
+"Bir hafta sonra"
+],
+[
+"tr",
+"Cuma günü"
+],
+[
+"tr",
+"Bir ay sonra"
+],
+[
+"tr",
+"seçmek"
+],
+[
+"tr",
+"geri"
+],
+[
+"tr",
+"ileri"
+],
+[
+"tr",
+"karşılamak"
+],
+[
+"tr",
+"uğurlamak"
+],
+[
+"tr",
+"kitap"
+],
+[
+"tr",
+"Aç bir tilki bağda gezerken üzümleri gördü."
+],
+[
+"tr",
+"Üzümler yüksek bir dalda asılıydı."
+],
+[
+"tr",
+"Tilki zıpladı ama yetişemedi."
+],
+[
+"tr",
+"Bir daha, bir daha denedi."
+],
+[
+"tr",
+"Sonunda yorulup oradan uzaklaştı."
+],
+[
+"tr",
+"– Zaten bu üzümler ekşiymiş, dedi."
+],
+[
+"tr",
+"Aç bir tilki bağda gezerken üzümleri gördü. Üzümler yüksek bir dalda asılıydı. Tilki zıpladı ama yetişemedi. Bir daha, bir daha denedi. Sonunda yorulup oradan uzaklaştı. – Zaten bu üzümler ekşiymiş, dedi."
+],
+[
+"tr",
+"TİLKİ İLE ÜZÜMLER"
+],
+[
+"tr",
+"Tilki neyi gördü?"
+],
+[
+"tr",
+"Üzümleri"
+],
+[
+"tr",
+"Elmaları"
+],
+[
+"tr",
+"Kirazları"
+],
+[
+"tr",
+"Tavukları"
+],
+[
+"tr",
+"Tilki neden üzümleri alamadı?"
+],
+[
+"tr",
+"Üzümler çok yüksekteydi."
+],
+[
+"tr",
+"Üzümler ekşiydi."
+],
+[
+"tr",
+"Bağın sahibi geldi."
+],
+[
+"tr",
+"Tilki çok yorgundu."
+],
+[
+"tr",
+"Tilki en sonunda ne dedi?"
+],
+[
+"tr",
+"Zaten bu üzümler ekşiymiş."
+],
+[
+"tr",
+"Yarın yine gelirim."
+],
+[
+"tr",
+"Bu üzümler çok tatlıymış."
+],
+[
+"tr",
+"Keşke biri yardım etse."
+],
+[
+"tr",
+"aç"
+],
+[
+"tr",
+"tok"
+],
+[
+"tr",
+"yüksek"
+],
+[
+"tr",
+"alçak"
+],
+[
+"tr",
+"ekşi"
+],
+[
+"tr",
+"tatlı"
+],
+[
+"tr",
+"uzaklaşmak"
+],
+[
+"tr",
+"yaklaşmak"
+],
+[
+"tr",
+"sonunda"
+],
+[
+"tr",
+"Dün akşam yeni kitabımı bitirdim."
+],
+[
+"tr",
+"Kitapta küçük bir kaplumbağanın yolculuğu anlatılıyordu."
+],
+[
+"tr",
+"Kaplumbağa yavaş ama kararlı yürüyordu."
+],
+[
+"tr",
+"Sonunda denize ulaştı."
+],
+[
+"tr",
+"Ne güzel bir sondu!"
+],
+[
+"tr",
+"Hemen yeni bir kitaba başlayacağım."
+],
+[
+"tr",
+"Dün akşam yeni kitabımı bitirdim. Kitapta küçük bir kaplumbağanın yolculuğu anlatılıyordu. Kaplumbağa yavaş ama kararlı yürüyordu. Sonunda denize ulaştı. Ne güzel bir sondu! Hemen yeni bir kitaba başlayacağım."
+],
+[
+"tr",
+"BİR KİTAP BİTİRDİM"
+],
+[
+"tr",
+"Kitap kimin yolculuğunu anlatıyor?"
+],
+[
+"tr",
+"Kaplumbağanın"
+],
+[
+"tr",
+"Tavşanın"
+],
+[
+"tr",
+"Kurbağanın"
+],
+[
+"tr",
+"Balığın"
+],
+[
+"tr",
+"Kaplumbağa nasıl yürüyordu?"
+],
+[
+"tr",
+"Yavaş ama kararlı"
+],
+[
+"tr",
+"Hızlı ama yorgun"
+],
+[
+"tr",
+"Yavaş ve isteksiz"
+],
+[
+"tr",
+"Hızlı ve kararlı"
+],
+[
+"tr",
+"Kaplumbağa sonunda nereye ulaştı?"
+],
+[
+"tr",
+"Denize"
+],
+[
+"tr",
+"Göle"
+],
+[
+"tr",
+"Ormana"
+],
+[
+"tr",
+"Evine"
+],
+[
+"tr",
+"yarın"
+],
+[
+"tr",
+"yeni"
+],
+[
+"tr",
+"eski"
+],
+[
+"tr",
+"yavaş"
+],
+[
+"tr",
+"hızlı"
+],
+[
+"tr",
+"güzel"
+],
+[
+"tr",
+"çirkin"
+],
+[
+"tr",
+"Öğretmenimiz Murat Bey bir şiir günü düzenledi."
+],
+[
+"tr",
+"Elif, Ankara ile ilgili bir şiir okudu."
+],
+[
+"tr",
+"Burak, Karadeniz’i anlatan dizeler yazmıştı."
+],
+[
+"tr",
+"Herkes şiirini yüksek sesle okudu."
+],
+[
+"tr",
+"En sonunda hep birlikte bir şarkı söyledik."
+],
+[
+"tr",
+"Öğretmenimiz Murat Bey bir şiir günü düzenledi. Elif, Ankara ile ilgili bir şiir okudu. Burak, Karadeniz’i anlatan dizeler yazmıştı. Herkes şiirini yüksek sesle okudu. En sonunda hep birlikte bir şarkı söyledik."
+],
+[
+"tr",
+"ŞİİR GÜNÜ"
+],
+[
+"tr",
+"Şiir gününü kim düzenledi?"
+],
+[
+"tr",
+"Murat Bey"
+],
+[
+"tr",
+"Elif"
+],
+[
+"tr",
+"Burak"
+],
+[
+"tr",
+"Elif hangi şehir hakkında şiir okudu?"
+],
+[
+"tr",
+"Ankara"
+],
+[
+"tr",
+"Karadeniz"
+],
+[
+"tr",
+"İstanbul"
+],
+[
+"tr",
+"İzmir"
+],
+[
+"tr",
+"En sonunda ne yaptılar?"
+],
+[
+"tr",
+"Hep birlikte şarkı söylediler."
+],
+[
+"tr",
+"Şiirlerini panoya astılar."
+],
+[
+"tr",
+"Yeni şiirler yazdılar."
+],
+[
+"tr",
+"Birbirlerini alkışlayıp eve gittiler."
+],
+[
+"tr",
+"düzenlemek"
+],
+[
+"tr",
+"herkes"
+],
+[
+"tr",
+"hiç kimse"
+],
+[
+"tr",
+"şiir"
+],
+[
+"tr",
+"Okulumuzda bir resim yarışması düzenlendi."
+],
+[
+"tr",
+"Defne doğayı anlatan bir resim yaptı."
+],
+[
+"tr",
+"Resminde dağlar, ağaçlar ve bir dere vardı."
+],
+[
+"tr",
+"Defne birinci olamadı ama çok mutluydu."
+],
+[
+"tr",
+"Çünkü en sevdiği işi yapmıştı."
+],
+[
+"tr",
+"Okulumuzda bir resim yarışması düzenlendi. Defne doğayı anlatan bir resim yaptı. Resminde dağlar, ağaçlar ve bir dere vardı. Defne birinci olamadı ama çok mutluydu. Çünkü en sevdiği işi yapmıştı."
+],
+[
+"tr",
+"RESİM YARIŞMASI"
+],
+[
+"tr",
+"Defne ne yaptı?"
+],
+[
+"tr",
+"Doğayı anlatan bir resim yaptı."
+],
+[
+"tr",
+"Denizi anlatan bir resim yaptı."
+],
+[
+"tr",
+"Doğa hakkında bir şiir yazdı."
+],
+[
+"tr",
+"Arkadaşının resmini boyadı."
+],
+[
+"tr",
+"Defne’nin resminde ne yoktu?"
+],
+[
+"tr",
+"Deniz"
+],
+[
+"tr",
+"Dağlar"
+],
+[
+"tr",
+"Ağaçlar"
+],
+[
+"tr",
+"Dere"
+],
+[
+"tr",
+"Defne neden mutluydu?"
+],
+[
+"tr",
+"En sevdiği işi yaptığı için"
+],
+[
+"tr",
+"Birinci olduğu için"
+],
+[
+"tr",
+"Ödül aldığı için"
+],
+[
+"tr",
+"Resmi panoya asıldığı için"
+],
+[
+"tr",
+"yarışma"
+],
+[
+"tr",
+"mutlu"
+],
+[
+"tr",
+"mutsuz"
+],
+[
+"tr",
+"birinci"
+],
+[
+"tr",
+"sonuncu"
+],
+[
+"tr",
+"doğa"
+],
+[
+"tr",
+"tabiat"
+],
+[
+"tr",
+"resim"
+],
+[
+"tr",
+"Emir’in en büyük yeteneği müzikti."
+],
+[
+"tr",
+"Bağlama, gitar ve piyano çalabiliyordu."
+],
+[
+"tr",
+"Her gün düzenli olarak çalışıyordu."
+],
+[
+"tr",
+"Okulun gösterisinde arkadaşlarına bir türkü çaldı."
+],
+[
+"tr",
+"Arkadaşları onu uzun uzun alkışladı."
+],
+[
+"tr",
+"Emir’in en büyük yeteneği müzikti. Bağlama, gitar ve piyano çalabiliyordu. Her gün düzenli olarak çalışıyordu. Okulun gösterisinde arkadaşlarına bir türkü çaldı. Arkadaşları onu uzun uzun alkışladı."
+],
+[
+"tr",
+"KÜÇÜK MÜZİSYEN"
+],
+[
+"tr",
+"Emir’in en büyük yeteneği nedir?"
+],
+[
+"tr",
+"Müzik"
+],
+[
+"tr",
+"Resim"
+],
+[
+"tr",
+"Dans"
+],
+[
+"tr",
+"Yüzme"
+],
+[
+"tr",
+"Emir hangi çalgıyı çalamaz?"
+],
+[
+"tr",
+"Keman"
+],
+[
+"tr",
+"Gitar"
+],
+[
+"tr",
+"Bağlama"
+],
+[
+"tr",
+"Piyano"
+],
+[
+"tr",
+"Arkadaşları ne yaptı?"
+],
+[
+"tr",
+"Uzun uzun alkışladı."
+],
+[
+"tr",
+"Onunla şarkı söyledi."
+],
+[
+"tr",
+"Türküyü öğrenmek istedi."
+],
+[
+"tr",
+"Sessizce dinleyip gitti."
+],
+[
+"tr",
+"yetenek"
+],
+[
+"tr",
+"beceri"
+],
+[
+"tr",
+"düzensiz"
+],
+[
+"tr",
+"alkışlamak"
+],
+[
+"tr",
+"türkü"
+],
+[
+"tr",
+"Yaz tatilinde yüzme kursuna başladım."
+],
+[
+"tr",
+"İlk gün suya girmekten korktum."
+],
+[
+"tr",
+"Antrenörüm bana nefes almayı öğretti."
+],
+[
+"tr",
+"Artık havuzda rahatça yüzebiliyorum."
+],
+[
+"tr",
+"– Sen de yüzmeyi biliyor musun?"
+],
+[
+"tr",
+"Yaz tatilinde yüzme kursuna başladım. İlk gün suya girmekten korktum. Antrenörüm bana nefes almayı öğretti. Artık havuzda rahatça yüzebiliyorum. – Sen de yüzmeyi biliyor musun?"
+],
+[
+"tr",
+"YÜZMEYİ ÖĞRENDİM"
+],
+[
+"tr",
+"Çocuk hangi kursa başladı?"
+],
+[
+"tr",
+"Yüzme kursuna"
+],
+[
+"tr",
+"Dalış kursuna"
+],
+[
+"tr",
+"Resim kursuna"
+],
+[
+"tr",
+"Futbol kursuna"
+],
+[
+"tr",
+"İlk gün nasıl hissetti?"
+],
+[
+"tr",
+"Korktu."
+],
+[
+"tr",
+"Heyecanlandı."
+],
+[
+"tr",
+"Çok sevindi."
+],
+[
+"tr",
+"Hemen yüzmeye başladı."
+],
+[
+"tr",
+"Antrenör ona ne öğretti?"
+],
+[
+"tr",
+"Nefes almayı"
+],
+[
+"tr",
+"Dalmayı"
+],
+[
+"tr",
+"Su topu oynamayı"
+],
+[
+"tr",
+"Hızlı yüzmeyi"
+],
+[
+"tr",
+"ilk"
+],
+[
+"tr",
+"son"
+],
+[
+"tr",
+"rahat"
+],
+[
+"tr",
+"rahatsız"
+],
+[
+"tr",
+"korkmak"
+],
+[
+"tr",
+"tatil"
+],
+[
+"tr",
+"Okulumuzda 5 Haziran’da yetenek şenliği yapıldı."
+],
+[
+"tr",
+"Kimi dans etti, kimi şarkı söyledi."
+],
+[
+"tr",
+"Ben sihirbazlık gösterisi yaptım."
+],
+[
+"tr",
+"Şapkamdan bir oyuncak tavşan çıkardım."
+],
+[
+"tr",
+"Herkes çok şaşırdı."
+],
+[
+"tr",
+"Okulumuzda 5 Haziran’da yetenek şenliği yapıldı. Kimi dans etti, kimi şarkı söyledi. Ben sihirbazlık gösterisi yaptım. Şapkamdan bir oyuncak tavşan çıkardım. Herkes çok şaşırdı."
+],
+[
+"tr",
+"YETENEK ŞENLİĞİ"
+],
+[
+"tr",
+"Şenlik hangi tarihte yapıldı?"
+],
+[
+"tr",
+"5 Haziran"
+],
+[
+"tr",
+"15 Haziran"
+],
+[
+"tr",
+"5 Mayıs"
+],
+[
+"tr",
+"Çocuk hangi gösteriyi yaptı?"
+],
+[
+"tr",
+"Sihirbazlık"
+],
+[
+"tr",
+"Şarkı"
+],
+[
+"tr",
+"Tiyatro"
+],
+[
+"tr",
+"Şapkadan ne çıktı?"
+],
+[
+"tr",
+"Oyuncak tavşan"
+],
+[
+"tr",
+"Gerçek bir tavşan"
+],
+[
+"tr",
+"Oyuncak kuş"
+],
+[
+"tr",
+"Renkli mendil"
+],
+[
+"tr",
+"şenlik"
+],
+[
+"tr",
+"şaşırmak"
+],
+[
+"tr",
+"çıkarmak"
+],
+[
+"tr",
+"sokmak"
+],
+[
+"tr",
+"oyuncak"
+],
+[
+"tr",
+"Ali’nin odası her zaman dağınıktı."
+],
+[
+"tr",
+"Bir gün oyuncakları toplayan bir kutu tasarladı."
+],
+[
+"tr",
+"Kutunun tekerlekleri ve bir mıknatısı vardı."
+],
+[
+"tr",
+"Annesi Ali’nin icadını çok beğendi."
+],
+[
+"tr",
+"Ali’nin odası artık hep düzenli."
+],
+[
+"tr",
+"Ali’nin odası her zaman dağınıktı. Bir gün oyuncakları toplayan bir kutu tasarladı. Kutunun tekerlekleri ve bir mıknatısı vardı. Annesi Ali’nin icadını çok beğendi. Ali’nin odası artık hep düzenli."
+],
+[
+"tr",
+"ALİ’NİN İCADI"
+],
+[
+"tr",
+"Ali’nin odası nasıldı?"
+],
+[
+"tr",
+"Düzenli"
+],
+[
+"tr",
+"Karanlık"
+],
+[
+"tr",
+"Çok küçük"
+],
+[
+"tr",
+"Ali ne tasarladı?"
+],
+[
+"tr",
+"Oyuncakları toplayan bir kutu"
+],
+[
+"tr",
+"Odayı süpüren bir robot"
+],
+[
+"tr",
+"Tekerlekli bir oyuncak araba"
+],
+[
+"tr",
+"Mıknatıslı bir dolap"
+],
+[
+"tr",
+"Annesi icadı beğendi mi?"
+],
+[
+"tr",
+"Evet, çok beğendi."
+],
+[
+"tr",
+"Hayır, hiç görmedi."
+],
+[
+"tr",
+"Hayır, kutuyu kaldırdı."
+],
+[
+"tr",
+"Hayır, Ali’ye kızdı."
+],
+[
+"tr",
+"icat"
+],
+[
+"tr",
+"buluş"
+],
+[
+"tr",
+"toplamak"
+],
+[
+"tr",
+"dağıtmak"
+],
+[
+"tr",
+"beğenmek"
+],
+[
+"tr",
+"kutu"
+],
+[
+"tr",
+"Aziz Sancar Mardin’de doğdu."
+],
+[
+"tr",
+"Çocukken çok meraklı ve çalışkandı."
+],
+[
+"tr",
+"Büyüyünce bir bilim insanı oldu."
+],
+[
+"tr",
+"Hücrelerimizin kendini nasıl onardığını araştırdı."
+],
+[
+"tr",
+"2015 yılında Nobel Ödülü’nü kazandı."
+],
+[
+"tr",
+"Aziz Sancar Mardin’de doğdu. Çocukken çok meraklı ve çalışkandı. Büyüyünce bir bilim insanı oldu. Hücrelerimizin kendini nasıl onardığını araştırdı. 2015 yılında Nobel Ödülü’nü kazandı."
+],
+[
+"tr",
+"AZİZ SANCAR"
+],
+[
+"tr",
+"Aziz Sancar nerede doğdu?"
+],
+[
+"tr",
+"Mardin’de"
+],
+[
+"tr",
+"İzmir’de"
+],
+[
+"tr",
+"Diyarbakır’da"
+],
+[
+"tr",
+"Aziz Sancar neyi araştırdı?"
+],
+[
+"tr",
+"Hücrelerin kendini nasıl onardığını"
+],
+[
+"tr",
+"Hücrelerin nasıl büyüdüğünü"
+],
+[
+"tr",
+"Yıldızların nasıl oluştuğunu"
+],
+[
+"tr",
+"Bitkilerin nasıl beslendiğini"
+],
+[
+"tr",
+"Nobel Ödülü’nü hangi yıl kazandı?"
+],
+[
+"tr",
+"2015"
+],
+[
+"tr",
+"2005"
+],
+[
+"tr",
+"2025"
+],
+[
+"tr",
+"1915"
+],
+[
+"tr",
+"büyümek"
+],
+[
+"tr",
+"küçülmek"
+],
+[
+"tr",
+"kazanmak"
+],
+[
+"tr",
+"kaybetmek"
+],
+[
+"tr",
+"onarmak"
+],
+[
+"tr",
+"tamir etmek"
+],
+[
+"tr",
+"bozmak"
+],
+[
+"tr",
+"araştırmak"
+],
+[
+"tr",
+"incelemek"
+],
+[
+"tr",
+"Kodlama kulübünde küçük bir robot yaptık."
+],
+[
+"tr",
+"Robotumuz ileri, geri ve sağa gidebiliyordu."
+],
+[
+"tr",
+"– Robot neden durdu? diye sordu Can."
+],
+[
+"tr",
+"– Pili bitti, dedi öğretmenimiz."
+],
+[
+"tr",
+"Pili değiştirince robot yeniden çalıştı."
+],
+[
+"tr",
+"Kodlama kulübünde küçük bir robot yaptık. Robotumuz ileri, geri ve sağa gidebiliyordu. – Robot neden durdu? diye sordu Can. – Pili bitti, dedi öğretmenimiz. Pili değiştirince robot yeniden çalıştı."
+],
+[
+"tr",
+"ROBOT YAPIYORUZ"
+],
+[
+"tr",
+"Çocuklar kulüpte ne yaptı?"
+],
+[
+"tr",
+"Küçük bir robot"
+],
+[
+"tr",
+"Uzaktan kumandalı bir araba"
+],
+[
+"tr",
+"Bir bilgisayar oyunu"
+],
+[
+"tr",
+"Pilli bir oyuncak"
+],
+[
+"tr",
+"Robot neden durdu?"
+],
+[
+"tr",
+"Pili bittiği için"
+],
+[
+"tr",
+"Tekerleği kırıldığı için"
+],
+[
+"tr",
+"Yanlış kod yazıldığı için"
+],
+[
+"tr",
+"Duvara çarptığı için"
+],
+[
+"tr",
+"Robot ne zaman yeniden çalıştı?"
+],
+[
+"tr",
+"Pili değiştirilince"
+],
+[
+"tr",
+"Kodu düzeltilince"
+],
+[
+"tr",
+"Tekerleği takılınca"
+],
+[
+"tr",
+"Öğretmen düğmeye basınca"
+],
+[
+"tr",
+"sağ"
+],
+[
+"tr",
+"sol"
+],
+[
+"tr",
+"durmak"
+],
+[
+"tr",
+"yürümek"
+],
+[
+"tr",
+"bitmek"
+],
+[
+"tr",
+"yeniden"
+],
+[
+"tr",
+"tekrar"
+],
+[
+"tr",
+"Atıklarımızı çöpe atmadan önce ayırmalıyız."
+],
+[
+"tr",
+"Kâğıtlar, plastikler ve camlar ayrı kutulara atılır."
+],
+[
+"tr",
+"Eski şişelerden yeni şişeler yapılabilir."
+],
+[
+"tr",
+"Böylece doğayı ve kaynaklarımızı koruruz."
+],
+[
+"tr",
+"Haydi, sen de geri dönüşüme katıl!"
+],
+[
+"tr",
+"Atıklarımızı çöpe atmadan önce ayırmalıyız. Kâğıtlar, plastikler ve camlar ayrı kutulara atılır. Eski şişelerden yeni şişeler yapılabilir. Böylece doğayı ve kaynaklarımızı koruruz. Haydi, sen de geri dönüşüme katıl!"
+],
+[
+"tr",
+"GERİ DÖNÜŞÜM"
+],
+[
+"tr",
+"Atıklar nereye atılır?"
+],
+[
+"tr",
+"Ayrı kutulara"
+],
+[
+"tr",
+"Aynı çöp kutusuna"
+],
+[
+"tr",
+"Bahçeye"
+],
+[
+"tr",
+"Sokağa"
+],
+[
+"tr",
+"Eski şişelerden ne yapılabilir?"
+],
+[
+"tr",
+"Yeni şişeler"
+],
+[
+"tr",
+"Yeni kâğıtlar"
+],
+[
+"tr",
+"Yeni oyuncaklar"
+],
+[
+"tr",
+"Plastik poşetler"
+],
+[
+"tr",
+"Geri dönüşüm neyi korur?"
+],
+[
+"tr",
+"Doğayı ve kaynaklarımızı"
+],
+[
+"tr",
+"Yalnızca evimizi"
+],
+[
+"tr",
+"Çöp kutularını"
+],
+[
+"tr",
+"Eski şişeleri"
+],
+[
+"tr",
+"ayırmak"
+],
+[
+"tr",
+"birleştirmek"
+],
+[
+"tr",
+"korumak"
+],
+[
+"tr",
+"atık"
+],
+[
+"tr",
+"Bayram sabahı erkenden kalktık."
+],
+[
+"tr",
+"Yeni kıyafetlerimizi giydik."
+],
+[
+"tr",
+"Dedemin, ninemin ve teyzemin elini öptük."
+],
+[
+"tr",
+"Bize şeker, lokum ve harçlık verdiler."
+],
+[
+"tr",
+"Akşam bütün aile aynı sofrada buluştu."
+],
+[
+"tr",
+"Bayram sabahı erkenden kalktık. Yeni kıyafetlerimizi giydik. Dedemin, ninemin ve teyzemin elini öptük. Bize şeker, lokum ve harçlık verdiler. Akşam bütün aile aynı sofrada buluştu."
+],
+[
+"tr",
+"BAYRAM SABAHI"
+],
+[
+"tr",
+"Bayram sabahı ne giydiler?"
+],
+[
+"tr",
+"Yeni kıyafetler"
+],
+[
+"tr",
+"Okul formaları"
+],
+[
+"tr",
+"Bayram şapkaları"
+],
+[
+"tr",
+"Eski kıyafetler"
+],
+[
+"tr",
+"Büyükler çocuklara ne verdi?"
+],
+[
+"tr",
+"Şeker, lokum ve harçlık"
+],
+[
+"tr",
+"Şeker ve oyuncak"
+],
+[
+"tr",
+"Lokum ve kitap"
+],
+[
+"tr",
+"Harçlık ve kıyafet"
+],
+[
+"tr",
+"Akşam ne oldu?"
+],
+[
+"tr",
+"Bütün aile aynı sofrada buluştu."
+],
+[
+"tr",
+"Herkes evine döndü."
+],
+[
+"tr",
+"Çocuklar parka gitti."
+],
+[
+"tr",
+"Büyükler bayram ziyaretine gitti."
+],
+[
+"tr",
+"bütün"
+],
+[
+"tr",
+"tüm"
+],
+[
+"tr",
+"aynı"
+],
+[
+"tr",
+"farklı"
+],
+[
+"tr",
+"buluşmak"
+],
+[
+"tr",
+"ayrılmak"
+],
+[
+"tr",
+"harçlık"
+],
+[
+"tr",
+"Nasreddin Hoca bir gün komşusundan kazan istedi."
+],
+[
+"tr",
+"Kazanı geri verirken içine küçük bir tencere koydu."
+],
+[
+"tr",
+"– Kazanınız doğurdu, dedi."
+],
+[
+"tr",
+"Komşusu sevinçle tencereyi aldı."
+],
+[
+"tr",
+"Hoca bir süre sonra kazanı yine istedi ama geri getirmedi."
+],
+[
+"tr",
+"– Kazanınız öldü, dedi."
+],
+[
+"tr",
+"Nasreddin Hoca bir gün komşusundan kazan istedi. Kazanı geri verirken içine küçük bir tencere koydu. – Kazanınız doğurdu, dedi. Komşusu sevinçle tencereyi aldı. Hoca bir süre sonra kazanı yine istedi ama geri getirmedi. – Kazanınız öldü, dedi."
+],
+[
+"tr",
+"KAZAN DOĞURDU"
+],
+[
+"tr",
+"Hoca komşusundan ne istedi?"
+],
+[
+"tr",
+"Kazan"
+],
+[
+"tr",
+"Tencere"
+],
+[
+"tr",
+"Tava"
+],
+[
+"tr",
+"Kova"
+],
+[
+"tr",
+"Hoca kazanın içine ne koydu?"
+],
+[
+"tr",
+"Küçük bir tencere"
+],
+[
+"tr",
+"Küçük bir kazan"
+],
+[
+"tr",
+"Biraz yemek"
+],
+[
+"tr",
+"Bir kepçe"
+],
+[
+"tr",
+"Hoca kazanı neden geri getirmedi?"
+],
+[
+"tr",
+"Kazanın öldüğünü söyledi."
+],
+[
+"tr",
+"Kazanın kaybolduğunu söyledi."
+],
+[
+"tr",
+"Kazanın kırıldığını söyledi."
+],
+[
+"tr",
+"Kazanı geri vermeyi unuttu."
+],
+[
+"tr",
+"sevinç"
+],
+[
+"tr",
+"üzüntü"
+],
+[
+"tr",
+"yine"
+],
+[
+"tr",
+"gene"
+],
+[
+"tr",
+"komşu"
+],
+[
+"tr",
+"Yaz tatilinde ailemle Nevşehir’e gittik."
+],
+[
+"tr",
+"Kapadokya’daki peri bacalarını gördük."
+],
+[
+"tr",
+"Sabah erkenden sıcak hava balonuna bindik."
+],
+[
+"tr",
+"Gökyüzü rengârenk balonlarla doluydu."
+],
+[
+"tr",
+"Babam bu anı fotoğrafladı."
+],
+[
+"tr",
+"Yaz tatilinde ailemle Nevşehir’e gittik. Kapadokya’daki peri bacalarını gördük. Sabah erkenden sıcak hava balonuna bindik. Gökyüzü rengârenk balonlarla doluydu. Babam bu anı fotoğrafladı."
+],
+[
+"tr",
+"KAPADOKYA GEZİSİ"
+],
+[
+"tr",
+"Aile hangi şehre gitti?"
+],
+[
+"tr",
+"Nevşehir"
+],
+[
+"tr",
+"Kayseri"
+],
+[
+"tr",
+"Konya"
+],
+[
+"tr",
+"Neye bindiler?"
+],
+[
+"tr",
+"Sıcak hava balonuna"
+],
+[
+"tr",
+"Uçağa"
+],
+[
+"tr",
+"Teleferiğe"
+],
+[
+"tr",
+"Ata"
+],
+[
+"tr",
+"Anı kim fotoğrafladı?"
+],
+[
+"tr",
+"Babam"
+],
+[
+"tr",
+"Annem"
+],
+[
+"tr",
+"Ben"
+],
+[
+"tr",
+"Rehberimiz"
+],
+[
+"tr",
+"sıcak"
+],
+[
+"tr",
+"soğuk"
+],
+[
+"tr",
+"binmek"
+],
+[
+"tr",
+"inmek"
+],
+[
+"tr",
+"Ninem köyde halı dokur."
+],
+[
+"tr",
+"Halısında kırmızı, mavi ve sarı renkler vardır."
+],
+[
+"tr",
+"Bir halıyı bitirmek aylar sürer."
+],
+[
+"tr",
+"Ninem bana da halı dokumayı öğretiyor."
+],
+[
+"tr",
+"Sen hiç halı dokuyan birini gördün mü?"
+],
+[
+"tr",
+"Ninem köyde halı dokur. Halısında kırmızı, mavi ve sarı renkler vardır. Bir halıyı bitirmek aylar sürer. Ninem bana da halı dokumayı öğretiyor. Sen hiç halı dokuyan birini gördün mü?"
+],
+[
+"tr",
+"HALI DOKUYAN NİNEM"
+],
+[
+"tr",
+"Ninem ne dokur?"
+],
+[
+"tr",
+"Halı"
+],
+[
+"tr",
+"Kilim"
+],
+[
+"tr",
+"Çorap"
+],
+[
+"tr",
+"Kazak"
+],
+[
+"tr",
+"Halıda hangi renk yok?"
+],
+[
+"tr",
+"Yeşil"
+],
+[
+"tr",
+"Kırmızı"
+],
+[
+"tr",
+"Mavi"
+],
+[
+"tr",
+"Sarı"
+],
+[
+"tr",
+"Bir halıyı bitirmek ne kadar sürer?"
+],
+[
+"tr",
+"Aylar"
+],
+[
+"tr",
+"Haftalar"
+],
+[
+"tr",
+"Günler"
+],
+[
+"tr",
+"Yıllar"
+],
+[
+"tr",
+"köy"
+],
+[
+"tr",
+"kent"
+],
+[
+"tr",
+"renk"
+],
+[
+"tr",
+"öğretmek"
+],
+[
+"tr",
+"halı"
+],
+[
+"tr",
+"Her çocuğun oyun oynama hakkı vardır."
+],
+[
+"tr",
+"Oyun bizi mutlu ve sağlıklı yapar."
+],
+[
+"tr",
+"Ödevlerimi bitirince parka giderim."
+],
+[
+"tr",
+"Arkadaşlarımla saklambaç oynarız."
+],
+[
+"tr",
+"– Bugün parka gelecek misin?"
+],
+[
+"tr",
+"Her çocuğun oyun oynama hakkı vardır. Oyun bizi mutlu ve sağlıklı yapar. Ödevlerimi bitirince parka giderim. Arkadaşlarımla saklambaç oynarız. – Bugün parka gelecek misin?"
+],
+[
+"tr",
+"OYUN HAKKI"
+],
+[
+"tr",
+"Her çocuğun hangi hakkı vardır?"
+],
+[
+"tr",
+"Oyun oynama"
+],
+[
+"tr",
+"Tatile gitme"
+],
+[
+"tr",
+"Televizyon izleme"
+],
+[
+"tr",
+"Harçlık alma"
+],
+[
+"tr",
+"Oyun bizi nasıl yapar?"
+],
+[
+"tr",
+"Mutlu ve sağlıklı"
+],
+[
+"tr",
+"Yorgun ama mutlu"
+],
+[
+"tr",
+"Çalışkan ve sakin"
+],
+[
+"tr",
+"Güçlü ve hızlı"
+],
+[
+"tr",
+"Çocuk ne zaman parka gider?"
+],
+[
+"tr",
+"Ödevlerini bitirince"
+],
+[
+"tr",
+"Okuldan hemen sonra"
+],
+[
+"tr",
+"Hafta sonları"
+],
+[
+"tr",
+"Akşam yemeğinden sonra"
+],
+[
+"tr",
+"sağlıklı"
+],
+[
+"tr",
+"hasta"
+],
+[
+"tr",
+"hak"
+],
+[
+"tr",
+"oyun"
+],
+[
+"tr",
+"Her çocuk okula gitmelidir."
+],
+[
+"tr",
+"Türkiye’de ilkokula gitmek zorunludur."
+],
+[
+"tr",
+"Okulda okumayı, yazmayı ve saymayı öğreniriz."
+],
+[
+"tr",
+"Ece’nin en sevdiği ders matematiktir."
+],
+[
+"tr",
+"Okul bizi geleceğe hazırlar."
+],
+[
+"tr",
+"Her çocuk okula gitmelidir. Türkiye’de ilkokula gitmek zorunludur. Okulda okumayı, yazmayı ve saymayı öğreniriz. Ece’nin en sevdiği ders matematiktir. Okul bizi geleceğe hazırlar."
+],
+[
+"tr",
+"EĞİTİM HAKKI"
+],
+[
+"tr",
+"Türkiye’de ilkokula gitmek nasıldır?"
+],
+[
+"tr",
+"Zorunlu"
+],
+[
+"tr",
+"İsteğe bağlı"
+],
+[
+"tr",
+"Ücretli"
+],
+[
+"tr",
+"Yasak"
+],
+[
+"tr",
+"Okulda neler öğreniriz?"
+],
+[
+"tr",
+"Okumayı, yazmayı ve saymayı"
+],
+[
+"tr",
+"Yalnızca okumayı"
+],
+[
+"tr",
+"Yüzmeyi ve koşmayı"
+],
+[
+"tr",
+"Resim yapmayı ve şarkı söylemeyi"
+],
+[
+"tr",
+"Ece’nin en sevdiği ders hangisi?"
+],
+[
+"tr",
+"Matematik"
+],
+[
+"tr",
+"Türkçe"
+],
+[
+"tr",
+"Hayat Bilgisi"
+],
+[
+"tr",
+"zorunlu"
+],
+[
+"tr",
+"mecburi"
+],
+[
+"tr",
+"gelecek"
+],
+[
+"tr",
+"geçmiş"
+],
+[
+"tr",
+"okumak"
+],
+[
+"tr",
+"hazırlamak"
+],
+[
+"tr",
+"ders"
+],
+[
+"tr",
+"Bir sabah Arda’nın boğazı ağrıyordu."
+],
+[
+"tr",
+"Annesi onu hemen doktora götürdü."
+],
+[
+"tr",
+"– Ağzını aç bakalım, dedi doktor."
+],
+[
+"tr",
+"– Biraz kızarıklık var, geçecek, dedi."
+],
+[
+"tr",
+"Arda ilacını düzenli içti ve kısa sürede iyileşti."
+],
+[
+"tr",
+"Bir sabah Arda’nın boğazı ağrıyordu. Annesi onu hemen doktora götürdü. – Ağzını aç bakalım, dedi doktor. – Biraz kızarıklık var, geçecek, dedi. Arda ilacını düzenli içti ve kısa sürede iyileşti."
+],
+[
+"tr",
+"DOKTORA GİTTİK"
+],
+[
+"tr",
+"Arda’nın neresi ağrıyordu?"
+],
+[
+"tr",
+"Boğazı"
+],
+[
+"tr",
+"Dişi"
+],
+[
+"tr",
+"Kulağı"
+],
+[
+"tr",
+"Karnı"
+],
+[
+"tr",
+"Annesi onu nereye götürdü?"
+],
+[
+"tr",
+"Doktora"
+],
+[
+"tr",
+"Eczaneye"
+],
+[
+"tr",
+"Okul hemşiresine"
+],
+[
+"tr",
+"Diş hekimine"
+],
+[
+"tr",
+"Arda nasıl iyileşti?"
+],
+[
+"tr",
+"İlacını düzenli içerek"
+],
+[
+"tr",
+"Bol bol uyuyarak"
+],
+[
+"tr",
+"Sıcak çorba içerek"
+],
+[
+"tr",
+"Okula gitmeyerek"
+],
+[
+"tr",
+"doktor"
+],
+[
+"tr",
+"hekim"
+],
+[
+"tr",
+"iyileşmek"
+],
+[
+"tr",
+"hastalanmak"
+],
+[
+"tr",
+"ilaç"
+],
+[
+"tr",
+"Sınıfımızda bir çocuk hakları panosu hazırladık."
+],
+[
+"tr",
+"Panoya oyun, eğitim, sağlık ve sevgi kartları astık."
+],
+[
+"tr",
+"Öğretmenimiz Nur Hanım bize hakları anlattı."
+],
+[
+"tr",
+"Haklarımızı biliyor muyuz?"
+],
+[
+"tr",
+"Evet, artık hepsini biliyoruz!"
+],
+[
+"tr",
+"Sınıfımızda bir çocuk hakları panosu hazırladık. Panoya oyun, eğitim, sağlık ve sevgi kartları astık. Öğretmenimiz Nur Hanım bize hakları anlattı. Haklarımızı biliyor muyuz? Evet, artık hepsini biliyoruz!"
+],
+[
+"tr",
+"HAKLARIMIZ PANOSU"
+],
+[
+"tr",
+"Çocuklar ne hazırladı?"
+],
+[
+"tr",
+"Çocuk hakları panosu"
+],
+[
+"tr",
+"Bayram panosu"
+],
+[
+"tr",
+"Resim sergisi"
+],
+[
+"tr",
+"Sınıf gazetesi"
+],
+[
+"tr",
+"Panoda hangi kart yoktu?"
+],
+[
+"tr",
+"Araba"
+],
+[
+"tr",
+"Oyun"
+],
+[
+"tr",
+"Sağlık"
+],
+[
+"tr",
+"Sevgi"
+],
+[
+"tr",
+"Hakları kim anlattı?"
+],
+[
+"tr",
+"Okul müdürü"
+],
+[
+"tr",
+"asmak"
+],
+[
+"tr",
+"indirmek"
+],
+[
+"tr",
+"bilmek"
+],
+[
+"tr",
+"pano"
+],
+[
+"tr",
+"Ela sabah erkenden uyandı. Annesi mutfakta kahvaltı hazırlıyordu. Komşumuz Hasan Amca üst katta oturur. Onun Pamuk adında beyaz bir kedisi var. Otobüste yaşlı bir teyze ayakta duruyordu. Mert hemen yerinden kalktı. Zeynep okula iki elma getirdi. Arkadaşı Arda beslenmesini evde unutmuştu."
+],
+[
+"tr",
+"TEMA TEKRARI"
+],
+[
+"tr",
+"29 Ekim Cumhuriyet Bayramı’dır. Okulumuzu bayraklarla süsledik. Atatürk çocukları çok severdi. 23 Nisan’ı çocuklara bayram olarak armağan etti. Atatürk Selanik’te doğdu. Annesinin adı Zübeyde, babasının adı Ali Rıza’ydı. Atatürk 19 Mayıs 1919’da Samsun’a çıktı. O gün Millî Mücadele başladı."
+],
+[
+"tr",
+"Karlar erimeye başlamıştı. Ece bahçede küçük beyaz bir çiçek gördü. Bir yılda dört mevsim vardır. Bunlar ilkbahar, yaz, sonbahar ve kıştır. Arılar çok çalışkan hayvanlardır. Çiçekten çiçeğe konarak bal yaparlar. Sabah gökyüzü kara bulutlarla doluydu. Öğlene doğru yağmur yağmaya başladı."
+],
+[
+"tr",
+"Cuma günü sınıfça kütüphaneye gittik. Kütüphaneci Ayşe Hanım bizi güler yüzle karşıladı. Aç bir tilki bağda gezerken üzümleri gördü. Üzümler yüksek bir dalda asılıydı. Dün akşam yeni kitabımı bitirdim. Kitapta küçük bir kaplumbağanın yolculuğu anlatılıyordu. Öğretmenimiz Murat Bey bir şiir günü düzenledi. Elif, Ankara ile ilgili bir şiir okudu."
+],
+[
+"tr",
+"Okulumuzda bir resim yarışması düzenlendi. Defne doğayı anlatan bir resim yaptı. Emir’in en büyük yeteneği müzikti. Bağlama, gitar ve piyano çalabiliyordu. Yaz tatilinde yüzme kursuna başladım. İlk gün suya girmekten korktum. Okulumuzda 5 Haziran’da yetenek şenliği yapıldı. Kimi dans etti, kimi şarkı söyledi."
+],
+[
+"tr",
+"Ali’nin odası her zaman dağınıktı. Bir gün oyuncakları toplayan bir kutu tasarladı. Aziz Sancar Mardin’de doğdu. Çocukken çok meraklı ve çalışkandı. Kodlama kulübünde küçük bir robot yaptık. Robotumuz ileri, geri ve sağa gidebiliyordu. Atıklarımızı çöpe atmadan önce ayırmalıyız. Kâğıtlar, plastikler ve camlar ayrı kutulara atılır."
+],
+[
+"tr",
+"Bayram sabahı erkenden kalktık. Yeni kıyafetlerimizi giydik. Nasreddin Hoca bir gün komşusundan kazan istedi. Kazanı geri verirken içine küçük bir tencere koydu. Yaz tatilinde ailemle Nevşehir’e gittik. Kapadokya’daki peri bacalarını gördük. Ninem köyde halı dokur. Halısında kırmızı, mavi ve sarı renkler vardır."
+],
+[
+"tr",
+"Her çocuğun oyun oynama hakkı vardır. Oyun bizi mutlu ve sağlıklı yapar. Her çocuk okula gitmelidir. Türkiye’de ilkokula gitmek zorunludur. Bir sabah Arda’nın boğazı ağrıyordu. Annesi onu hemen doktora götürdü. Sınıfımızda bir çocuk hakları panosu hazırladık. Panoya oyun, eğitim, sağlık ve sevgi kartları astık."
+],
+[
+"tr",
+"hazırlıyordu"
+],
+[
+"tr",
+"gülümseyerek"
+],
+[
+"tr",
+"yerleştirdi"
+],
+[
+"tr",
+"bardakları"
+],
+[
+"tr",
+"tabakları"
+],
+[
+"tr",
+"merdivenin"
+],
+[
+"tr",
+"komşumuz"
+],
+[
+"tr",
+"kayboldu"
+],
+[
+"tr",
+"kardeşim"
+],
+[
+"tr",
+"uyuyordu"
+],
+[
+"tr",
+"büyüklerine"
+],
+[
+"tr",
+"duruyordu"
+],
+[
+"tr",
+"sevinerek"
+],
+[
+"tr",
+"otobüste"
+],
+[
+"tr",
+"yerinden"
+],
+[
+"tr",
+"beslenmesini"
+],
+[
+"tr",
+"elmalardan"
+],
+[
+"tr",
+"elmalarını"
+],
+[
+"tr",
+"unutmuştu"
+],
+[
+"tr",
+"arkadaşı"
+],
+[
+"tr",
+"Cumhuriyet’i"
+],
+[
+"tr",
+"Bayramı’dır"
+],
+[
+"tr",
+"bayraklarla"
+],
+[
+"tr",
+"Cumhuriyet"
+],
+[
+"tr",
+"okulumuzu"
+],
+[
+"tr",
+"Atatürk’ün"
+],
+[
+"tr",
+"çocukların"
+],
+[
+"tr",
+"okumasıydı"
+],
+[
+"tr",
+"çocukları"
+],
+[
+"tr",
+"çocuklara"
+],
+[
+"tr",
+"öğrenciydi"
+],
+[
+"tr",
+"annesinin"
+],
+[
+"tr",
+"babasının"
+],
+[
+"tr",
+"öğrenmeyi"
+],
+[
+"tr",
+"heyecanlıyız"
+],
+[
+"tr",
+"stadyumda"
+],
+[
+"tr",
+"yapacağız"
+],
+[
+"tr",
+"Samsun’a"
+],
+[
+"tr",
+"Mücadele"
+],
+[
+"tr",
+"başlamıştı"
+],
+[
+"tr",
+"dokunmadan"
+],
+[
+"tr",
+"kardelen"
+],
+[
+"tr",
+"çiçektir"
+],
+[
+"tr",
+"erimeye"
+],
+[
+"tr",
+"ilkbaharda"
+],
+[
+"tr",
+"sonbaharda"
+],
+[
+"tr",
+"yapraklar"
+],
+[
+"tr",
+"ilkbahar"
+],
+[
+"tr",
+"sonbahar"
+],
+[
+"tr",
+"hayvanlardır"
+],
+[
+"tr",
+"olmasaydı"
+],
+[
+"tr",
+"çiçekten"
+],
+[
+"tr",
+"yaparlar"
+],
+[
+"tr",
+"binlerce"
+],
+[
+"tr",
+"bulutlarla"
+],
+[
+"tr",
+"pencereden"
+],
+[
+"tr",
+"gökyüzünde"
+],
+[
+"tr",
+"damlaları"
+],
+[
+"tr",
+"kütüphaneye"
+],
+[
+"tr",
+"kütüphaneci"
+],
+[
+"tr",
+"fıkralarını"
+],
+[
+"tr",
+"getireceğiz"
+],
+[
+"tr",
+"karşıladı"
+],
+[
+"tr",
+"yetişemedi"
+],
+[
+"tr",
+"uzaklaştı"
+],
+[
+"tr",
+"gezerken"
+],
+[
+"tr",
+"üzümleri"
+],
+[
+"tr",
+"asılıydı"
+],
+[
+"tr",
+"kaplumbağanın"
+],
+[
+"tr",
+"anlatılıyordu"
+],
+[
+"tr",
+"başlayacağım"
+],
+[
+"tr",
+"kaplumbağa"
+],
+[
+"tr",
+"yolculuğu"
+],
+[
+"tr",
+"öğretmenimiz"
+],
+[
+"tr",
+"Karadeniz’i"
+],
+[
+"tr",
+"düzenledi"
+],
+[
+"tr",
+"yazmıştı"
+],
+[
+"tr",
+"söyledik"
+],
+[
+"tr",
+"okulumuzda"
+],
+[
+"tr",
+"düzenlendi"
+],
+[
+"tr",
+"yarışması"
+],
+[
+"tr",
+"resminde"
+],
+[
+"tr",
+"mutluydu"
+],
+[
+"tr",
+"çalabiliyordu"
+],
+[
+"tr",
+"arkadaşlarına"
+],
+[
+"tr",
+"gösterisinde"
+],
+[
+"tr",
+"çalışıyordu"
+],
+[
+"tr",
+"arkadaşları"
+],
+[
+"tr",
+"yüzebiliyorum"
+],
+[
+"tr",
+"antrenörüm"
+],
+[
+"tr",
+"tatilinde"
+],
+[
+"tr",
+"girmekten"
+],
+[
+"tr",
+"başladım"
+],
+[
+"tr",
+"sihirbazlık"
+],
+[
+"tr",
+"Haziran’da"
+],
+[
+"tr",
+"gösterisi"
+],
+[
+"tr",
+"şapkamdan"
+],
+[
+"tr",
+"tekerlekleri"
+],
+[
+"tr",
+"oyuncakları"
+],
+[
+"tr",
+"dağınıktı"
+],
+[
+"tr",
+"tasarladı"
+],
+[
+"tr",
+"mıknatısı"
+],
+[
+"tr",
+"hücrelerimizin"
+],
+[
+"tr",
+"çalışkandı"
+],
+[
+"tr",
+"onardığını"
+],
+[
+"tr",
+"büyüyünce"
+],
+[
+"tr",
+"gidebiliyordu"
+],
+[
+"tr",
+"değiştirince"
+],
+[
+"tr",
+"kulübünde"
+],
+[
+"tr",
+"robotumuz"
+],
+[
+"tr",
+"kaynaklarımızı"
+],
+[
+"tr",
+"atıklarımızı"
+],
+[
+"tr",
+"ayırmalıyız"
+],
+[
+"tr",
+"yapılabilir"
+],
+[
+"tr",
+"plastikler"
+],
+[
+"tr",
+"kıyafetlerimizi"
+],
+[
+"tr",
+"erkenden"
+],
+[
+"tr",
+"teyzemin"
+],
+[
+"tr",
+"verdiler"
+],
+[
+"tr",
+"kalktık"
+],
+[
+"tr",
+"komşusundan"
+],
+[
+"tr",
+"Nasreddin"
+],
+[
+"tr",
+"kazanınız"
+],
+[
+"tr",
+"tencereyi"
+],
+[
+"tr",
+"getirmedi"
+],
+[
+"tr",
+"Kapadokya’daki"
+],
+[
+"tr",
+"fotoğrafladı"
+],
+[
+"tr",
+"Nevşehir’e"
+],
+[
+"tr",
+"bacalarını"
+],
+[
+"tr",
+"balonlarla"
+],
+[
+"tr",
+"halısında"
+],
+[
+"tr",
+"öğretiyor"
+],
+[
+"tr",
+"dokumayı"
+],
+[
+"tr",
+"kırmızı"
+],
+[
+"tr",
+"renkler"
+],
+[
+"tr",
+"arkadaşlarımla"
+],
+[
+"tr",
+"ödevlerimi"
+],
+[
+"tr",
+"bitirince"
+],
+[
+"tr",
+"saklambaç"
+],
+[
+"tr",
+"çocuğun"
+],
+[
+"tr",
+"matematiktir"
+],
+[
+"tr",
+"gitmelidir"
+],
+[
+"tr",
+"Türkiye’de"
+],
+[
+"tr",
+"zorunludur"
+],
+[
+"tr",
+"öğreniriz"
+],
+[
+"tr",
+"kızarıklık"
+],
+[
+"tr",
+"ağrıyordu"
+],
+[
+"tr",
+"Arda’nın"
+],
+[
+"tr",
+"iyileşti"
+],
+[
+"tr",
+"doktora"
+],
+[
+"tr",
+"sınıfımızda"
+],
+[
+"tr",
+"haklarımızı"
+],
+[
+"tr",
+"hazırladık"
+],
+[
+"tr",
+"biliyoruz"
+]
+]
