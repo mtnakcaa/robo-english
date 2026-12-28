@@ -1,0 +1,414 @@
+{
+ "egp": "week",
+ "v": 1,
+ "pid": "g2-2026-12-28",
+ "createdAt": 1798416000000,
+ "pack": {
+  "title": "Must & Mustn't: Driving Test",
+  "titleTr": "Must ve Mustn't: Sürücü Sınavı",
+  "emoji": "🚗",
+  "summaryTr": "28 Aralık–1 Ocak: Bu hafta must / mustn't kurallarını pekiştiriyoruz. Okul ve oyun kuralları (ödev yapmak, kask takmak, derste uyumamak, top oyunları) ile trafik işaretleri (sağa/sola dön, dur, park etme, girme, düz git) üzerinden ‘sürücü sınavı’ oyunu. Ödevdeki must/mustn't cümleleri tekrar olarak sınavda.",
+  "grammarTr": "must = yapmalısın (kural, zorunluluk) · mustn't = yapmamalısın (yasak) · Mavi yuvarlak işaret: ‘must’ · Kırmızı çizgili / kırmızı çerçeveli işaret: ‘mustn't’",
+  "words": [
+   {
+    "en": "homework",
+    "tr": "ödev",
+    "emoji": "📝",
+    "ex": "He must do his homework."
+   },
+   {
+    "en": "helmet",
+    "tr": "kask",
+    "emoji": "⛑️",
+    "ex": "She must wear a helmet."
+   },
+   {
+    "en": "sleep",
+    "tr": "uyumak",
+    "emoji": "😴",
+    "ex": "He mustn't sleep in class."
+   },
+   {
+    "en": "cross the street",
+    "tr": "karşıya geçmek",
+    "emoji": "🚸",
+    "ex": "You mustn't cross the street now."
+   },
+   {
+    "en": "kick",
+    "tr": "tekmelemek",
+    "emoji": "🦶",
+    "ex": "He mustn't kick the ball."
+   },
+   {
+    "en": "touch",
+    "tr": "dokunmak",
+    "emoji": "✋",
+    "ex": "You mustn't touch the ball with your hands."
+   },
+   {
+    "en": "turn left",
+    "tr": "sola dön",
+    "emoji": "⬅️",
+    "ex": "You must turn left."
+   },
+   {
+    "en": "turn right",
+    "tr": "sağa dön",
+    "emoji": "➡️",
+    "ex": "You mustn't turn right here."
+   },
+   {
+    "en": "go ahead",
+    "tr": "düz git",
+    "emoji": "⬆️",
+    "ex": "You must go ahead."
+   },
+   {
+    "en": "stop",
+    "tr": "dur",
+    "emoji": "🛑",
+    "ex": "You must stop here."
+   },
+   {
+    "en": "park",
+    "tr": "park etmek",
+    "emoji": "🅿️",
+    "ex": "You mustn't park here."
+   },
+   {
+    "en": "enter",
+    "tr": "girmek",
+    "emoji": "⛔",
+    "ex": "You mustn't enter."
+   }
+  ],
+  "story": {
+   "title": "Robo's Driving Test",
+   "sentences": [
+    "Today Robo has a driving test.",
+    "He gets in a little red car and puts on his seat belt.",
+    "The teacher says, “Look at the signs, Robo!”",
+    "First, Robo sees a red STOP sign.",
+    "He must stop here, so he stops the car.",
+    "Then he sees a blue sign with an arrow to the left.",
+    "He must turn left, so he turns left.",
+    "Next, there is a red sign with a line on it.",
+    "It says he mustn't enter, so Robo doesn't go in.",
+    "Near the school, Robo sees children crossing the street.",
+    "He mustn't drive fast, so he drives slowly.",
+    "At the end, Robo wants to park the car, but the sign says he mustn't park here.",
+    "He finds a good place and parks there.",
+    "The teacher smiles and says, “Well done, Robo! You passed the test!”"
+   ]
+  },
+  "storyGenerated": true,
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "What does Robo have today?",
+    "options": [
+     "a driving test",
+     "a spelling test",
+     "a football match"
+    ],
+    "answer": 0,
+    "tr": "Robo'nun bugün neyi var?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What does Robo do at the STOP sign?",
+    "options": [
+     "He stops the car.",
+     "He drives fast.",
+     "He turns right."
+    ],
+    "answer": 0,
+    "tr": "Robo DUR işaretinde ne yapar?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "The blue sign has an arrow to the left. What must Robo do?",
+    "options": [
+     "turn left",
+     "turn right",
+     "park"
+    ],
+    "answer": 0,
+    "tr": "Mavi işarette sola ok var. Robo ne yapmalı?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "Why does Robo drive slowly near the school?",
+    "options": [
+     "Children are crossing the street.",
+     "His car is broken.",
+     "He is very tired."
+    ],
+    "answer": 0,
+    "tr": "Robo okulun yanında neden yavaş sürer?",
+    "skill": "inference"
+   },
+   {
+    "type": "mcq",
+    "q": "How does the teacher feel at the end?",
+    "options": [
+     "happy",
+     "angry",
+     "sad"
+    ],
+    "answer": 0,
+    "tr": "Öğretmen sonunda nasıl hissediyor?",
+    "skill": "inference"
+   },
+   {
+    "type": "tf",
+    "q": "Robo parks the car under the ‘no parking’ sign.",
+    "answer": false,
+    "tr": "Robo arabayı ‘park etmek yasak’ işaretinin altına park eder.",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Robo passes the driving test.",
+    "answer": true,
+    "tr": "Robo sürücü sınavını geçer.",
+    "skill": "detail"
+   }
+  ],
+  "cloze": [
+   {
+    "s": "He ___ do his homework.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't",
+     "can't"
+    ]
+   },
+   {
+    "s": "He ___ sleep in class.",
+    "a": "mustn't",
+    "options": [
+     "mustn't",
+     "must",
+     "always"
+    ]
+   },
+   {
+    "s": "She must wear a ___.",
+    "a": "helmet",
+    "options": [
+     "helmet",
+     "ball",
+     "street"
+    ]
+   },
+   {
+    "s": "You mustn't ___ the ball with your hands.",
+    "a": "touch",
+    "options": [
+     "touch",
+     "stop",
+     "park"
+    ]
+   }
+  ],
+  "build": [
+   "He must do his homework.",
+   "She must wear a helmet.",
+   "You mustn't cross the street now.",
+   "You must stop here."
+  ],
+  "grammar": [
+   {
+    "s": "🛑 STOP sign: You ___ stop here.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "DUR işareti bir kuraldır: durmak zorundayız → must."
+   },
+   {
+    "s": "🔵⬅️ Blue sign: You ___ turn left.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Mavi yuvarlak işaret ‘bunu yapmalısın’ der → must."
+   },
+   {
+    "s": "🚫➡️ Red sign: You ___ turn right.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Kırmızı çizgili işaret ‘yasak’ demektir → mustn't."
+   },
+   {
+    "s": "🚫⬅️ Red sign: You ___ turn left.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Okun üstünde kırmızı çizgi var: sola dönmek yasak → mustn't."
+   },
+   {
+    "s": "🚫🅿️ Red sign: You ___ park here.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Park yasak işareti → mustn't."
+   },
+   {
+    "s": "🔵➡️ Blue sign: You ___ turn right.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Mavi işarette sağa ok: sağa dönmelisin → must."
+   },
+   {
+    "s": "⛔ No entry: You ___ enter.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Kırmızı daire ve beyaz çizgi ‘girme’ demektir → mustn't."
+   },
+   {
+    "s": "🔵⬆️ Blue sign: You ___ go ahead.",
+    "a": "must",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Mavi işarette yukarı ok: düz gitmelisin → must."
+   },
+   {
+    "s": "🚫❌ Red sign: You ___ stop here.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Mavi zemin üstünde kırmızı çarpı: burada durmak yasak → mustn't."
+   },
+   {
+    "s": "🏀 Basketball: You ___ kick the ball.",
+    "a": "mustn't",
+    "options": [
+     "must",
+     "mustn't"
+    ],
+    "ruleTr": "Basketbolda topa tekme atmak kurala aykırı → mustn't."
+   }
+  ],
+  "exam": {
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "🛑 What must you do at a STOP sign?",
+     "options": [
+      "stop",
+      "park",
+      "go fast"
+     ],
+     "answer": 0,
+     "tr": "DUR işaretinde ne yapmalısın?",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "⚽ In football, you mustn't ___ the ball with your hands.",
+     "options": [
+      "touch",
+      "kick",
+      "watch"
+     ],
+     "answer": 0,
+     "tr": "Futbolda topa elinle ___ olmaz.",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "📚 Which one is a rule for the library?",
+     "options": [
+      "We must be quiet.",
+      "We must run.",
+      "We must shout."
+     ],
+     "answer": 0,
+     "tr": "Hangisi kütüphane kuralıdır?",
+     "skill": "inference"
+    },
+    {
+     "type": "mcq",
+     "q": "🍟 Which one is correct?",
+     "options": [
+      "I mustn't eat junk food.",
+      "I must eat junk food every day.",
+      "I mustn't eat fruit."
+     ],
+     "answer": 0,
+     "tr": "Hangisi doğrudur?",
+     "skill": "grammar"
+    },
+    {
+     "type": "tf",
+     "q": "When the traffic light is red, we must stop.",
+     "answer": true,
+     "tr": "Trafik ışığı kırmızıyken durmalıyız.",
+     "skill": "grammar"
+    },
+    {
+     "type": "tf",
+     "q": "We must sleep in class.",
+     "answer": false,
+     "tr": "Derste uyumalıyız.",
+     "skill": "grammar"
+    }
+   ],
+   "cloze": [
+    {
+     "s": "We ___ be late for school.",
+     "a": "mustn't",
+     "options": [
+      "mustn't",
+      "must",
+      "always"
+     ]
+    },
+    {
+     "s": "We must wear a helmet when we ride a ___.",
+     "a": "bike",
+     "options": [
+      "bike",
+      "bed",
+      "book"
+     ]
+    },
+    {
+     "s": "We must raise our ___ in the lesson.",
+     "a": "hands",
+     "options": [
+      "hands",
+      "feet",
+      "balls"
+     ]
+    }
+   ]
+  }
+ }
+}
