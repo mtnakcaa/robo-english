@@ -344,7 +344,7 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 .cardx .e{font-size:64px;line-height:1.1}.cardx b{font-family:"Baloo 2";font-size:20px;line-height:1.1}.cardx span{font-size:13px}
 .cardx.isl{background:linear-gradient(160deg,#8fe0ff,#2fa3f0)}.cardx.lock{background:#0003;color:#fff;border-style:dashed;opacity:.75}
 #boss{display:flex;align-items:center;gap:14px;width:100%;max-width:860px}
-#boss svg{width:90px;flex:none}#hp{flex:1;height:22px;background:#0003;border-radius:11px;overflow:hidden}#hp i{display:block;height:100%;background:var(--coral);transition:width .4s}
+#boss svg{width:90px;flex:none}#hp{flex:1;height:22px;background:#0003;border-radius:11px;overflow:hidden}#hp i{display:block;height:100%;background:var(--coral);transition:width .4s}#boss.bdg #hp{height:26px;background:#ffffffaa;border:3px solid #fff}#boss.bdg #hp i{background:linear-gradient(#ffe066,#f5a623)}
 
 /* 3B Robo */
 .hwRobo.has3d{aspect-ratio:.88;width:100%}
@@ -462,6 +462,27 @@ section.mode:not(.hide){animation:modeIn .32s cubic-bezier(.2,.9,.3,1) both}
 .bubble{background:linear-gradient(#ffffff,#eef3ff);border:3px solid #2f8cf0;border-radius:22px}
 
 #play .q,#res .q{box-shadow:0 14px 34px rgba(10,50,110,.28)}
+
+
+/* ana ekran: Robo ortada */
+.hwHero{background:linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),url(assets/bg/beach.webp) center 72%/cover;padding:18px clamp(14px,2.5vw,28px);border:4px solid #fff}
+@media(min-width:621px){.hwHero{grid-template-columns:minmax(200px,330px) minmax(0,1fr);min-height:320px}}
+.hwHero .hwRobo.has3d{aspect-ratio:.82}
+.hwHero .bub{background:linear-gradient(#fff,#eef3ff);border:4px solid #2f8cf0;border-radius:26px;box-shadow:0 6px 0 #1d6fc955;color:var(--ink,#16212e)}
+.hwHero .bub::before{border-right-color:#2f8cf0;left:-16px;border-width:14px}
+.hwHero .hwStats{background:#ffffffe6;border-radius:999px;padding:6px 14px;color:#16212e}
+.hwHero .ring::before{background:#fff}
+.hwHero .bub .rp{display:inline-flex;margin-left:8px;vertical-align:middle;min-height:40px;width:40px;border-radius:50%;background:#e6f0fd;border:2px solid #2f8cf0;justify-content:center;align-items:center;font-size:18px}
+/* Türkçe istasyon içleri */
+#trP:has(#trBody .tgq),#trP:has(#trBody .trc){background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.12)),url(assets/bg/tr_dunya.webp) center/cover;border-radius:var(--r);padding-top:14px;padding-bottom:14px}
+#trP:has(#trBody .tgq)>.card,#trP:has(#trBody .trc)>.card{background:color-mix(in srgb,var(--panel) 55%,transparent);backdrop-filter:blur(2px)}
+#trBody .trc{background:linear-gradient(#fffdf8,#fff4df);border:4px solid #f5b72a;border-radius:26px;box-shadow:0 8px 0 #d48f10}
+#trBody .tok{background:linear-gradient(#fff4dc,#f6dfb0);border:3px solid #2f8cf0;border-radius:16px;box-shadow:0 5px 0 #1d6fc9;font-weight:800}#trBody .tok.on{background:linear-gradient(#dff0ff,#b9dcff);border-color:#1d6fc9}#trBody .tok.ok{border-color:#2fb83a;background:linear-gradient(#e9ffdf,#b9f0a6)}#trBody .tok.no{border-color:#ef4b3c;background:linear-gradient(#fff0ee,#ffd2cc)}
+#trBody .tgh{background:#ffffffe6;border-radius:999px;padding:6px 12px 6px 6px;box-shadow:0 4px 0 #0002}
+body:has(#trBody .tgq) .pal{width:clamp(130px,22vw,300px);height:clamp(150px,25vw,340px)}
+@media (min-width:900px){#trP:has(#trBody .tgq) #trBody{padding-left:clamp(0px,calc(22vw - 40px),280px)}}
+body:has(#trBody .tgq) .palB{left:8%;bottom:94%;width:max-content;max-width:min(calc(22vw + 40px),360px);font-size:clamp(16px,2vw,21px)}
+@media (max-width:899px){body:has(#trBody .tgq) .palB{bottom:auto;top:4%;left:calc(100% - 12px);max-width:min(58vw,380px)}}
 /* ders sahnesi (Tanış, Oyun) */
 #play.lesson #stage{padding-left:clamp(0px,calc(30vw - 30px),420px);padding-right:16px}
 body:has(#play.lesson:not(.hide)) .pal{width:clamp(150px,28vw,400px);height:clamp(170px,32vw,450px);left:max(8px,1.5vw)}
@@ -473,6 +494,7 @@ body:has(#play.lesson:not(.hide)) .palB{left:6%;bottom:94%;width:max-content;max
 .lpic .wimg{width:min(220px,50vw);height:min(220px,50vw)}
 .lcard b{font-family:"Baloo 2";font-size:clamp(34px,5vw,54px);line-height:1;text-align:center;padding:0 10px}
 .lcard small{font-size:22px;color:#5b6b80}
+.rq mark{background:#ffe066;border-radius:8px;padding:0 6px}.rq .lpic{font-size:clamp(70px,11vw,110px)}.rq .lpic .wimg{width:min(150px,36vw);height:min(150px,36vw)}
 .lex{margin:0;font-size:20px;font-weight:800;color:#fff;text-shadow:0 2px 4px #0007;text-align:center}
 .micB{width:clamp(84px,10vw,108px);height:clamp(84px,10vw,108px);min-height:0;border-radius:50%;padding:0;background:none;box-shadow:none}
 .micB img{width:100%;height:100%;object-fit:contain}
@@ -492,6 +514,15 @@ body.rm #play,body.rm #res{background:var(--bg)}
 .rk3c{position:absolute;left:0;right:0;top:18%;text-align:center;font-family:"Baloo 2";font-size:clamp(64px,14vw,150px);color:#fff;text-shadow:0 6px 0 #0004,0 0 30px #ffb34a;pointer-events:none}
 .rk3c.pop{animation:okPop .6s cubic-bezier(.2,1.6,.4,1)}
 .rk3s{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
+.rk3s{z-index:5}.rk3c{z-index:4}
+.rkSky{position:absolute;inset:0;background:url(assets/bg/beach.webp) center 70%/cover}
+.rkSpace{position:absolute;inset:0;background:url(assets/bg/uzay.webp) center/cover;opacity:0;transition:opacity 2.4s ease .9s}.rkSpace.on{opacity:1}
+.rkR{position:absolute;left:50%;bottom:7%;height:min(54vh,430px);transform:translateX(-50%);filter:drop-shadow(0 10px 12px #0005);z-index:2}
+.rkR.fly{animation:rkShake .1s linear 7,rkFly 3.2s cubic-bezier(.55,0,.75,.35) .7s forwards}
+@keyframes rkShake{50%{transform:translateX(calc(-50% + 5px))}}
+@keyframes rkFly{from{transform:translate(-50%,0)}to{transform:translate(-50%,-140vh)}}
+.rkRobo{position:absolute;left:8%;bottom:7%;height:min(32vh,250px);z-index:3;transition:left 1.1s cubic-bezier(.3,1.3,.5,1),opacity .45s ease,transform .45s ease}
+.rkRobo.in{left:calc(50% - min(30vh,230px))}.rkRobo.gone{opacity:0;transform:scale(.35) translate(60%,-90%)}
 #shopRobo.has3d{height:170px}
 
 body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
@@ -624,7 +655,14 @@ function r3On(){return S.profile.r3!==false}
 function r3Load(){if(R3P)return R3P;R3P=!r3On()?Promise.resolve(null):import('./assets/robo/robo2d.js').then(m=>{const pz=m.createRobo2D(document.createElement('div'),{base:'assets/robo/'});let host=null;
   R3={react:n=>pz.react(n),talk:v=>pz.talk(v),setColor(){},setWear:(w,e)=>pz.setWear(e||{}),get host(){return host},
    mount(el){if(!el)return;host=el;el.appendChild(pz.el)},
-   playRocket(el,o){let x=null,sk=false;import('./3d/robo3d.js').then(mm=>{if(sk)return;x=mm.createRobo();if(!x){o.onDone&&o.onDone();return}x.setColor((SHOP.find(q=>q.id===(S.profile.wear||{}).color)||{}).c||'#4aa3ff');x.playRocket(el,{onCount:o.onCount,onDone:()=>{try{x.dispose()}catch(e){}o.onDone&&o.onDone()}})}).catch(()=>o.onDone&&o.onDone());return{skip(){sk=true;if(x){try{x.dispose()}catch(e){}}}}}};
+   playRocket(el,o){let sk=false;const T=[],at=(ms,f)=>T.push(setTimeout(()=>{if(!sk)f()},ms));
+     el.innerHTML='<div class="rkSky"></div><div class="rkSpace"></div><img class="rkR" src="assets/ui/rocket.webp" alt=""><img class="rkRobo" src="assets/robo/robo34.webp" alt="">';
+     const rk=el.querySelector('.rkR'),rb=el.querySelector('.rkRobo'),sp=el.querySelector('.rkSpace');
+     at(300,()=>rb.classList.add('in'));at(1500,()=>rb.classList.add('gone'));
+     [3,2,1].forEach((n,i)=>at(2000+i*900,()=>o.onCount&&o.onCount(n)));
+     at(4700,()=>{o.onCount&&o.onCount(0);rk.src='assets/ui/rocket_go.webp';rk.classList.add('fly');sp.classList.add('on')});
+     at(8300,()=>o.onDone&&o.onDone());
+     return{skip(){sk=true;T.forEach(clearTimeout)}}}};
   document.body.classList.add('r3');r3Wear();return R3}).catch(()=>null);return R3P}
 function r3Wear(){if(!R3)return;const w=S.profile.wear||{},f=id=>SHOP.find(s=>s.id===id)||{};R3.setColor(f(w.color).c||'#4aa3ff');const sl=['hat','eyes','neck','back','pet'],o={},e={};sl.forEach(k=>{o[k]=w[k];e[k]=wimg(SHOP.find(s=>s.id===w[k]))});R3.setWear(o,e)}
 function r3Mount(el,then){if(!el)return;r3Load().then(r=>{if(r&&el.isConnected&&!document.querySelector('.rk3')){el.classList.add('has3d');r.mount(el);then&&then(r)}})}
@@ -761,9 +799,9 @@ function deck(){const all=bagKeys();let d=S.deck;if(!d||!Array.isArray(d.order)|
 function challenge(k){const g=G().g;const c=['hear','meaning','speak','meaning'];if(spellable(k))c.push('spell');if(g>=3&&typable(k))c.push('dict');const t=c[Math.random()*c.length|0];
   return t==='speak'?{t:'speak',k}:t==='spell'?iSpell(k):t==='dict'?{t:'type',k,mode:'dict'}:iPick(k,t)}
 function build(kind,wid){const w=W[wid],keys=weekKeys(wid),g=G(),p=w?.pack;let it=[];
-  if(kind==='meet'){it=keys.map(k=>({t:'card',k}));it.push(...take(keys,3).map(k=>({t:'speak',k})));it.push(...take(keys,Math.min(5,keys.length)).map(k=>iPick(k,'hear')))}
+  if(kind==='meet'){it=keys.map(k=>({t:'card',k}));it.push(...take(keys,3).map(k=>({t:'speak',k})));it.push(...take(keys.filter(k=>{const x=wd(k).ex;return x&&x.split(/\s+/).length<=9}),2).map(k=>({t:'reply',k,s:wd(k).ex})));it.push(...take(keys,Math.min(5,keys.length)).map(k=>iPick(k,'hear')))}
   if(kind==='play'){const n=g.g<=2?4:6;it.push({t:'match',ks:take(keys,Math.min(n,keys.length))});weak(keys).slice(0,8).forEach((k,i)=>it.push(iPick(k,['hear','meaning'][i%2])))}
-  if(kind==='story'){it.push({t:'read',lf:g.g>=3});(p.questions||[]).slice(0,8).forEach(q=>it.push({t:q.type==='tf'?'tf':'mcq',q}))}
+  if(kind==='story'){it.push({t:'read',lf:g.g>=3});{const ss=((p.story||{}).sentences||[]).filter(x=>{const n=String(x).split(/\s+/).length;return n>=3&&n<=8});if(ss.length)it.push({t:'reply',s:pick(ss)})}(p.questions||[]).slice(0,8).forEach(q=>it.push({t:q.type==='tf'?'tf':'mcq',q}))}
   if(kind==='write'){weak(keys).filter(spellable).slice(0,g.g<=2?4:5).forEach(k=>it.push(iSpell(k)));(p.cloze||[]).slice(0,4).forEach(c=>it.push({t:'cloze',c}));(p.build||[]).slice(0,g.g<=2?2:3).forEach(s=>it.push({t:'build',s}));(p.grammar||[]).slice(0,3).forEach(x=>it.push({t:'gram',g:x}));if(g.g>=3){take(keys.filter(typable),2).forEach(k=>it.push({t:'type',k,mode:'dict'}));take(keys,1).forEach(k=>it.push({t:'free',k}))}}
   if(kind==='boss'){const all=weak(keys);const E=p.exam||{};const qs=(E.questions||[]).length>=2?E.questions:(p.questions||[]);const cz=(E.cloze||[]).length?E.cloze:(p.cloze||[]);const mix=[...all.slice(0,3),...take(all.slice(3),3)];const g2=g.g<=2;
     mix.slice(0,4).forEach((k,i)=>it.push(iPick(k,['hear','meaning','hear','meaning'][i])));
@@ -846,10 +884,12 @@ function startRun(kind){if(PLANK.includes(kind)&&!planFree()&&enLeft()<=0){toast
   $('#play').classList.remove('hide');$('#play').classList.toggle('boss',R.kind==='boss');$('#play').classList.toggle('lesson',LES());$('#pStars').textContent=0;renderItem()}
 function bar(){$('#bar i').style.width=(R.i/R.items.length*100)+'%';$('#hearts').textContent=R.kind==='boss'?`Soru ${Math.min(R.i+1,R.items.length)}/${R.items.length}`:''}
 const stage=()=>$('#stage');
-function bossHead(){if(R.kind!=='boss')return'';const hp=Math.max(0,Math.round(100-R.c*100/R.items.length));return `<div id="boss">${monster}<div id="hp"><i style="width:${hp}%"></i></div><b style="color:#fff">${hp}</b></div>`}
+function bossHead(){if(R.kind!=='boss')return'';const n=R.items.length,f=Math.round(R.c*100/n);return `<div id="boss" class="bdg"><img src="assets/ui/award_badge.webp" alt="" style="width:72px;filter:saturate(${.3+f/140}) drop-shadow(0 4px 6px #0004)"><div id="hp" title="Rozet ilerlemesi"><i style="width:${f}%"></i></div><b style="color:#fff;text-shadow:0 2px 3px #0007">${R.c}/${n} ⭐</b></div>`}
 function trLine(t){if(!t)return'';const g=G();return g.trAlways?`<p class="tr">${esc(t)}</p>`:`<p class="tr"><button class="btn alt" style="min-height:40px;padding:4px 14px" data-tr="${esc(t)}">Türkçesi</button></p>`}
 stage().addEventListener('click',e=>{const t=e.target.closest('[data-tr]');if(t){t.parentElement.textContent=t.dataset.tr}const s=e.target.closest('[data-say]');if(s)say(s.dataset.say,'en')});
-const LES=()=>!!R&&['meet','play'].includes(R.kind);
+const LES=()=>!!R&&['meet','play','story','write','boss','train','review'].includes(R.kind);
+const LTIP={read:['📖 Hikâye zamanı!','Robo hikâyeyi okuyor. Sen de takip et, bilmediğin kelimeye dokun.'],mcq:['🤔 Soru zamanı','Soruyu oku, doğru cevabı seç.'],tf:['✅ Doğru mu, yanlış mı?','Cümle hikâyeye uyuyor mu?'],cloze:['🧩 Boşluğu doldur','Cümleye uyan kelimeyi seç.'],gram:['📏 Kuralı hatırla','Cümleye uyan kalıbı seç.'],spell:['🔤 Harfleri diz','Dinle, sonra harfleri sırayla yerleştir.'],build:['🧱 Cümle kur','Kelimeleri doğru sıraya koy.'],type:['⌨️ Dinle ve yaz','Robo’nun söylediği kelimeyi yaz.'],free:['✏️ Kendi cümlen','Bu kelimeyle kendi cümleni yaz.'],trace:['✍️ Parmakla yaz','Harflerin üstünden parmağınla geç.']};
+function lesTip(it){const t=LTIP[it.t];if(t)palBub(`<b>${t[0]}</b><span>${t[1]}</span>`,'say')}
 function micOnce(txt,cb){const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SRc)return cb({err:'none'});try{stopVoice()}catch(e){}try{speechSynthesis.cancel()}catch(e){}let r,got=false;try{r=new SRc()}catch(e){return cb({err:'start'})}r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;r.continuous=false;
   r.onresult=e=>{if(got)return;got=true;const alts=[...e.results[0]].map(a=>a.transcript);cb(pronScore(txt,alts))};r.onerror=e=>{if(got)return;got=true;cb({err:e.error})};r.onend=()=>{if(!got){got=true;cb({err:'no-speech'})}};
   R.cleanup=()=>{try{r.abort()}catch(e){}};try{r.start()}catch(e){got=true;cb({err:'start'})}}
@@ -865,7 +905,7 @@ function lessonCard(it,w,h){const canSR=!!(window.SpeechRecognition||window.webk
       S.pron=S.pron||{};const pr=S.pron[it.k]=S.pron[it.k]||{ok:0,bad:0};
       if(res.score>=.85){im.src='assets/ui/mic_ok.webp';pr.ok++;r3React('clap');beep(true);palBub(`<b>Harika! 🎉</b><span>“${esc(w.en)}” kelimesini çok güzel söyledin.</span>`,'ok');if(!said){said=1;R.spoke=(R.spoke||0)+1;addStars(1)}}
       else{im.src='assets/ui/mic_idle.webp';r3React('hint');palBub(`${res.score>=.6?'Neredeyse! ':''}Robo “<b>${esc(res.heard||'?')}</b>” duydu. Bir daha dinle ve tekrar dene!`,'hint');setTimeout(()=>say(w.en),600)}})}}
-function renderItem(){R.lock=false;R.tries=0;palBub('');$('#fb').className='';bar();const it=R.items[R.i];const g=G();
+function renderItem(){R.lock=false;R.tries=0;palBub('');if(LES())setTimeout(()=>{if(R&&R.items[R.i]===it0)lesTip(it0)},60);const it0=R.items[R.i];$('#fb').className='';bar();const it=R.items[R.i];const g=G();
   const w=it.k?wd(it.k):null;let h=bossHead();
   if(it.t==='speak'){const txt=w.en;const SRc=window.SpeechRecognition||window.webkitSpeechRecognition;const canSR=!!SRc&&S.profile.pron!==0;
     h+=`<div class="q"><h3 style="font-size:clamp(40px,7vw,64px)">${esc(txt)}</h3><p class="tr">Listen and say.</p><div class="row"><button class="say" data-say="${esc(txt)}" aria-label="Robo'yu dinle">🔊</button>${canSR?'<button class="rec" id="spMic">🎤 Say it</button>':''}</div><p class="tries" id="spTry" aria-hidden="true"></p><p id="spMsg" style="min-height:1.6em;margin:8px 0 0;font-weight:700"></p></div><div class="row" id="spRow">${canSR?'':'<button class="btn go" id="spSelf">I said it ✓</button>'}</div>`;
@@ -940,6 +980,19 @@ function renderItem(){R.lock=false;R.tries=0;palBub('');$('#fb').className='';ba
     stage().innerHTML=h;$('#spinB').onclick=()=>{const b=$('#spinB');b.disabled=true;const sg=360/cands.length;const rot=360*5+((360-pi*sg)%360);const sv=stage().querySelector('.wheel svg');const red=matchMedia('(prefers-reduced-motion:reduce)').matches;sv.style.transform=`rotate(${rot}deg)`;
       setTimeout(()=>{beep(true);R.recent=[...R.recent,k].slice(-3);R.items[R.i]=challenge(k);renderItem()},red?250:2800)};return}
 
+  if(it.t==='reply'){const txt=String(it.s).trim(),ww=it.k?wd(it.k):null,canSR=!!(window.SpeechRecognition||window.webkitSpeechRecognition)&&S.profile.pron!==0;
+    let hl=esc(txt);if(ww){const rx=new RegExp('\\b('+ww.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')\\b','i');hl=hl.replace(rx,'<mark>$1</mark>')}
+    h+=`<div class="q rq">${ww?`<div class="lpic">${picH(ww)}</div>`:''}<h3 style="font-size:clamp(26px,4vw,42px);line-height:1.25">${hl}</h3><p class="tr">Robo’ya cevap ver: cümlenin tamamını söyle.</p><div class="row"><button class="say" data-say="${esc(txt)}" aria-label="Dinle">🔊</button>${canSR?'<button class="micB" id="rMic" aria-label="Söyle"><img src="assets/ui/mic_idle.webp" alt=""></button>':'<button class="btn go" id="rSelf">Söyledim ✓</button>'}</div><p class="tries" id="rTry" aria-hidden="true"></p></div>`;
+    stage().innerHTML=h;palBub('<b>🗣️ Robo’ya cevap ver!</b><span>Cümleyi dinle, sonra tamamını sen söyle.</span>','say');setTimeout(()=>say(txt),500);
+    if(!canSR){$('#rSelf').onclick=()=>{if(R.lock)return;R.spoke=(R.spoke||0)+1;addStars(1);beep(true);feedback(true,'Aferin! 🗣️')};return}
+    let att=0;const mb=$('#rMic'),im=mb.querySelector('img'),dots=()=>{$('#rTry').textContent='●'.repeat(att)+'○'.repeat(3-att)};dots();
+    mb.onclick=()=>{if(mb.dataset.on||R.lock)return;mb.dataset.on=1;im.src='assets/ui/mic_on.webp';palBub('<b>👂 Dinliyorum…</b>','say');
+      micOnce(txt,res=>{if(!mb.isConnected)return;delete mb.dataset.on;im.src='assets/ui/mic_idle.webp';
+        if(!res||res.err){palBub(res&&(res.err==='not-allowed'||res.err==='service-not-allowed'||res.err==='network')?'Şimdi mikrofon kullanılamıyor. Cümleyi yüksek sesle söyle ve devam et.':'Seni duyamadım. Tableti yaklaştır, tekrar dene! 🎤','hint');if(res&&(res.err==='not-allowed'||res.err==='service-not-allowed'||res.err==='network'))feedback(true,'Tamam! (Konuşma kontrol edilmedi)');return}
+        att++;dots();
+        if(res.score>=.7){im.src='assets/ui/mic_ok.webp';r3React('clap');R.spoke=(R.spoke||0)+1;addStars(2);beep(true);feedback(true,'Harika cümle! 🗣️ +2 ⭐')}
+        else if(att>=3){feedback(true,'İyi denedin! Bu cümleyi sonra yine söyleyeceğiz.')}
+        else{r3React('hint');palBub(`${res.score>=.5?'Neredeyse! ':''}Robo “<b>${esc(res.heard||'?')}</b>” duydu. Bir daha dinle ve tekrar dene!`,'hint');setTimeout(()=>say(txt),600)}})};return}
   if(it.t==='card'&&LES())return lessonCard(it,w,h);
   if(it.t==='card'){h+=`<div class="q"><div class="big">${picH(w)}</div><h3>${esc(w.en)}</h3><p class="tr hide" id="cTr" style="font-size:24px">${esc(w.tr)}</p>${w.ex?`<p class="mute">${esc(w.ex)}</p>`:''}<div class="row"><button class="say" data-say="${esc(w.en)}" aria-label="Dinle">🔊</button><button class="btn alt" id="cShow">Meaning?</button></div></div><div class="row"><button class="btn alt" id="cAgain">🔁 Again</button><button class="btn go" id="cKnow">Got it ✓</button></div>`;
     stage().innerHTML=h;say(w.en);$('#cShow').onclick=()=>{$('#cTr').classList.remove('hide');say(w.tr,'tr')};
@@ -1317,7 +1370,7 @@ function drawItem(){if(TG&&TG.flu)return drawFlu();const st=trS(),W=TWK[st.week]
   if(it.k==='mcq')h+=`<div class="opts">${it.o.map((o,i)=>`<button class="opt ${it.sym?'sym':''}" data-i="${i}">${esc(o)}</button>`).join('')}</div>`;
   if(it.k==='tap')h+=`<div class="toks">${it.toks.map((t,i)=>`<button class="tok" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="row"><button class="btn go" id="tgOk">Kontrol et</button></div>`;
   if(it.k==='ord')h+=`<div class="ordo ${it.big?'big':''}" id="ordo"></div><div class="toks ${it.big?'big':''}">${it.toks.map((t,i)=>`<button class="tok" data-i="${i}">${esc(t)}</button>`).join('')}</div><div class="row"><button class="btn alt" id="tgU">↩ Geri al</button><button class="btn go" id="tgOk">Kontrol et</button></div>`;
-  h+=`<div id="tgF"></div></div>`;$('#trBody').innerHTML=h;
+  h+=`<div id="tgF"></div></div>`;$('#trBody').innerHTML=h;setTimeout(()=>palBub(`<b>${esc(TSK[it.sk]||'Soru')}</b><span>${it.listen?'Önce metni dikkatle dinle, sonra cevapla.':it.k==='tap'?'Doğru sözcüklere dokun, sonra “Kontrol et”e bas.':it.k==='ord'?'Parçaları doğru sıraya diz.':'Soruyu oku, doğru cevabı seç.'}</span>`,'say'),80);
   $('#tgX').onclick=()=>{TG=null;if(TRPLAN)planBack();else renderTr()};
   if($('#tgL')){let c=0;$('#tgL').onclick=()=>{if(c++>=3)return toast('Metni 3 kez dinledin.');sayTr(it.txt.join(' '))};if(TG.i===0||!TG.heard){TG.heard=1;setTimeout(()=>sayTr(it.txt.join(' ')),400)}}
   const fin=(ok,showOk)=>{palBub('');r3React(ok?(it._try?'hop':pick(['ok','clap'])):'no');if(ok&&!it.listen)sayRobo(pick(PRAISE_TR));TG.res.push({sk:it.sk,ok});errLog(it,ok&&!it._try);const g=trS().g;g.m[it.sk]=trM(it.sk)*.8+(ok?.2:0);g.n=(g.n||0)+1;if(ok){beep(true);addStarsSolo(1)}else beep(false);showOk&&showOk();
@@ -1409,7 +1462,7 @@ function renderWorld(){if(!window.__vpf){window.__vpf=1;try{const pk=W[S.active]
   const steps=[!s.en,!!s.cr,!s.trP,!s.trD,!s.xD],tot=(s.cr?5:4)-(s.hol||!defReq()?1:0),done=tot-steps.filter(Boolean).length;
   const pct=Math.round(done/tot*100);
   $('#hwHero').innerHTML=`<div class="hwRobo" id="hwRobo" role="button" aria-label="Robo'yu dinle">${robo(p.wear,line.m==='party'?'happy':'happy')}</div>
-   <div class="hwTalk"><div class="bub"><b>Robo:</b> ${esc(line.t)}</div>
+   <div class="hwTalk"><div class="bub"><b>Robo:</b> ${esc(line.t)}<button class="rp" id="hwRp" aria-label="Robo'yu tekrar dinle">🔊</button></div>
    <div class="hwStats"><span class="lv">🎖️ ${L.L}. seviye · ${esc(L.t)}</span><i class="xp"><b style="width:${Math.round(L.cur/L.need*100)}%"></b></i><span class="mute">${L.cur}/${L.need} XP</span></div>
    <div class="hwGo"><div class="ring" style="--p:${s.done?100:pct}"><b>${P_skipTxt(s)||`${s.done?tot:done}/${tot}`}</b><span>görev</span></div>
    ${s.done?`<button class="btn go bigbtn" id="hwFree">🎮 Serbest oyun! Bir ada seç</button>`:PL().skip[s.t]?'':`<button class="btn go bigbtn pulse" id="hwStart">▶ Hadi başlayalım!</button>`}</div></div>`;
@@ -1424,7 +1477,7 @@ function renderWorld(){if(!window.__vpf){window.__vpf=1;try{const pk=W[S.active]
   if($('#hwStart'))$('#hwStart').onclick=()=>{const b=$('#planBox').querySelector('.step:not(.done):not(.lock)');if(b)b.click()};
   if($('#hwFree'))$('#hwFree').onclick=()=>$('#hwMap').scrollIntoView({behavior:'smooth'});
   $('#hwMap').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.classList.contains('nextI')&&$('#hwStart')){$('#hwStart').click();return}goMode(b.dataset.go)});
-  const key=today()+(s.done?'d':'');if(S.profile.lastTalk!==key){S.profile.lastTalk=key;save();setTimeout(()=>sayRobo(line.t),700)}}
+  const key=today()+(s.done?'d':'');$('#hwRp').onclick=e=>{e.stopPropagation();r3React('wave');sayRobo(line.t)};if(window.__hwTalk!==key){window.__hwTalk=key;S.profile.lastTalk=key;save();setTimeout(()=>{r3React('wave');sayRobo(line.t)},700)}}
 function P_skipTxt(s){return PL().skip[s.t]?'🏖️':''}
 function goMode(m){if(LOCKM.includes(m)&&!planFree()){say('Önce bugünün planını bitirelim.','tr');toast('🔒 Bu ada bugünün planı bitince açılır.');return}if(m==='tr'){TRPLAN=0;TRW_OVR=null;trS().back=0}MODE=m;renderModes();window.scrollTo(0,0)}
 function renderHazine(){const p=S.profile,r=RW(),held=heldStars();
@@ -1529,10 +1582,17 @@ function weekSummary(){const p=S.profile,P=PL(),st=trS(),mon=monOf(new Date()),e
   if(P.start&&(new Date(today())-new Date(P.start))/864e5>56)sug.push('Plan 8 haftadır kullanılıyor. Gerçek ödülleri yavaş yavaş seyrekleştirip oyun içi ödüllere (seviye, roket, Robo’nun övgüsü) ağırlık vermenin zamanı gelmiş olabilir.');
   if(!sug.length)sug.push('Bu hafta için ayar değişikliği gerekmiyor. Aynı ritimle devam edin.');
   return{mon,end,plans,skips,mins,days,enRuns:enRuns.length,boss,trSt,trEx:g.ex,dAvg,f1,f2,weak,spd,sug,err:errBox().length}}
+function wordSum(){const ks=[...new Set([...(S.active&&W[S.active]?weekKeys(S.active):[]),...Object.keys(S.words).filter(k=>wd(k).seen&&wd(k).box<3)])].filter(k=>wd(k)&&wd(k).seen);
+  const nm=k=>{const w=wd(k);return `<b>${esc(w.en)}</b> <span class="mute">(${esc(w.tr)})</span>`};
+  const hard=ks.filter(k=>wd(k).bad>0).sort((a,b)=>(wd(b).bad-wd(b).ok*.5)-(wd(a).bad-wd(a).ok*.5)||wd(a).box-wd(b).box).slice(0,4);
+  const good=ks.filter(k=>wd(k).box>=3&&!hard.includes(k)).sort((a,b)=>wd(b).box-wd(a).box||wd(b).ok-wd(a).ok).slice(0,4);
+  const pr=S.pron||{},say=Object.keys(pr).filter(k=>wd(k)&&pr[k].bad>pr[k].ok).sort((a,b)=>(pr[b].bad-pr[b].ok)-(pr[a].bad-pr[a].ok)).slice(0,4);
+  if(!ks.length)return '';
+  return `<h4 style="margin:12px 0 6px">🔤 Kelimeler</h4><ul class="sumL"><li>💪 Rahat bildikleri: ${good.length?good.map(nm).join(', '):'<span class="mute">henüz yok, birkaç gün çalışınca oluşur</span>'}</li><li>🧩 Zorlandıkları: ${hard.length?hard.map(nm).join(', '):'<span class="mute">şimdilik yok 👏</span>'}</li><li>🎙️ Söylerken zorlandıkları: ${say.length?say.map(k=>`${nm(k)}${pr[k].last?` <span class="mute">→ Robo “${esc(pr[k].last)}” duydu</span>`:''}`).join(', '):'<span class="mute">yok ya da henüz ölçülmedi</span>'}</li>${hard.length||say.length?`<li>👨‍👧 Öneri: Akşam ${[...new Set([...hard,...say])].slice(0,3).map(k=>esc(wd(k).en)).join(', ')} kelimelerini birlikte 2–3 kez sesli söyleyin ve birer cümle kurun.</li>`:''}</ul>`}
 function sumCard(){const s=weekSummary();return `<div class="card sumc"><h3>📊 Haftalık özet · ${s.mon.slice(8)}.${s.mon.slice(5,7)} – ${s.end.slice(8)}.${s.end.slice(5,7)}</h3>
   <div class="cols"><div class="kpi"><b>${s.plans}/7</b><span>plan tamamlandı${s.skips?` · ${s.skips} izin`:''}</span></div><div class="kpi"><b>${s.mins} dk</b><span>ekran süresi (${s.days} gün)</span></div><div class="kpi"><b>${s.spd}</b><span>günlük ortalama yıldız</span></div><div class="kpi"><b>${s.dAvg==null?'–':'%'+s.dAvg}</b><span>dikte doğruluğu</span></div></div>
   <ul class="sumL"><li>🇬🇧 ${s.enRuns} İngilizce görev${s.boss.length?` · ada sınavı: ${s.boss.map(x=>`${x.pass?'✅':'❌'} %${x.pct}`).join(', ')}`:''}</li><li>🇹🇷 Türkçe istasyon ${s.trSt}/4${s.trEx?` · hafta sınavı ${s.trEx.pass?'✅ geçti':'❌ geçemedi'} (en iyi %${s.trEx.best})`:''} · en zayıf beceri: <b>${TSK[s.weak]}</b>${s.err?` · hata kutusunda ${s.err} soru`:''}</li><li>🎙️ Sesli okuma: ${s.f1?`pazartesi ${s.f1.dds}`:'pazartesi –'} → ${s.f2?`cuma ${s.f2.dds}`:'cuma –'} dakikada doğru sözcük</li></ul>
-  <h4 style="margin:12px 0 6px">💡 Ayar önerileri</h4><ul class="sumL">${s.sug.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
+  ${wordSum()}<h4 style="margin:12px 0 6px">💡 Ayar önerileri</h4><ul class="sumL">${s.sug.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 
 function tgNext(){if(!TG||!TG.items)return;TG.i++;if(TG.i<TG.items.length)return drawItem();finishSet()}
 function finishSet(){const st=trS(),wi=st.week,g=wkG(wi),r=TG.res,k=TG.k,pct=Math.round(r.filter(x=>x.ok).length/r.length*100);S.history.push({d:today(),t:Date.now(),w:null,k:'tr-'+k,c:r.filter(x=>x.ok).length,n:r.length,ms:Math.min(30*60000,Date.now()-(TG.t0||Date.now()))});S.history=S.history.slice(-400);let msg=`%${pct} doğru.`;
