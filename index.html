@@ -706,7 +706,7 @@ const dueOld=()=>Object.keys(S.words).filter(k=>{const w=S.words[k];return w.see
 const pic=w=>w.emoji||EMO[key(w.en)]||'🔤';
 const WIMG={'helmet':'helmet.webp','homework':'homework.webp','sleep':'sleep.webp','touch':'touch.webp','kick':'kick.webp','cross the street':'cross-the-street.webp','turn left':'turn-left.svg','turn right':'turn-right.svg','go ahead':'go-ahead.svg','stop':'stop.svg','park':'park.svg','enter':'enter.svg'};
 const imgOf=w=>w&&(w.img||(WIMG[key(w.en)]?'assets/w/'+WIMG[key(w.en)]:''));
-const picH=w=>{const u=imgOf(w);return u?`<img class="wimg" src="${esc(u)}" alt="" draggable="false">`:picH(w)};
+const picH=w=>{const u=imgOf(w);return u?`<img class="wimg" src="${esc(u)}" alt="" draggable="false">`:esc(pic(w))};
 
 /* ---------- item builders ---------- */
 function pool(k){const all=Object.keys(S.words);const same=weekKeys(wd(k).wk).filter(x=>x!==k);return same.length>=3?same:all.filter(x=>x!==k)}
