@@ -12,7 +12,27 @@
 @font-face{font-family:Nunito;src:url(../fonts/nunito-latin-ext-700.woff2) format("woff2");font-weight:700;unicode-range:U+0100-024F}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;background:#5ab8ff;font-family:Nunito,system-ui,sans-serif;color:#16212e;user-select:none}
-#st{position:fixed;inset:0}
+
+#st{position:fixed;inset:0;background:url(../assets/bg/beach.webp) center 70%/cover;overflow:hidden}
+#rb{position:absolute;left:4%;bottom:2%;width:min(42vw,62vh);height:min(46vw,68vh);transition:left .6s cubic-bezier(.2,.9,.3,1),width .6s,height .6s}
+#cards{position:absolute;inset:0;pointer-events:none;perspective:1200px}
+.cd{position:absolute;pointer-events:auto;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d}
+.cd .in{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:28px;background:linear-gradient(#ffffff,#eef6ff);box-shadow:0 18px 40px rgba(10,50,110,.35),inset 0 -6px 0 rgba(30,90,170,.12);border:5px solid #fff;animation:cdIn .7s cubic-bezier(.2,1.25,.35,1) both,cdBob 3.2s ease-in-out .7s infinite}
+.cd img{width:78%;height:62%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(0,0,0,.18))}
+.cd .em{font-size:min(14vw,110px);line-height:1}
+.cd b{font-family:"Baloo 2";font-size:clamp(26px,4vw,44px);color:#16212e;line-height:1;margin-top:6px}
+.cd small{font-size:clamp(15px,2vw,20px);color:#5b6b80}
+.cd.ok .in{box-shadow:0 0 0 8px #3ddc8f,0 18px 40px rgba(10,50,110,.35);animation:cdOk .5s cubic-bezier(.2,1.6,.4,1) both}
+.cd.no .in{animation:cdNo .45s ease both;opacity:.55}
+.cd.out .in{animation:cdOut .35s ease-in both}
+@keyframes cdIn{from{transform:translateX(60vw) rotateY(-80deg) scale(.6);opacity:0}to{transform:none;opacity:1}}
+@keyframes cdBob{50%{transform:translateY(-8px) rotate(-1deg)}}
+@keyframes cdOk{40%{transform:scale(1.1)}to{transform:scale(1)}}
+@keyframes cdNo{20%{transform:translateX(-12px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
+@keyframes cdOut{to{transform:translateY(-40px) scale(.7);opacity:0}}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:7}
+@media (orientation:portrait){#rb{left:50%;transform:translateX(-50%);width:min(70vw,44vh);height:min(76vw,48vh)}}
+
 .glass{background:rgba(255,255,255,.72);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:2px solid rgba(255,255,255,.9);box-shadow:0 10px 30px rgba(20,60,120,.25)}
 #top{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;gap:12px;z-index:5;pointer-events:none}
 #top>*{pointer-events:auto}
@@ -45,7 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5ab8ff;font-family:Nu
 </style>
 </head>
 <body>
-<div id="st"></div>
+<div id="st"><div id="cards"></div><div id="rb"></div></div><canvas id="cf"></canvas>
 <div id="load">Robo hazırlanıyor…</div>
 <div id="top"><a class="ic glass" href="../" aria-label="Uygulamaya dön">✕</a><div id="prog" class="glass"></div></div>
 <div id="heard" class="glass hide"></div>
@@ -53,7 +73,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#5ab8ff;font-family:Nu
 <div id="dock"></div>
 <div id="start" class="hide"><div class="box glass"><h1>Robo ile ders 🤖</h1><p id="stInfo">Robo seninle konuşacak. Hazır olunca başla!</p><button class="pill go" id="stGo">▶ Başla</button></div></div>
 <script type="module">
-import { createStage } from './stage.js';
+import { createRobo2D } from '../assets/robo/robo2d.js';
 const $ = s => document.querySelector(s);
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const prof = (() => { try { return JSON.parse(localStorage.egp_v2 || '{}').S?.profile || {} } catch (e) { return {} } })();
@@ -109,7 +129,30 @@ const [pack] = await Promise.all([loadPack(), loadMan()]);
 const words = (pack?.words || [{ en: 'helmet', tr: 'kask', emoji: '⛑️', ex: 'She must wear a helmet.' }, { en: 'stop', tr: 'dur', emoji: '🛑', ex: 'You must stop here.' }, { en: 'park', tr: 'park etmek', emoji: '🅿️', ex: "You mustn't park here." }]).slice(0, 12);
 const lesson = shuffle(words).slice(0, 3);
 let pickHandler = null;
-S3 = await createStage($('#st'), { color, model: 'robot.glb', onCard: (id, m) => pickHandler && pickHandler(id) });
+const PZ = createRobo2D($('#rb'), { base: '../assets/robo/', onConfetti: () => confetti() });
+const WIMG={'helmet':'helmet.webp','homework':'homework.webp','sleep':'sleep.webp','touch':'touch.webp','kick':'kick.webp','cross the street':'cross-the-street.webp','turn left':'turn-left.svg','turn right':'turn-right.svg','go ahead':'go-ahead.svg','stop':'stop.svg','park':'park.svg','enter':'enter.svg'};
+const imgOf = w => w.img || (WIMG[String(w.en).toLowerCase()] ? '../assets/w/' + WIMG[String(w.en).toLowerCase()] : '');
+const cf = $('#cf'), cg = cf.getContext('2d'); let CP = [];
+function confetti() { cf.width = innerWidth; cf.height = innerHeight; const cols = ['#ff5a4e', '#ffc233', '#2ec4a0', '#4aa3ff', '#ff7eb6', '#a77bff']; for (let i = 0; i < 120; i++) CP.push({ x: innerWidth * (.3 + Math.random() * .4), y: innerHeight * .45, vx: (Math.random() - .5) * 14, vy: -8 - Math.random() * 10, r: Math.random() * 6, w: 8 + Math.random() * 6, h: 12 + Math.random() * 8, c: cols[i % 6], t: 0 }); if (CP.length <= 120) requestAnimationFrame(cfF) }
+function cfF() { cg.clearRect(0, 0, cf.width, cf.height); CP.forEach(p => { p.vy += .45; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += .15; p.t++; cg.save(); cg.translate(p.x, p.y); cg.rotate(p.r); cg.fillStyle = p.c; cg.fillRect(-p.w / 2, -p.h / 2, p.w, Math.abs(Math.cos(p.r)) * p.h); cg.restore() }); CP = CP.filter(p => p.y < cf.height + 40 && p.t < 240); if (CP.length) requestAnimationFrame(cfF); else cg.clearRect(0, 0, cf.width, cf.height) }
+const MAPA = { Wave: 'wave', Yes: 'hop', ThumbsUp: 'clap', Dance: 'dance', No: 'no' };
+const portrait = () => innerHeight > innerWidth;
+S3 = {
+  play(n) { PZ.react(MAPA[n] || 'hop'); return Promise.resolve() },
+  setMood(m) { PZ.mood(m === 'Sad' ? 'sad' : m === 'Surprised' ? 'surprised' : null) },
+  talk(v) { PZ.talk(v) }, confetti,
+  robotTo(x) { $('#rb').style.left = portrait() ? '50%' : (x < -1 ? '2%' : '4%') },
+  showCard(o) {
+    const P = portrait(), W = innerWidth, H = innerHeight; let w, h, l, t;
+    if (o.slot === undefined) { w = P ? Math.min(W * .52, 300) : Math.min(W * .3, H * .5, 340); h = w * 1.2; l = P ? (W - w) / 2 : W * .58; t = P ? H * .12 : (H - h) / 2 - 20; }
+    else { const n = 3, gap = 18; w = P ? Math.min((W - gap * 4) / 3, 220) : Math.min((W * .58 - gap * 4) / 3, H * .42, 240); h = w * 1.15; l = P ? gap + o.slot * (w + gap) + (W - (w * 3 + gap * 4)) / 2 : W * .4 + gap + o.slot * (w + gap); t = P ? H * .14 : (H - h) / 2 - 30; }
+    const b = document.createElement('button'); b.className = 'cd'; b.dataset.id = o.id; b.style.cssText = `left:${l}px;top:${t}px;width:${w}px;height:${h}px`;
+    const u = imgOf(o.w || {}); b.innerHTML = `<div class="in" style="animation-delay:${(o.slot || 0) * .12}s,${.7 + (o.slot || 0) * .12}s">${u ? `<img src="${u}" alt="">` : `<span class="em">${o.emoji || '❓'}</span>`}${o.word ? `<b>${o.word}</b>` : ''}${o.sub ? `<small>${o.sub}</small>` : ''}</div>`;
+    b.onclick = () => pickHandler && pickHandler(o.id); $('#cards').appendChild(b); return b;
+  },
+  clearCards() { document.querySelectorAll('.cd').forEach(c => { c.classList.add('out'); setTimeout(() => c.remove(), 380) }) },
+  flashCard(id, ok) { const c = [...document.querySelectorAll('.cd')].find(x => x.dataset.id === id); if (c) { c.classList.remove('ok', 'no'); void c.offsetWidth; c.classList.add(ok ? 'ok' : 'no') } }
+};
 $('#load').remove();
 $('#stInfo').textContent = pack ? `Bu haftanın adası: ${pack.title}. Robo seninle 3 yeni kelime çalışacak.` : 'Robo seninle kelime çalışacak.';
 $('#start').classList.remove('hide');
@@ -125,7 +168,7 @@ S3.play('Wave'); await speak("Hi! I'm Robo. Let's learn new words today!", 'Merh
 for (const w of lesson) {
   // 1) tanıt
   S3.robotTo(0); S3.clearCards(); await wait(300);
-  S3.showCard({ id: w.en, emoji: w.emoji, word: w.en, sub: w.tr, x: 1.9, y: 1.55, z: 0.6, rot: -0.3 });
+  S3.showCard({ id: w.en, w, emoji: w.emoji, word: w.en, sub: w.tr });
   S3.setMood('Surprised', .6); S3.play('Yes'); await speak('Look! ' + w.en + '.', `Bak! “${w.en}” = ${w.tr}`); S3.setMood(null);
   if (w.ex) await speak(w.ex, '');
   // 2) söylet
@@ -148,9 +191,8 @@ for (const w of lesson) {
 S3.clearCards(); await wait(400);
 for (const w of lesson) {
   const opts = shuffle([w, ...shuffle(words.filter(x => x.en !== w.en)).slice(0, 2)]);
-  const portrait = innerHeight > innerWidth;
-  S3.robotTo(portrait ? 0 : -2.2);
-  opts.forEach((o, i) => S3.showCard(portrait ? { id: o.en, emoji: o.emoji, word: '', x: -1.75 + i * 1.75, y: 0.8, z: 2.3, s: .62, rot: 0 } : { id: o.en, emoji: o.emoji, word: '', x: 0.1 + i * 1.75, y: 1.35, z: 0.6, s: .78, rot: -0.15 }));
+  S3.robotTo(-2.2);
+  opts.forEach((o, i) => S3.showCard({ id: o.en, w: o, emoji: o.emoji, word: '', slot: i }));
   await wait(500); S3.play('Yes');
   let tries = 0, done = false;
   const say = () => speak('Can you find this one? ' + w.en + '.', `“${w.en}” hangisi? Dokun!`);
