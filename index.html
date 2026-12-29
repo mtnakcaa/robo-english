@@ -653,7 +653,7 @@ function sayEngine(text,lang){const L=lang==='en'?'en':'tr';
 /* ---------- 3B Robo ---------- */
 let R3=null,R3P=null;
 function r3On(){return S.profile.r3!==false}
-function r3Load(){if(R3P)return R3P;R3P=!r3On()?Promise.resolve(null):import('./assets/robo/robo2d.js').then(m=>{const pz=m.createRobo2D(document.createElement('div'),{base:'assets/robo/'});let host=null;
+function r3Load(){if(R3P)return R3P;R3P=!r3On()?Promise.resolve(null):import('./assets/robo/robo2d.js?v=50').then(m=>{const pz=m.createRobo2D(document.createElement('div'),{base:'assets/robo/'});let host=null;
   R3={react:n=>pz.react(n),talk:v=>pz.talk(v),setColor(){},setWear:(w,e)=>pz.setWear(e||{}),get host(){return host},
    mount(el){if(!el)return;host=el;el.appendChild(pz.el)},
    playRocket(el,o){let sk=false;const T=[],at=(ms,f)=>T.push(setTimeout(()=>{if(!sk)f()},ms));
