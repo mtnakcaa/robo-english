@@ -411,6 +411,13 @@ section.mode:not(.hide){animation:modeIn .32s cubic-bezier(.2,.9,.3,1) both}
 #resBox .score{animation:okPop .6s cubic-bezier(.2,1.6,.4,1) .9s both}
 .btn,.opt,.isl2,.step{transition:transform .12s ease,box-shadow .12s ease}
 .btn:active,.step:active{transform:translateY(3px)}
+.rk3{position:fixed;inset:0;z-index:98;background:#7cc8ff}
+.rk3v{position:absolute;inset:0}
+.rk3c{position:absolute;left:0;right:0;top:18%;text-align:center;font-family:"Baloo 2";font-size:clamp(64px,14vw,150px);color:#fff;text-shadow:0 6px 0 #0004,0 0 30px #ffb34a;pointer-events:none}
+.rk3c.pop{animation:okPop .6s cubic-bezier(.2,1.6,.4,1)}
+.rk3s{position:absolute;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2}
+#shopRobo.has3d{height:170px}
+
 body.rm *,body.rm *::before,body.rm *::after{animation:none!important;transition:none!important}
 body.rm .sea .cloud,body.rm .sea .gull,body.rm .sea .fish,body.rm .sea .sp{display:none}
 
@@ -539,14 +546,14 @@ function sayEngine(text,lang){const L=lang==='en'?'en':'tr';
 let R3=null,R3P=null;
 function r3On(){return S.profile.r3!==false}
 function r3Load(){if(R3P)return R3P;R3P=!r3On()?Promise.resolve(null):import('./3d/robo3d.js').then(m=>{R3=m.createRobo({onLost:()=>{R3=null;document.body.classList.remove('r3')}});if(R3){document.body.classList.add('r3');r3Wear()}return R3}).catch(()=>null);return R3P}
-function r3Wear(){if(!R3)return;const w=S.profile.wear||{},f=id=>SHOP.find(s=>s.id===id)||{};R3.setColor(f(w.color).c||'#4aa3ff');R3.setWear({hat:f(w.hat).e,eyes:f(w.eyes).e,pet:f(w.pet).e})}
-function r3Mount(el,then){if(!el)return;r3Load().then(r=>{if(r&&el.isConnected){el.classList.add('has3d');r.mount(el);then&&then(r)}})}
+function r3Wear(){if(!R3)return;const w=S.profile.wear||{},f=id=>SHOP.find(s=>s.id===id)||{};R3.setColor(f(w.color).c||'#4aa3ff');R3.setWear({hat:w.hat,eyes:w.eyes,pet:w.pet},{hat:f(w.hat).e,eyes:f(w.eyes).e,pet:f(w.pet).e})}
+function r3Mount(el,then){if(!el)return;r3Load().then(r=>{if(r&&el.isConnected&&!document.querySelector('.rk3')){el.classList.add('has3d');r.mount(el);then&&then(r)}})}
 function r3React(n){if(R3)try{R3.react(n)}catch(e){}}
 function r3Talk(v){if(R3)try{R3.talk(v)}catch(e){}}
 /* yol arkadaşı (soru ekranlarında köşedeki Robo) ve ipucu balonu */
 let palHT=0;
 function palVisible(){const pl=$('#play'),rs=$('#res'),tr=$('#trBody');return (pl&&!pl.classList.contains('hide')&&!(rs&&!rs.classList.contains('hide')))||(!!TG&&!!TG.items&&!!tr&&tr.offsetParent!==null)}
-function palUpd(){const p=$('#pal');if(!p)return;const v=palVisible();p.classList.toggle('hide',!v);document.body.classList.toggle('palOn',v);if(v){const box=$('#palR');if(R3){if(R3.host!==box)R3.mount(box)}else if(!box.firstChild||box.dataset.k!=='svg'){box.innerHTML=robo(S.profile.wear,'happy');box.dataset.k='svg';r3Mount(box)}}else palBub('')}
+function palUpd(){const p=$('#pal');if(!p||document.querySelector('.rk3'))return;const v=palVisible();p.classList.toggle('hide',!v);document.body.classList.toggle('palOn',v);if(v){const box=$('#palR');if(R3){if(R3.host!==box)R3.mount(box)}else if(!box.firstChild||box.dataset.k!=='svg'){box.innerHTML=robo(S.profile.wear,'happy');box.dataset.k='svg';r3Mount(box)}}else palBub('')}
 setInterval(palUpd,400);
 function palBub(t,kind){const b=$('#palB');if(!b)return;b.onclick=()=>b.classList.add('hide');clearTimeout(palHT);if(!t){b.classList.add('hide');return}b.innerHTML=t;b.className='palB '+(kind||'');palHT=setTimeout(()=>b.classList.add('hide'),kind==='hint'?12000:6000)}
 const PRAISE_TR=['Doğru!','Harika!','Süpersin!','Aferin sana!'];
@@ -604,7 +611,9 @@ const SFX={tap:()=>tn(700,0,.05,'sine',.035),
  star:()=>tn(1200,0,.1,'sine',.05,1900),
  win:()=>{[523,659,784,1047].forEach((f,i)=>tn(f,i*.11,.25,'triangle',.1));[1047,1319,1568].forEach(f=>tn(f,.48,.7,'triangle',.06))},
  level:()=>{[392,523,659,784,1047,1319].forEach((f,i)=>tn(f,i*.06,.2,'square',.035));tn(1568,.4,.6,'triangle',.07)},
- whoosh:()=>tn(300,0,.25,'sine',.04,900)};
+ whoosh:()=>tn(300,0,.25,'sine',.04,900),
+ count:()=>tn(660,0,.18,'square',.045),
+ lift:()=>{tn(70,0,2.2,'sawtooth',.07,35);tn(180,0,1.8,'sine',.05,1400);[523,659,784,1047].forEach((f,i)=>tn(f,1+i*.12,.3,'triangle',.07))}};
 function sfx(n){if(!sfxOn()||!SFX[n])return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();SFX[n]()}catch(e){}}
 document.addEventListener('pointerdown',e=>{lastXY=[e.clientX,e.clientY];const b=e.target.closest&&e.target.closest('button,.btn');if(b&&!b.closest('.opt,.tok')&&!b.disabled)sfx('tap')},true);
 let lastXY=null;
@@ -1219,7 +1228,7 @@ function drawItem(){if(TG&&TG.flu)return drawFlu();const st=trS(),W=TWK[st.week]
     $('#tgOk').onclick=()=>{if(seq.length<it.toks.length)return toast('Önce bütün parçaları kullan.');const got=seq.map(i=>it.toks[i]);let ok=got.join('|')===it.tgt.join('|');
       if(!ok&&it.free&&got[got.length-1]===it.tgt[it.tgt.length-1]){ok=true;it.ex='Bu da olur! Metindeki cümle: '+it.ex}
       fin(ok,()=>{if(!ok)$('#ordo').innerHTML=`<span class="okx">${esc(it.free?it.ex:it.tgt.join(it.big?' / ':' '))}</span>`;else if(it.free&&got.join('|')!==it.tgt.join('|'))$('#tgF').insertAdjacentHTML('afterbegin',`<p class="mute">${esc(it.ex)}</p>`)})}}}
-window.TRT=()=>({trWeek,vSplit,vKey,vParts,vMan,TG,trS,mixSet,TWK,PL,planState,enNeed,enLeft,nextTask,finish,startRun,RW,prof:()=>S.profile,calInfo,errBox,weekSummary,startSt});
+window.TRT=()=>({checkLaunch,trWeek,vSplit,vKey,vParts,vMan,TG,trS,mixSet,TWK,PL,planState,enNeed,enLeft,nextTask,finish,startRun,RW,prof:()=>S.profile,calInfo,errBox,weekSummary,startSt});
 /* ---------- Ortak günlük plan (1 İngilizce + 1 Türkçe) ---------- */
 const PLANK=['meet','play','story','write','boss','review','train'];
 let TRPLAN=0,TRW_OVR=null;
@@ -1277,7 +1286,7 @@ function RW(){S.rw=S.rw||{};const r=S.rw;r.list=r.list||REW0.map(x=>({...x}));r.
 const LVT=['Çaylak Kâşif','Minik Denizci','Ada Kâşifi','Cesur Denizci','Usta Gezgin','Kaptan','Büyük Kaptan','Efsane Kaptan'];
 function xpOf(){const p=S.profile;if(p.xp==null)p.xp=p.stars||0;return p.xp}
 function lvl(){const x=xpOf();let L=1,need=100,acc=0;while(x>=acc+need){acc+=need;L++;need=Math.round(need*1.25)}return{L,t:LVT[Math.min(L-1,LVT.length-1)],cur:x-acc,need}}
-function gainXP(a){if(!a)return;slog(a);const p=S.profile,b=lvl().L;p.xp=xpOf()+a;const n=lvl();if(n.L>b){p.lvNew=n.L;coins(10);setTimeout(()=>{sfx('level');r3React('win');toast(`🎖️ Seviye atladın! Artık ${n.L}. seviye: ${n.t} · +10 🪙`)},600)}}
+function gainXP(a){if(!a)return;slog(a);const p=S.profile,b=lvl().L;p.xp=xpOf()+a;const n=lvl();if(n.L>b){p.lvNew=n.L;coins(10);setTimeout(()=>{sfx('level');r3React('levelup');toast(`🎖️ Seviye atladın! Artık ${n.L}. seviye: ${n.t} · +10 🪙`)},600)}}
 function heldStars(){return RW().req.filter(x=>x.st==='bekliyor').reduce((a,x)=>a+x.c,0)}
 function goalR(){const r=RW();return r.list.find(x=>x.id===r.goal)||null}
 function roboLine(){const p=S.profile,nm=p.name||'kâşif',h=new Date().getHours(),s=planState(),P=PL(),g=goalR();if(p.lvNew){const L=lvl();p.lvNew=0;save();return{m:'party',t:`Yaşasın ${nm}! Seviye atladın: artık ${L.L}. seviye, ${L.t}! 10 jeton kazandın, Dükkân'da Robo'ya bir şey alabilirsin.`}}
@@ -1352,7 +1361,11 @@ function coins(n){const p=S.profile;p.coins=(p.coins||0)+n;const e=$('#hCoins');
 const jp=it=>Math.max(2,Math.round(it.p/5));
 const WORLDS=[{n:'Adalar haritası',bg:'radial-gradient(circle at 20% 15%,#8ad8ff,transparent 40%),linear-gradient(#5cc3ff,#1477d1)'},{n:'Uzay Takımadaları',bg:'radial-gradient(circle at 80% 20%,#8a6cf066,transparent 45%),radial-gradient(circle at 15% 70%,#2ec4a033,transparent 40%),linear-gradient(#1b1f4b,#0a0d24)'},{n:'Orman Adaları',bg:'radial-gradient(circle at 70% 10%,#fff6a8,transparent 35%),linear-gradient(#7fd88a,#1f7a44)'},{n:'Buzul Adaları',bg:'radial-gradient(circle at 30% 10%,#ffffff,transparent 40%),linear-gradient(#cdeeff,#5f9fd6)'},{n:'Volkan Adaları',bg:'radial-gradient(circle at 80% 15%,#ffe08a,transparent 35%),linear-gradient(#ffb36b,#b3361f)'}];
 function curWorld(){return WORLDS[(S.profile.launched||0)%WORLDS.length]}
-function checkLaunch(){const p=S.profile;if(Math.floor((p.parts||0)/10)>(p.launched||0)){p.launched=(p.launched||0)+1;coins(20);save();const w=curWorld();const o=document.createElement('div');o.className='launch';o.innerHTML=`<div class="lbox"><div class="rkt">🚀</div><h2>Roket kalktı!</h2><p>10 roket parçasını birleştirdin. Robo seni yeni bir dünyaya götürüyor:</p><h3>✨ ${esc(w.n)} ✨</h3><p class="mute">+20 🪙 jeton</p><button class="btn go bigbtn">Yeni dünyayı gör</button></div>`;document.body.appendChild(o);beep(true);sayRobo(`Roket kalktı! Yeni dünyamız: ${w.n}`);o.querySelector('button').onclick=()=>{o.remove();renderWorld()}}}
+function checkLaunch(){const p=S.profile;if(Math.floor((p.parts||0)/10)>(p.launched||0)){p.launched=(p.launched||0)+1;coins(20);save();const w=curWorld();const o=document.createElement('div');o.className='launch';o.innerHTML=`<div class="lbox"><div class="rkt">🚀</div><h2>Roket kalktı!</h2><p>10 roket parçasını birleştirdin. Robo seni yeni bir dünyaya götürüyor:</p><h3>✨ ${esc(w.n)} ✨</h3><p class="mute">+20 🪙 jeton</p><button class="btn go bigbtn">Yeni dünyayı gör</button></div>`;const card=()=>{document.body.appendChild(o);beep(true);sayRobo(`Roket kalktı! Yeni dünyamız: ${w.n}`);o.querySelector('button').onclick=()=>{o.remove();renderWorld()}};
+  r3Load().then(r=>{if(!r||document.body.classList.contains('rm'))return card();const v=document.createElement('div');v.className='rk3';v.innerHTML='<div class="rk3v"></div><div class="rk3c" aria-live="assertive"></div><button class="btn alt rk3s">Geç ▶</button>';document.body.appendChild(v);
+    const c=v.querySelector('.rk3c');let ctl=null;const done=()=>{if(!v.isConnected)return;v.remove();card()};
+    ctl=r.playRocket(v.querySelector('.rk3v'),{onCount:n=>{if(n<0)return;c.textContent=n>0?n:'Kalkış! 🚀';c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');if(n>0){sfx('count');if(n===3)sayRobo('Üç, iki, bir!')}else sfx('lift')},onDone:done});
+    v.querySelector('.rk3s').onclick=()=>{ctl&&ctl.skip();done()}})}}
 
 /* ---------- sesli okuma akıcılığı ---------- */
 function fluS(){const st=trS();st.flu=st.flu||{};return st.flu}
@@ -1452,13 +1465,13 @@ $('#wTabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b){wf=b.dataset.
 $('#wGrid').onclick=e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say)};
 
 /* ---------- shop ---------- */
-function renderShop(){const p=S.profile;$('#sStars').textContent=p.coins||0;$('#shopRobo').innerHTML=robo();
+function renderShop(){const p=S.profile;$('#sStars').textContent=p.coins||0;{const sr=$('#shopRobo');if(!R3||R3.host!==sr){sr.innerHTML=robo();r3Mount(sr)}}
   $('#sGrid').innerHTML=SHOP.map(it=>{const own=p.owned.includes(it.id),on=p.wear[it.s]===it.id;return `<button class="item ${own?'own':''} ${on?'on':''}" data-id="${it.id}"><span class="e">${it.e?it.e:`<span style="display:inline-block;width:54px;height:54px;border-radius:50%;background:${it.c}"></span>`}</span><b>${it.n}</b><span>${own?(on?'Takılı ✓':'Tak'):'🪙 '+jp(it)}</span></button>`}).join('')}
 $('#bShop').onclick=()=>{renderShop();$('#shop').classList.remove('hide')};
 $('#sGrid').onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;const it=SHOP.find(x=>x.id===b.dataset.id),p=S.profile;
   if(p.owned.includes(it.id)){p.wear[it.s]=p.wear[it.s]===it.id?null:it.id;save();r3Wear();renderShop();return}
   if((p.coins||0)<jp(it)){toast(`${jp(it)-(p.coins||0)} jeton daha lazım. Planı bitir, seviye atla, jeton kazan!`);return}
-  p.coins-=jp(it);p.owned.push(it.id);p.wear[it.s]=it.id;beep(true);save();r3Wear();renderShop();r3React('win');toast(`${it.n} senin! 🎉`)};
+  p.coins-=jp(it);p.owned.push(it.id);p.wear[it.s]=it.id;beep(true);save();r3Wear();renderShop();r3React('levelup');toast(`${it.n} senin! 🎉`)};
 
 /* ---------- parent ---------- */
 let pin='',pinMode='',pTab='new',draft=null;
