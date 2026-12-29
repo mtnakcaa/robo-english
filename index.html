@@ -1604,6 +1604,7 @@ function pSet(){const p=S.profile;
   <p class="mute" id="sAIst" style="font-size:15px">Yapay zekâ sesi uygulamanın içinde, tabletin kendisinde üretilir. Her ses ilk denemede bir kez indirilir (yaklaşık 60 MB, Wi-Fi önerilir), sonra internetsiz çalışır.</p>
   <div class="f"><label for="sV">Türkçe sesli yönerge</label><select id="sV"><option value="1" ${p.voice?'selected':''}>Açık</option><option value="0" ${!p.voice?'selected':''}>Kapalı</option></select></div></div>
   <div class="f"><label for="s3D">3B Robo</label><select id="s3D"><option value="1" ${p.r3!==false?'selected':''}>Açık</option><option value="0" ${p.r3===false?'selected':''}>Kapalı (eski tabletler için)</option></select></div>
+  <div class="f"><label>Yeni Robo sahnesi (deneme)</label><a class="btn alt" href="yeni/" style="text-decoration:none">🧪 Dene</a></div>
   <div class="f"><label for="sFx">Ses efektleri</label><select id="sFx"><option value="1" ${p.sfx!==false?'selected':''}>Açık</option><option value="0" ${p.sfx===false?'selected':''}>Kapalı</option></select></div>
   <div class="f"><label for="sRm">Hareketler</label><select id="sRm"><option value="0" ${!p.rm?'selected':''}>Normal</option><option value="1" ${p.rm?'selected':''}>Azalt (sade görünüm)</option></select></div>
   <div class="f"><label for="sL">Günlük oyun süresi sınırı</label><select id="sL">${[[0,'Sınır yok'],[15,'15 dk'],[20,'20 dk'],[30,'30 dk'],[45,'45 dk'],[60,'60 dk']].map(([v,n])=>`<option value="${v}" ${(p.limit||0)===v?'selected':''}>${n}</option>`).join('')}</select></div>
