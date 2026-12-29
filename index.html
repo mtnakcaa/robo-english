@@ -59,15 +59,15 @@ input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:va
 </style>
 <header id="top">
   <h1>🤖 Robo Dünyası</h1>
-  <button class="tb hide" id="bHome" aria-label="Ana ekran">🏠<span class="lbl"> Ana ekran</span></button>
-  <span class="chip" title="Yıldız">⭐ <b id="hStars">0</b></span>
+  <button class="tb hide" id="bHome" aria-label="Ana ekran"><img class="ui" src="assets/ui/home.webp" alt=""><span class="lbl"> Ana ekran</span></button>
+  <span class="chip" title="Yıldız"><img class="ui" src="assets/ui/star.webp" alt=""> <b id="hStars">0</b></span>
   <span class="chip" title="Seri">🔥 <b id="hStreak">0</b></span>
   <span class="chip" title="Roket parçası">🚀 <b id="hParts">0/10</b></span>
-  <span class="chip" title="Jeton (Dükkân için)">🪙 <b id="hCoins">0</b></span>
-  <button class="tb" id="bAlbum" aria-label="Albüm">🃏<span class="lbl"> Albüm</span></button>
-  <button class="tb" id="bWords" aria-label="Kelimeler">📚<span class="lbl"> Kelimeler</span></button>
-  <button class="tb" id="bShop" aria-label="Dükkân">🛍️<span class="lbl"> Dükkân</span></button>
-  <button class="tb" id="bParent" aria-label="Ebeveyn paneli">🔒 Ebeveyn</button>
+  <span class="chip" title="Jeton (Dükkân için)"><img class="ui" src="assets/ui/coin.webp" alt=""> <b id="hCoins">0</b></span>
+  <button class="tb" id="bAlbum" aria-label="Albüm"><img class="ui" src="assets/ui/album.webp" alt=""><span class="lbl"> Albüm</span></button>
+  <button class="tb" id="bWords" aria-label="Kelimeler"><img class="ui" src="assets/ui/words.webp" alt=""><span class="lbl"> Kelimeler</span></button>
+  <button class="tb" id="bShop" aria-label="Dükkân"><img class="ui" src="assets/ui/shop.webp" alt=""><span class="lbl"> Dükkân</span></button>
+  <button class="tb" id="bParent" aria-label="Ebeveyn paneli"><img class="ui" src="assets/ui/parent.webp" alt=""></button>
 </header>
 
 <style>
@@ -427,6 +427,40 @@ section.mode:not(.hide){animation:modeIn .32s cubic-bezier(.2,.9,.3,1) both}
 .isl3 b{margin-top:-6px}
 
 #play,#res{background:linear-gradient(rgba(40,120,200,.18),rgba(40,120,200,.18)),url(assets/bg/beach.webp) center 75%/cover fixed}
+/* görsel set v1 */
+#map{aspect-ratio:3/2;background:#3aa7f0 url(assets/bg/ada_ici.webp) center/cover}
+#map svg.world{display:none}
+#yaziP,#kartP{background:url(assets/bg/yazi.webp) center/cover;border-radius:var(--r);padding-top:clamp(16px,4vw,48px);padding-bottom:clamp(16px,4vw,48px)}
+#kartP{background-image:url(assets/bg/kart.webp)}
+#yaziP>.card,#kartP>.card{background:color-mix(in srgb,var(--panel) 90%,transparent);max-width:1100px;margin:0 auto}
+#shop{background:linear-gradient(rgba(10,30,60,.25),rgba(10,30,60,.25)),url(assets/bg/dukkan.webp) center/cover fixed}
+#play.boss{background:url(assets/bg/tore.webp) center/cover fixed}
+#res{background:url(assets/bg/kutlama.webp) center 70%/cover fixed}
+.launch{background:#0a0d2466 url(assets/bg/uzay.webp) center/cover}
+.restImg{aspect-ratio:16/5;border-radius:18px;background:url(assets/bg/pazar.webp) center 62%/cover;margin:0 0 12px;box-shadow:0 6px 0 #0002}
+.tgmap{position:relative;aspect-ratio:3/2;background:url(assets/bg/tr_dunya.webp) center/cover;border-radius:22px;margin:0 0 14px;box-shadow:0 8px 0 #0003}
+.tgmap .tgst{position:absolute;transform:translate(-50%,-60%);min-height:0;gap:2px;padding:6px 12px 8px;background:#fffffff2;border-radius:20px;box-shadow:0 6px 0 #0004;font-size:clamp(12px,1.6vw,17px);border:4px solid #fff;max-width:30%}
+.tgmap .tgst .e{font-size:clamp(24px,3.4vw,40px)}
+.tgmap .tgst.done{border-color:var(--ok);background:#e3f8ea}
+.tgmap .tgst small{font-size:12px}
+#map .st.lock i{filter:saturate(.35);opacity:.92;background:#eef3f8}#map .st.lock b{opacity:.95}#map .st b{box-shadow:0 3px 0 #0003}
+.ui{width:30px;height:30px;object-fit:contain;vertical-align:middle;flex:none}
+.chip .ui{width:26px;height:26px}
+#top .tb{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(#ffffff,#e4efff);border:3px solid #2f8cf0;border-radius:18px;box-shadow:0 4px 0 #1d6fc9}
+#top .tb .ui{width:34px;height:34px}
+.btn{background:linear-gradient(#ff9a7e,var(--coral) 70%);border-radius:999px;box-shadow:0 5px 0 #c53a30,inset 0 3px 0 #ffffff55;text-shadow:0 2px 0 #0002}
+.btn.go{background:linear-gradient(#7fe76a,#2fb83a 70%);box-shadow:0 5px 0 #1d8a2a,inset 0 3px 0 #ffffff66}
+.btn.alt{background:linear-gradient(#ffffff,#e6f0fd);border:3px solid #2f8cf0;box-shadow:0 5px 0 #1d6fc9;text-shadow:none}
+.opt{background:linear-gradient(#fffdf6,#fdf0d8);border:4px solid #f5b72a;border-radius:22px;box-shadow:0 6px 0 #d48f10,inset 0 3px 0 #fff}
+.opt.ok{border-color:#2fb83a;background:linear-gradient(#e9ffdf,#b9f0a6)}
+.opt.no{border-color:#ef4b3c;background:linear-gradient(#fff0ee,#ffd2cc)}
+.mc{background:#6c3fd8 url(assets/ui/cardback.webp) center/cover;color:transparent;border-radius:18px;box-shadow:0 6px 0 #4a24a8}
+.mc.open{background:linear-gradient(#fffdf6,#fdf0d8);color:var(--ink);border:4px solid #f5b72a;box-shadow:0 6px 0 #d48f10}
+.mc.got{background:linear-gradient(#e9ffdf,#b9f0a6);color:#1d6b2a;border:4px solid #2fb83a}
+.tile{background:linear-gradient(#fff4dc,#f6dfb0);border:3px solid #2f8cf0;border-radius:16px;box-shadow:0 5px 0 #1d6fc9}
+.palB{border:4px solid #2f8cf0;background:linear-gradient(#ffffff,#eef3ff);box-shadow:0 6px 0 #1d6fc955}
+.bubble{background:linear-gradient(#ffffff,#eef3ff);border:3px solid #2f8cf0;border-radius:22px}
+
 #play .q,#res .q{box-shadow:0 14px 34px rgba(10,50,110,.28)}
 body.rm #play,body.rm #res{background:var(--bg)}
 .rk3{position:fixed;inset:0;z-index:98;background:#7cc8ff}
@@ -529,7 +563,7 @@ const ST={yazi:{n:'Yazı Adası',en:'Writing island',ic:'✍️'},cark:{n:'Kelim
 const SK={kelime:'Kelime anlamı',yazim:'Yazım',okuma:'Okuduğunu anlama',cumle:'Cümle bilgisi'};
 const skOf=it=>it.t==='pick'||it.t==='match'||it.t==='flash'?'kelime':(it.t==='spell'||it.t==='type')?'yazim':(it.t==='mcq'||it.t==='tf')?'okuma':(it.t==='cloze'||it.t==='build'||it.t==='gram')?'cumle':null;
 const passMark=()=>G().g<=2?70:75;
-const POS={meet:[17,68],play:[35,53],story:[54,66.5],write:[69,48],boss:[85,31.5]};
+const POS={meet:[19.9,37],play:[26,66],story:[50.3,32],write:[66.3,69],boss:[81,37]};
 const RANKS=['Explorer','Pilot','Captain','Commander','Star Hero'];
 const SHOP=[{id:'cap',e:'🧢',s:'hat',p:15,n:'Şapka'},{id:'tophat',e:'🎩',s:'hat',p:35,n:'Silindir'},{id:'crown',e:'👑',s:'hat',p:70,n:'Taç'},{id:'grad',e:'🎓',s:'hat',p:90,n:'Mezuniyet'},{id:'sun',e:'🕶️',s:'eyes',p:20,n:'Güneş gözlüğü'},{id:'glass',e:'👓',s:'eyes',p:25,n:'Gözlük'},{id:'dog',e:'🐶',s:'pet',p:40,n:'Köpek'},{id:'cat',e:'🐱',s:'pet',p:40,n:'Kedi'},{id:'turtle',e:'🐢',s:'pet',p:55,n:'Kaplumbağa'},{id:'parrot',e:'🦜',s:'pet',p:75,n:'Papağan'},{id:'red',c:'#ff5a4e',s:'color',p:30,n:'Kırmızı boya'},{id:'gold',c:'#ffc233',s:'color',p:50,n:'Altın boya'},{id:'mint',c:'#2ec4a0',s:'color',p:30,n:'Nane boya'},{id:'pink',c:'#ff7eb6',s:'color',p:30,n:'Pembe boya'}];
 const EMO={cat:'🐱',dog:'🐶',cow:'🐮',pig:'🐷',horse:'🐴',sheep:'🐑',duck:'🦆',hen:'🐔',chicken:'🐔',goat:'🐐',fish:'🐟',bird:'🐦',rabbit:'🐰',mouse:'🐭',lion:'🦁',tiger:'🐯',elephant:'🐘',monkey:'🐵',bear:'🐻',frog:'🐸',snake:'🐍',zebra:'🦓',giraffe:'🦒',apple:'🍎',banana:'🍌',orange:'🍊',grapes:'🍇',milk:'🥛',bread:'🍞',egg:'🥚',cake:'🎂',water:'💧',juice:'🧃',pizza:'🍕',ice:'🧊',sun:'☀️',rain:'🌧️',snow:'❄️',cloud:'☁️',wind:'🌬️',tree:'🌳',flower:'🌸',house:'🏠',school:'🏫',book:'📘',pen:'🖊️',pencil:'✏️',bag:'🎒',ball:'⚽',car:'🚗',bus:'🚌',bike:'🚲',train:'🚆',plane:'✈️',boat:'⛵',red:'🟥',blue:'🟦',green:'🟩',yellow:'🟨',black:'⬛',white:'⬜',happy:'😊',sad:'😢',angry:'😠',tired:'😴',hungry:'😋',big:'🐘',small:'🐜',hot:'🔥',cold:'🥶',run:'🏃',jump:'🤸',swim:'🏊',read:'📖',write:'✍️',sing:'🎤',dance:'💃',eat:'🍽️',drink:'🥤',sleep:'😴',play:'🎮',mother:'👩',father:'👨',mum:'👩',dad:'👨',sister:'👧',brother:'👦',baby:'👶',teacher:'🧑‍🏫',friend:'🧑‍🤝‍🧑',hat:'👒',shoes:'👟',shirt:'👕',dress:'👗',door:'🚪',window:'🪟',bed:'🛏️',chair:'🪑',table:'🍽️',star:'⭐',moon:'🌙',farm:'🚜',park:'🏞️',sea:'🌊',beach:'🏖️',hand:'✋',eye:'👁️',nose:'👃',mouth:'👄',ear:'👂',head:'🙂',one:'1️⃣',two:'2️⃣',three:'3️⃣',four:'4️⃣',five:'5️⃣',six:'6️⃣',seven:'7️⃣',eight:'8️⃣',nine:'9️⃣',ten:'🔟',morning:'🌅',night:'🌃',robot:'🤖',kite:'🪁',doll:'🪆',teddy:'🧸',box:'📦',clock:'⏰',phone:'📱',computer:'💻'};
@@ -765,7 +799,7 @@ function renderHome(){if(VIS&&(!W[VIS]||VIS===S.active))VIS=null;const p=S.profi
   $('#wTitle').textContent=(w.pack.emoji||'🏝️')+' '+w.pack.title;$('#wSub').textContent=(VIS?'Ziyaret · ':'')+(w.pack.titleTr||'')+(w.sample?' · örnek ada':'')+(w.status==='done'?' · tamamlandı 🏆':'');
   let cur=ORDER.find(k=>!w.stations[k].done);
   const stars=b=>b>=90?'★★★':b>=70?'★★☆':'★☆☆';
-  $('#trail').innerHTML=ORDER.slice(1).map((k,i)=>{const a=POS[ORDER[i]],b=POS[k],d=w.stations[k].done;return `<line x1="${a[0]*10}" y1="${a[1]*6}" x2="${b[0]*10}" y2="${b[1]*6}" stroke="${d?'#21b573':'#fff'}" stroke-width="${d?12:7}" stroke-linecap="round" ${d?'':'stroke-dasharray="4 16" opacity=".9"'}/>`}).join('');
+  $('#trail').innerHTML='';0&&ORDER.slice(1).map((k,i)=>{const a=POS[ORDER[i]],b=POS[k],d=w.stations[k].done;return `<line x1="${a[0]*10}" y1="${a[1]*6}" x2="${b[0]*10}" y2="${b[1]*6}" stroke="${d?'#21b573':'#fff'}" stroke-width="${d?12:7}" stroke-linecap="round" ${d?'':'stroke-dasharray="4 16" opacity=".9"'}/>`}).join('');
   $('#stations').innerHTML=ORDER.map((k,i)=>{const s=w.stations[k];const lock=i>0&&!w.stations[ORDER[i-1]].done&&!s.done;const now=k===cur;const ic=k==='boss'&&s.done?'🏆':ST[k].ic;
     return `<button class="st ${s.done?'done':''} ${now?'now':''} ${lock?'lock':''}" data-st="${k}" style="left:${POS[k][0]}%;top:${POS[k][1]}%" aria-label="${ST[k].n}${s.done?' (tamamlandı)':lock?' (kilitli)':now?' (sıradaki)':''}">${now?'<u>Sıradaki</u>':''}<i>${ic}${s.done?'<s>✓</s>':lock?'<s>🔒</s>':''}</i><b>${ST[k].n}${s.done&&k!=='meet'?` <em>${stars(s.best)}</em>`:''}</b></button>`}).join('');
   const P=POS[cur||'boss'];$('#roboMap').style.left=(P[0]-8.5)+'%';$('#roboMap').style.top=(P[1]+7)+'%';
@@ -785,7 +819,7 @@ function startRun(kind){if(PLANK.includes(kind)&&!planFree()&&enLeft()<=0){toast
   if((kind==='cark'||kind==='yazi'||kind==='kart')&&bagKeys().length<4){toast('Torbada yeterli kelime yok. Önce bir adayı başlat.');return}
   const items=build(kind,wid);if(!items.length){toast('Bu görev için yeterli kelime yok.');return}
   R={kind,wid,items,i:0,c:0,n:0,stars:0,hearts:0,t0:Date.now(),wrong:[],tries:0,lock:false};
-  $('#play').classList.remove('hide');$('#pStars').textContent=0;renderItem()}
+  $('#play').classList.remove('hide');$('#play').classList.toggle('boss',R.kind==='boss');$('#pStars').textContent=0;renderItem()}
 function bar(){$('#bar i').style.width=(R.i/R.items.length*100)+'%';$('#hearts').textContent=R.kind==='boss'?`Soru ${Math.min(R.i+1,R.items.length)}/${R.items.length}`:''}
 const stage=()=>$('#stage');
 function bossHead(){if(R.kind!=='boss')return'';const hp=Math.max(0,Math.round(100-R.c*100/R.items.length));return `<div id="boss">${monster}<div id="hp"><i style="width:${hp}%"></i></div><b style="color:#fff">${hp}</b></div>`}
@@ -1211,12 +1245,12 @@ function renderToday(){const st=trS(),wi=st.week,d=todayIdx(),dk=`${wi}-${d}`,ps
   $('#trBody').querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dd;if(i>d)return;trDay=i;st.tab='defter';st.back=1;save();renderTr()})}
 /* ---- oyun ekranı ---- */
 let TG=null;
-const STN=[['oku','📖','Metni oku'],['soz','🔤','Sözcük avı'],['anla','🧠','Anlama ve dinleme'],['yaz','✏️','Yazım köprüsü'],['sinav','🏆','Hafta sınavı']];
+const TGPOS={oku:[22.7,37],soz:[53,33],anla:[66,70],yaz:[24.9,64],sinav:[84,34]};const STN=[['oku','📖','Metni oku'],['soz','🔤','Sözcük avı'],['anla','🧠','Anlama ve dinleme'],['yaz','✏️','Yazım köprüsü'],['sinav','🏆','Hafta sınavı']];
 function wkG(wi){const g=trS().g;g.wk[wi]=g.wk[wi]||{st:{},ex:null,need:null};return g.wk[wi]}
 function renderTg(){const st=trS(),wi=st.week,W=TWK[wi],g=wkG(wi);
   if(TG)return drawItem();
   const pre=['oku','soz','anla','yaz'].every(k=>g.st[k]),lockEx=!pre||!!g.need;
-  let h=ruleCard(W)+`<div class="tgs">${STN.map(([k,e,l],i)=>{const done=k==='sinav'?g.ex&&g.ex.pass:g.st[k];const lk=k==='sinav'&&lockEx;return `<button class="tgst ${done?'done':''} ${lk?'lock':''}" data-st="${k}"><span class="e">${done?'✅':lk?'🔒':e}</span><b>${i+1}. ${l}</b>${k==='sinav'&&g.ex?`<small>En iyi: %${g.ex.best}</small>`:''}</button>`}).join('')}</div>`;
+  let h=ruleCard(W)+`<div class="tgs tgmap">${STN.map(([k,e,l],i)=>{const done=k==='sinav'?g.ex&&g.ex.pass:g.st[k];const lk=k==='sinav'&&lockEx;return `<button class="tgst ${done?'done':''} ${lk?'lock':''}" data-st="${k}" style="left:${TGPOS[k][0]}%;top:${TGPOS[k][1]}%"><span class="e">${done?'✅':lk?'🔒':e}</span><b>${i+1}. ${l}</b>${k==='sinav'&&g.ex?`<small>En iyi: %${g.ex.best}</small>`:''}</button>`}).join('')}</div>`;
   if(g.need)h+=`<div class="rule warn"><b>💪 Sınavdan önce ${esc(TSK[g.need])} çalışması</b><span>Hafta sınavında ${esc(TSK[g.need])} bölümü zayıf kaldı. Kısa bir güçlendirme turundan sonra sınava yeniden girebilirsin.</span><button class="btn go" data-st="need">💪 Güçlendir</button></div>`;
   h+=`<div class="row"><button class="btn alt" data-st="mix">🔁 Karışık tekrar (eski haftalar ve hata kutusu)</button></div>`;{const n=errBox().filter(e=>e.due<=today()).length,m=errBox().length;if(m)h+=`<p class="mute" style="text-align:center">🧰 Hata kutusu: ${m} soru (${n} tanesi bugün tekrar bekliyor). Yanlış yapılan sorular 1 ve 3 gün sonra yeniden gelir; iki kez doğru yapılınca kutudan çıkar.</p>`}
   h+=`<div class="tgm">${Object.entries(TSK).map(([k,l])=>`<div><span>${l}</span><i><b style="width:${Math.round(trM(k)*100)}%"></b></i></div>`).join('')}</div>`;
@@ -1299,7 +1333,7 @@ function renderPlan(){const P=PL(),s=planCheck(),nt=nextTask(),st=trS(),W=TWK[st
   let open=true;const opt=!s.hol&&!defReq()?`<button class="step opt ${s.trDone?'done':''}" data-ps="trd"><span class="n">${s.trDone?'✅':'⭐'}</span><span><b>📒 İsteğe bağlı · Türkçe defter: ${DDEF[s.d]}</b><small>${s.trDone?'Tamamlandı, harika!':'Zorunlu değil, ama yaparsan ⭐ +5 kazanırsın!'}</small></span><span class="go">${s.trDone?'↻':'▶'}</span></button>`:'';const html=steps.map((x,i)=>{const lk=!x.ok&&!open;if(!x.ok)open=false;return `<button class="step ${x.ok?'done':''} ${lk?'lock':''}" data-ps="${x.id}" ${lk?'data-lk="1"':''}><span class="n">${x.ok?'✅':lk?'🔒':i+1}</span><span><b>${x.t}</b><small>${x.sub}</small></span><span class="go">${x.ok?'↻':'▶'}</span></button>`}).join('');
   const days=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],dt=new Date();
   let h=`<div class="trh"><div class="trhh"><h2>📅 Bugünün planı</h2><p class="mute">${days[dt.getDay()]}, ${dt.getDate()} ${['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'][dt.getMonth()]} · sırayla ilerle</p></div><div class="kpi" style="min-width:110px;text-align:center"><b>${Object.keys(P.ok).filter(x=>x>=mon).length}/6</b><span>bu hafta</span></div></div><div class="dstrip w7">${strip}</div>`;
-  if(P.skip[s.t])h+=`<div class="rule ok"><b>🏖️ Bugün izin günü</b><span>${isSun(s.t)?'Pazar günleri görev yok, dinlenme günü.':'Ebeveynin bugünü atladı.'} Dilersen serbest oynayabilirsin.</span></div>`;
+  if(P.skip[s.t])h+=`<div class="restImg" role="img" aria-label="Dinlenme günü"></div><div class="rule ok"><b>🏖️ Bugün izin günü</b><span>${isSun(s.t)?'Pazar günleri görev yok, dinlenme günü.':'Ebeveynin bugünü atladı.'} Dilersen serbest oynayabilirsin.</span></div>`;
   else h+=html+opt;
   h+=s.done&&!P.skip[s.t]?`<div class="rule ok"><b>🎉 Plan tamam! Serbest oyun açıldı.</b><span>Kelime Çarkı, eski adalar, fazladan istasyonlar ve Türkçe serbest çalışma artık açık.</span></div>`:P.unlock[s.t]?`<p class="mute">🔓 Ebeveyn bugün kilitleri açtı.</p>`:`<p class="mute">✍️ Yazı Adası ve 📇 Kelime Kartları her zaman açık. Diğer bölümler plan bitince açılır. Kelime oyunu her gün sırayla değişir: Yazı → Kartlar → Çark.</p>`;
   $('#planBox').innerHTML=h;
@@ -1357,7 +1391,7 @@ function renderHazine(){const p=S.profile,r=RW(),held=heldStars();
   $('#hzBody').querySelectorAll('[data-gl]').forEach(b=>b.onclick=()=>{r.goal=b.dataset.gl;save();renderHazine();const g=goalR();toast(`🎯 Yeni hedef: ${g.e} ${g.n}`)});
   $('#hzBody').querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{const x=r.list.find(y=>y.id===b.dataset.rq);if(!x||p.stars<x.c)return;dlg(`<h3 style="font-size:26px">${x.e} ${esc(x.n)}</h3><p>${x.c} yıldız harcanacak. Annen ya da baban onaylayınca ödülünü alırsın. İstiyor musun?</p><div class="row"><button class="btn alt" data-x>Vazgeç</button><button class="btn go" id="rqY">🎁 Evet, iste</button></div>`);
     $('#rqY').onclick=()=>{p.stars-=x.c;r.req.push({id:Date.now().toString(36),rid:x.id,e:x.e,n:x.n,c:x.c,d:today(),st:'bekliyor'});if(r.goal===x.id)r.goal=null;save();closeDlg();$('#hStars').textContent=p.stars;beep(true);renderHazine();updBell();toast('🎁 İsteğin ebeveynine gönderildi!')}})}
-function updBell(){const n=RW().req.filter(x=>x.st==='bekliyor').length,d=new Date(),sun=d.getDay()===0&&d.getHours()>=17&&S.profile.sumSeen!==monOf(d);$('#bParent').innerHTML=`🔒<span class="lbl"> Ebeveyn</span>${n?` <span class="bell">${n}</span>`:''}${sun?' <span class="bell">📊</span>':''}`;const c=$('#hCoins');if(c)c.textContent=S.profile.coins||0}
+function updBell(){const n=RW().req.filter(x=>x.st==='bekliyor').length,d=new Date(),sun=d.getDay()===0&&d.getHours()>=17&&S.profile.sumSeen!==monOf(d);$('#bParent').innerHTML=`<img class="ui" src="assets/ui/parent.webp" alt="">${n?` <span class="bell">${n}</span>`:''}${sun?' <span class="bell">📊</span>':''}`;const c=$('#hCoins');if(c)c.textContent=S.profile.coins||0}
 function pOdul(){const r=RW(),pend=r.req.filter(x=>x.st==='bekliyor');
   $('#pBody').innerHTML=`<div class="card"><h3>Ödül istekleri</h3>${pend.length?pend.map(q=>`<div class="pchk"><div><b>${q.e} ${esc(q.n)}</b><br><span class="mute">${q.d} · ${q.c} ⭐</span></div><div class="row" style="margin:0"><button class="btn go" data-ok="${q.id}">✅ Verildi</button><button class="btn alt" data-no="${q.id}">↩ Reddet, iade et</button></div></div>`).join(''):'<p class="mute">Bekleyen istek yok.</p>'}<p class="mute" style="margin-bottom:0">Çocuk istediğinde yıldızlar hemen ayrılır. Reddederseniz geri verilir.</p></div>
   <div class="card"><h3>Ödül listesi</h3><p class="mute">Gerçek hayatta verebileceğiniz ödülleri ve yıldız fiyatlarını siz belirleyin. Tam bir plan günü yaklaşık 30–50 yıldız kazandırır.</p>${r.list.map((x,i)=>`<div class="rwe"><input aria-label="Simge" value="${esc(x.e)}" data-f="e" data-i="${i}" style="width:3.2em;text-align:center"><input aria-label="Ödül" value="${esc(x.n)}" data-f="n" data-i="${i}"><input aria-label="Yıldız" type="number" min="5" step="5" value="${x.c}" data-f="c" data-i="${i}" style="width:6em"><button class="btn alt" data-del="${i}" aria-label="Sil">🗑️</button></div>`).join('')}<div class="row" style="justify-content:flex-start"><button class="btn alt" id="rwAdd">➕ Ödül ekle</button><button class="btn go" id="rwSave">Kaydet</button></div></div>
