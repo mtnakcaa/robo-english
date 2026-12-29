@@ -28,18 +28,32 @@ export function createRobo2D(el, opt = {}) {
   fc.style.cssText = `position:absolute;left:${pct(s[0] - hb[0], hb[2] - hb[0])};top:${pct(s[2] - hb[1], hb[3] - hb[1])};width:${pct(s[1] - s[0], hb[2] - hb[0])};height:${pct(s[3] - s[2], hb[3] - hb[1])};pointer-events:none`;
   head.appendChild(fc);
   const g = fc.getContext('2d');
-  // aksesuar (emoji) yerleri
+  // aksesuarlar: görsel yolu (assets/wear/x.webp) ya da emoji
   const acc = {};
+  const FIT = { // yer: baş (head), gövde (body), arka (stage, gövdenin arkası), kutu (box)
+    cap: ['head', 'left:16%;width:68%;bottom:58%'], explorer: ['head', 'left:12%;width:76%;bottom:60%'], crown: ['head', 'left:24%;width:52%;bottom:66%'],
+    grad: ['head', 'left:14%;width:72%;bottom:62%'], bow: ['head', 'left:52%;width:34%;bottom:64%;transform:rotate(14deg)'], phones: ['head', 'left:-30%;width:160%;top:-58%'],
+    sun: ['head', 'left:20%;width:60%;top:52%'], glass: ['head', 'left:20%;width:60%;top:50%'],
+    bowtie: ['body', 'left:33%;width:34%;top:9%'], scarf: ['body', 'left:20%;width:60%;top:4%'],
+    cape: ['back', 'left:20%;width:60%;top:52%'], backpack: ['back', 'left:31%;width:38%;top:46%'],
+    dog: ['box', 'left:70%;bottom:0;width:36%'], cat: ['box', 'left:72%;bottom:0;width:32%'], bird: ['box', 'left:74%;bottom:0;width:28%'], drone: ['box', 'left:74%;bottom:64%;width:32%']
+  };
+  const SLOT = { hat: ['head', 'left:30%;width:40%;top:-12%'], eyes: ['head', 'left:28%;width:44%;top:44%'], neck: ['body', 'left:35%;width:30%;top:8%'], back: ['back', 'left:25%;width:50%;top:52%'], pet: ['box', 'left:78%;bottom:2%;width:30%'] };
   function setWear(w = {}) {
-    for (const k of ['hat', 'eyes', 'pet']) { if (acc[k]) { acc[k].remove(); delete acc[k]; } const ch = w[k]; if (!ch) continue;
-      const e = document.createElement('div'); e.textContent = ch; e.style.cssText = 'position:absolute;pointer-events:none;text-align:center;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))';
-      if (k === 'hat') { e.style.cssText += 'left:30%;width:40%;top:-12%;font-size:min(9vw,1em)'; head.appendChild(e); }
-      if (k === 'eyes') { e.style.cssText += 'left:28%;width:44%;top:44%;'; head.appendChild(e); }
-      if (k === 'pet') { e.style.cssText += 'left:78%;bottom:2%;width:30%;'; box.appendChild(e); }
+    for (const k of Object.keys(SLOT)) { if (acc[k]) { acc[k].remove(); delete acc[k]; } const ch = w[k]; if (!ch) continue;
+      const isImg = /\//.test(ch), key = isImg ? ch.split('/').pop().replace(/\.\w+$/, '') : '';
+      const [where, css] = (isImg && FIT[key]) || SLOT[k];
+      let e;
+      if (isImg) { e = new Image(); e.src = ch; e.alt = ''; e.draggable = false; e.style.cssText = 'position:absolute;pointer-events:none;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.22));' + css; }
+      else { e = document.createElement('div'); e.textContent = ch; e.dataset.emo = k; e.style.cssText = 'position:absolute;pointer-events:none;text-align:center;line-height:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25));' + css; }
+      if (where === 'head') head.appendChild(e);
+      else if (where === 'body') body.appendChild(e);
+      else if (where === 'back') { stage.insertBefore(e, stage.firstChild); }
+      else box.appendChild(e);
       acc[k] = e; }
     fitAcc();
   }
-  function fitAcc() { const h = stage.getBoundingClientRect().height || 300; if (acc.hat) acc.hat.style.fontSize = (h * 0.26) + 'px'; if (acc.eyes) acc.eyes.style.fontSize = (h * 0.22) + 'px'; if (acc.pet) acc.pet.style.fontSize = (h * 0.2) + 'px'; }
+  function fitAcc() { const h = stage.getBoundingClientRect().height || 300; const F = { hat: .26, eyes: .22, neck: .12, back: .3, pet: .2 }; for (const k in acc) if (acc[k].dataset && acc[k].dataset.emo) acc[k].style.fontSize = (h * F[k]) + 'px'; }
 
   // ---- durum ----
   const DUR = { ok: 1.2, clap: 1.6, win: 2.6, no: 1.7, hint: 2.6, wave: 1.8, dance: 3.0, hop: 0.7, levelup: 3.0 };
