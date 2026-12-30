@@ -1,0 +1,465 @@
+{
+ "egp": "week",
+ "v": 1,
+ "pid": "g2-2027-01-04",
+ "createdAt": 1798636546467,
+ "pack": {
+  "title": "Winter Festival",
+  "titleTr": "Kış Festivali: Çin Yeni Yılı ve Kış",
+  "emoji": "🏮",
+  "summaryTr": "4–8 Ocak: Ödevdeki ‘Chinese New Year’ okuma metni (fener, geçit töreni, aslan dansı, kırmızı zarf, portakal) ve GTT kış sunumu (kış kıyafetleri, soğuk ve karlı hava, kardan adam). ‘How often do you…?’ oyunundan sıklık zarfları (always, usually, sometimes, never), ayın tekerlemesi ‘Six silly sisters selling shiny shoes’, ayın deyimi ‘cost an arm and a leg’ ve ‘What did you eat/drink yesterday?’ (ate, drank) tekrar olarak sınavda.",
+  "grammarTr": "always = her zaman (%100) · usually = genellikle · sometimes = bazen · never = asla (%0) · How often do you…? = Ne sıklıkla …? · Dün (yesterday): eat → ate, drink → drank · Deyim: cost an arm and a leg = çok pahalı",
+  "words": [
+   {
+    "en": "lantern",
+    "tr": "fener",
+    "emoji": "🏮",
+    "img": "assets/w/lantern.svg",
+    "ex": "We carry lanterns in a parade."
+   },
+   {
+    "en": "parade",
+    "tr": "geçit töreni",
+    "emoji": "🎉",
+    "img": "assets/w/parade.svg",
+    "ex": "There is a big parade at night."
+   },
+   {
+    "en": "lion dance",
+    "tr": "aslan dansı",
+    "emoji": "🦁",
+    "img": "assets/w/lion-dance.svg",
+    "ex": "I like to watch the lion dance."
+   },
+   {
+    "en": "red envelope",
+    "tr": "kırmızı zarf",
+    "emoji": "🧧",
+    "img": "assets/w/red-envelope.svg",
+    "ex": "Grandma gives me a red envelope."
+   },
+   {
+    "en": "orange",
+    "tr": "portakal",
+    "emoji": "🍊",
+    "img": "assets/w/orange.svg",
+    "ex": "Oranges are lucky."
+   },
+   {
+    "en": "costume",
+    "tr": "kostüm",
+    "emoji": "👘",
+    "img": "assets/w/costume.svg",
+    "ex": "They dance in bright costumes."
+   },
+   {
+    "en": "snowman",
+    "tr": "kardan adam",
+    "emoji": "⛄",
+    "img": "assets/w/snowman.svg",
+    "ex": "We always make a snowman in winter."
+   },
+   {
+    "en": "scarf",
+    "tr": "atkı",
+    "emoji": "🧣",
+    "img": "assets/w/scarf.svg",
+    "ex": "I always wear a scarf in winter."
+   },
+   {
+    "en": "gloves",
+    "tr": "eldiven",
+    "emoji": "🧤",
+    "img": "assets/w/gloves.svg",
+    "ex": "I wear gloves when it is cold."
+   },
+   {
+    "en": "boots",
+    "tr": "bot",
+    "emoji": "🥾",
+    "img": "assets/w/boots.svg",
+    "ex": "My boots are warm."
+   },
+   {
+    "en": "cold",
+    "tr": "soğuk",
+    "emoji": "🥶",
+    "img": "assets/w/cold.svg",
+    "ex": "It is cold in winter."
+   },
+   {
+    "en": "snowy",
+    "tr": "karlı",
+    "emoji": "🌨️",
+    "img": "assets/w/snowy.svg",
+    "ex": "It is snowy today."
+   }
+  ],
+  "story": {
+   "title": "Robo's Winter Festival",
+   "sentences": [
+    "It is winter. It is cold and snowy.",
+    "Robo puts on his boots, his scarf and his gloves.",
+    "Today Robo visits his friend Yung in China.",
+    "It is the Chinese New Year!",
+    "At midnight, Yung's family opens the doors and windows to let the old year out.",
+    "Robo watches the lion dance.",
+    "Two people dance in a bright costume, because it brings good luck.",
+    "At night, they carry lanterns in a big parade.",
+    "Yung's grandma gives the children red envelopes with lucky money.",
+    "Robo gives Yung two oranges, because oranges are lucky too.",
+    "Robo usually drinks hot chocolate in winter.",
+    "After the parade, Robo and Yung make a snowman.",
+    "Robo says, “This is my favourite festival!”"
+   ]
+  },
+  "storyGenerated": true,
+  "questions": [
+   {
+    "type": "mcq",
+    "q": "Where does Yung live?",
+    "options": [
+     "in China",
+     "in Turkey",
+     "in England"
+    ],
+    "answer": 0,
+    "tr": "Yung nerede yaşıyor?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What does Robo wear in winter?",
+    "options": [
+     "boots, a scarf and gloves",
+     "a swimsuit",
+     "a T-shirt and shorts"
+    ],
+    "answer": 0,
+    "tr": "Robo kışın ne giyer?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "What do they carry in the parade?",
+    "options": [
+     "lanterns",
+     "balls",
+     "books"
+    ],
+    "answer": 0,
+    "tr": "Geçit töreninde ne taşırlar?",
+    "skill": "detail"
+   },
+   {
+    "type": "mcq",
+    "q": "Why do people dance in bright costumes?",
+    "options": [
+     "It brings good luck.",
+     "It is very hot.",
+     "They are tired."
+    ],
+    "answer": 0,
+    "tr": "İnsanlar neden parlak kostümlerle dans eder?",
+    "skill": "inference"
+   },
+   {
+    "type": "mcq",
+    "q": "What is in the red envelopes?",
+    "options": [
+     "lucky money",
+     "oranges",
+     "snow"
+    ],
+    "answer": 0,
+    "tr": "Kırmızı zarfların içinde ne var?",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "Robo gives Yung two oranges.",
+    "answer": true,
+    "tr": "Robo Yung'a iki portakal verir.",
+    "skill": "detail"
+   },
+   {
+    "type": "tf",
+    "q": "It is hot and sunny in the story.",
+    "answer": false,
+    "tr": "Hikâyede hava sıcak ve güneşli.",
+    "skill": "inference"
+   },
+   {
+    "type": "tf",
+    "q": "Robo and Yung make a snowman after the parade.",
+    "answer": true,
+    "tr": "Robo ve Yung geçit töreninden sonra kardan adam yapar.",
+    "skill": "detail"
+   }
+  ],
+  "cloze": [
+   {
+    "s": "We carry ___ in a parade.",
+    "a": "lanterns",
+    "options": [
+     "lanterns",
+     "boots",
+     "oranges"
+    ]
+   },
+   {
+    "s": "It is ___ and snowy in winter.",
+    "a": "cold",
+    "options": [
+     "cold",
+     "hot",
+     "sunny"
+    ]
+   },
+   {
+    "s": "I wear ___ on my hands.",
+    "a": "gloves",
+    "options": [
+     "gloves",
+     "boots",
+     "a scarf"
+    ]
+   },
+   {
+    "s": "Oranges are ___.",
+    "a": "lucky",
+    "options": [
+     "lucky",
+     "cold",
+     "sad"
+    ]
+   },
+   {
+    "s": "We make a ___ when it is snowy.",
+    "a": "snowman",
+    "options": [
+     "snowman",
+     "lantern",
+     "costume"
+    ]
+   }
+  ],
+  "build": [
+   "I always wear a scarf in winter.",
+   "We carry lanterns in a parade.",
+   "It is cold and snowy.",
+   "I sometimes make a snowman."
+  ],
+  "grammar": [
+   {
+    "s": "💯 I ___ brush my teeth. (every day)",
+    "a": "always",
+    "options": [
+     "always",
+     "never"
+    ],
+    "ruleTr": "Her gün yapıyorsak → always (her zaman, %100)."
+   },
+   {
+    "s": "🚫 I ___ eat snow. (0%)",
+    "a": "never",
+    "options": [
+     "never",
+     "always"
+    ],
+    "ruleTr": "Hiç yapmıyorsak → never (asla, %0)."
+   },
+   {
+    "s": "🔁 I ___ watch TV after school. (most days)",
+    "a": "usually",
+    "options": [
+     "usually",
+     "never"
+    ],
+    "ruleTr": "Çoğu zaman yapıyorsak → usually (genellikle)."
+   },
+   {
+    "s": "🤏 I ___ go to the cinema. (some days)",
+    "a": "sometimes",
+    "options": [
+     "sometimes",
+     "always"
+    ],
+    "ruleTr": "Bazen yapıyorsak → sometimes (bazen)."
+   },
+   {
+    "s": "❓ How often ___ you go swimming?",
+    "a": "do",
+    "options": [
+     "do",
+     "does"
+    ],
+    "ruleTr": "‘How often do you…?’ = Ne sıklıkla …yaparsın? You ile ‘do’ kullanılır."
+   },
+   {
+    "s": "❄️ In winter, I wear ___ on my feet.",
+    "a": "boots",
+    "options": [
+     "boots",
+     "gloves"
+    ],
+    "ruleTr": "Ayağa bot (boots), ele eldiven (gloves) giyilir."
+   },
+   {
+    "s": "🧣 It is cold. Put on your ___!",
+    "a": "scarf",
+    "options": [
+     "scarf",
+     "swimsuit"
+    ],
+    "ruleTr": "Soğukta atkı (scarf) takarız."
+   },
+   {
+    "s": "🍕 Yesterday I ___ pizza.",
+    "a": "ate",
+    "options": [
+     "ate",
+     "eat"
+    ],
+    "ruleTr": "‘Yesterday’ (dün) geçmiş zamandır: eat → ate."
+   },
+   {
+    "s": "🥤 Yesterday I ___ orange juice.",
+    "a": "drank",
+    "options": [
+     "drank",
+     "drink"
+    ],
+    "ruleTr": "Dün içtim: drink → drank."
+   },
+   {
+    "s": "💸 This toy costs an arm and a leg! It is very ___.",
+    "a": "expensive",
+    "options": [
+     "expensive",
+     "cheap"
+    ],
+    "ruleTr": "‘Cost an arm and a leg’ = çok pahalı (deyim)."
+   }
+  ],
+  "exam": {
+   "questions": [
+    {
+     "type": "mcq",
+     "q": "❄️ Which season is cold and snowy?",
+     "options": [
+      "winter",
+      "summer",
+      "spring"
+     ],
+     "answer": 0,
+     "tr": "Hangi mevsim soğuk ve karlıdır?",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "🧤 What do you wear on your hands?",
+     "options": [
+      "gloves",
+      "boots",
+      "a scarf"
+     ],
+     "answer": 0,
+     "tr": "Ellerine ne giyersin?",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "🏮 Which one is a lantern?",
+     "options": [
+      "🏮",
+      "🎈",
+      "⚽"
+     ],
+     "answer": 0,
+     "tr": "Hangisi fener?",
+     "skill": "vocab"
+    },
+    {
+     "type": "mcq",
+     "q": "💯 I brush my teeth every day. I ___ brush my teeth.",
+     "options": [
+      "always",
+      "never",
+      "sometimes"
+     ],
+     "answer": 0,
+     "tr": "Dişlerimi her gün fırçalarım.",
+     "skill": "grammar"
+    },
+    {
+     "type": "mcq",
+     "q": "💸 ‘It costs an arm and a leg.’ What does it mean?",
+     "options": [
+      "It is very expensive.",
+      "It is very cheap.",
+      "It is very cold."
+     ],
+     "answer": 0,
+     "tr": "Bu deyim ne demek?",
+     "skill": "inference"
+    },
+    {
+     "type": "mcq",
+     "q": "🍕 What did you eat yesterday?",
+     "options": [
+      "I ate pizza.",
+      "I eat pizza tomorrow.",
+      "I am pizza."
+     ],
+     "answer": 0,
+     "tr": "Dün ne yedin?",
+     "skill": "grammar"
+    },
+    {
+     "type": "tf",
+     "q": "People give children red envelopes with lucky money.",
+     "answer": true,
+     "tr": "İnsanlar çocuklara içinde şans parası olan kırmızı zarflar verir.",
+     "skill": "detail"
+    },
+    {
+     "type": "tf",
+     "q": "We wear a swimsuit when it is snowy.",
+     "answer": false,
+     "tr": "Kar yağarken mayo giyeriz.",
+     "skill": "inference"
+    }
+   ],
+   "cloze": [
+    {
+     "s": "I ___ wear a scarf in winter. (every day)",
+     "a": "always",
+     "options": [
+      "always",
+      "never",
+      "sometimes"
+     ]
+    },
+    {
+     "s": "Six silly sisters selling shiny ___.",
+     "a": "shoes",
+     "options": [
+      "shoes",
+      "shirts",
+      "sheep"
+     ]
+    },
+    {
+     "s": "Two people dance in a bright ___.",
+     "a": "costume",
+     "options": [
+      "costume",
+      "snowman",
+      "envelope"
+     ]
+    }
+   ]
+  }
+ }
+}
